@@ -164,7 +164,7 @@ extension FocusIslandTestRunner {
             check(oledGeo.effectivePresentationStyle(override: .legacyNotch) == .legacyNotch, "manual legacyNotch override works on OLED for preview")
 
             let notchSize = notchGeo.legacyNotchCollapsedSize(usageOnly: false)
-            check(abs(notchSize.width - (notchGeo.legacyNotchWidth + 100)) < 0.01 && notchSize.height == 38, "legacyNotchCollapsedSize leaves 50pt ears on both sides of the notch and stays flush with the 38pt menu bar")
+            check(abs(notchSize.width - (notchGeo.legacyNotchWidth + 108)) < 0.01 && notchSize.height == 38, "legacyNotchCollapsedSize leaves 54pt ears on both sides of the notch and stays flush with the 38pt menu bar")
             check(DynamicIslandGeometry.collapsedTopInset(slotMode: .rightSecondaryMusic, presentationStyle: .legacyNotch) == 0, "legacyNotch sits flush at screen top")
             check(DynamicIslandGeometry.collapsedOffsetX(slotMode: .rightSecondaryMusic, presentationStyle: .legacyNotch) == 0, "legacyNotch remains centered on the physical notch")
 

@@ -195,8 +195,10 @@ public struct DynamicIslandGeometry: Equatable, Sendable {
     public static let legacyNotchCollapsedBottomRadius: CGFloat = 15
     /// Timer mode: a small progress dot on the left, the time on the right ("25:00", or
     /// "1:40:00" scaled down a little). Was 64pt with the tag name, which made the collapsed
-    /// shape ~333pt wide and covered menu bar items beside the notch.
-    public static let legacyNotchEarWidthTimer: CGFloat = 40
+    /// shape ~333pt wide and covered menu bar items beside the notch. 44 (was 40) so the time,
+    /// centered in its ear, keeps ~5pt clear of both the notch and the outline instead of
+    /// sitting ~3pt from the notch.
+    public static let legacyNotchEarWidthTimer: CGFloat = 44
     /// Usage-only mode shows a platform name and a percentage, which needs more room.
     public static let legacyNotchEarWidthUsage: CGFloat = 86
 

@@ -50,7 +50,7 @@ extension FocusIslandTestRunner {
                 let sideWidth = (size.width - geo.legacyNotchWidth) * 0.5
                 check(abs(sideWidth - (ear + fillet)) < 0.01 && ear >= 40, "\(name): each side keeps a full ear past the concave top corner (usageOnly \(usageOnly))")
                 if !usageOnly {
-                    check(size.width <= geo.legacyNotchWidth + 100, "\(name): the timer notch adds at most 50pt per side, so menu bar items beside it stay visible")
+                    check(size.width <= geo.legacyNotchWidth + 108, "\(name): the timer notch adds at most 54pt per side, so menu bar items beside it stay visible")
                 }
 
                 // The drawn shape is centered on the cutout in every slot, so the reserved gap
@@ -160,7 +160,7 @@ extension FocusIslandTestRunner {
             let oled = notchGeometry(screen: CGSize(width: 1512, height: 993), safeAreaTop: 40, cutoutWidth: 59)
             check(oled.cutoutStyle == .dynamicIsland && oled.legacyNotchWidth == DynamicIslandGeometry.legacyNotchMinCutoutWidth, "forced classic notch on a narrow cutout reserves the 184pt minimum gap")
             let forced = oled.collapsedPrimarySize(presentationStyle: .legacyNotch, usageOnly: false)
-            check(forced.height == 40 && abs(forced.width - 284) < 0.01, "forced classic notch is flush with the safe area and 284pt wide (was 332pt)")
+            check(forced.height == 40 && abs(forced.width - 292) < 0.01, "forced classic notch is flush with the safe area and 292pt wide (was 332pt)")
 
             let noCutout = DynamicIslandGeometry(screenFrame: CGRect(x: 0, y: 0, width: 1920, height: 1080), safeAreaTop: 0, auxLeftRect: nil, auxRightRect: nil)
             check(noCutout.collapsedPrimarySize(presentationStyle: .legacyNotch, usageOnly: false).height == 32, "forced classic notch floors at 32pt without a safe area")

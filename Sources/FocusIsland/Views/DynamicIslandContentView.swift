@@ -345,6 +345,10 @@ struct DynamicIslandContentView: View {
         // The layer is clipped to `AppleNotchShape`; strokes are inset so the clip does not cut
         // them (or their glow) in half along the sides and the bottom.
         let strokeInset: CGFloat = 1.5
+        // Below the concave top corner the side edge is straight at `fillet`, so at the height of
+        // the time the visible black ear runs from the notch edge to the outline: the ear width
+        // minus the outline (inset 1.5 + half of the 2.4 progress stroke ≈ 3).
+        let timerEarOutlineInset: CGFloat = 3
         let tagColor = Color(hex: timerStore.currentTag?.colorHex ?? StudyTag.defaultColorHex)
         let headline = usageHeadline
         let activeColor: Color = vm.usageOnly
@@ -405,9 +409,10 @@ struct DynamicIslandContentView: View {
                         .accessibilityLabel(timerStore.currentTag?.name ?? t("学习", "Study"))
                     }
                 }
-                .padding(.leading, vm.usageOnly ? 8 : 10)
-                .padding(.trailing, 4)
-                .frame(width: earW, alignment: .leading)
+                // Timer mode: centered in the black ear (mirror of the time on the right).
+                .padding(.leading, vm.usageOnly ? 8 : timerEarOutlineInset)
+                .padding(.trailing, vm.usageOnly ? 4 : 0)
+                .frame(width: earW, alignment: vm.usageOnly ? .leading : .center)
 
                 // Hardware notch: nothing is drawn behind it.
                 Color.clear
@@ -435,9 +440,11 @@ struct DynamicIslandContentView: View {
                 }
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
-                .padding(.leading, 2)
-                .padding(.trailing, vm.usageOnly ? 8 : 6)
-                .frame(width: earW, alignment: .trailing)
+                // Timer mode: centered between the notch edge and the outline, so the time no
+                // longer hugs the notch.
+                .padding(.leading, vm.usageOnly ? 2 : 0)
+                .padding(.trailing, vm.usageOnly ? 8 : timerEarOutlineInset)
+                .frame(width: earW, alignment: vm.usageOnly ? .trailing : .center)
             }
             // The concave top corners take `fillet` on each side; content starts past them.
             .padding(.horizontal, fillet)
