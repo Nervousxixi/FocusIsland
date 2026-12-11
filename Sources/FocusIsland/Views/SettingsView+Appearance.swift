@@ -29,7 +29,7 @@ struct AppearanceSettingsPage: View, SettingsPageSupport {
                 Text(t("夜晚深色主题（默认黑蓝）", "Dark Palette"))
             } footer: {
                 footnote(t(
-                    "「玻璃底色」与「玻璃不透明度」用于菜单栏面板和屏幕边缘浮窗；灵动岛保持纯黑以融合屏幕边框。",
+                    "「玻璃底色」与「玻璃不透明度」用于菜单栏面板和屏幕边缘浮窗；专注岛保持纯黑以融合屏幕边框。",
                     "Glass tint and opacity apply to the menu bar popover and screen-edge panel; Dynamic Island stays pure black to blend with the display."
                 ))
             }

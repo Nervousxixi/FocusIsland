@@ -227,7 +227,7 @@ struct UsageSettingsPage: View, SettingsPageSupport {
                             .controlSize(.mini)
                             // The last enabled platform stays on.
                             .disabled(!themeManager.surfaces.canDisablePlatform(platform) && isEnabled)
-                            .help(t("在灵动岛与菜单栏显示并刷新此平台", "Show and poll this platform"))
+                            .help(t("在专注岛与菜单栏显示并刷新此平台", "Show and poll this platform"))
                             .accessibilityLabel(t("启用 \(platform.fullName)", "Enable \(platform.fullName)"))
                         }
                         if usageOn, isEnabled, !snap.state.isConnected, let hint = platformActionHint[platform] {
@@ -270,7 +270,7 @@ struct UsageSettingsPage: View, SettingsPageSupport {
                 Text(t("平台连接", "Platform Connections"))
             } footer: {
                 footnote(t(
-                    "关闭某个平台后，它会从灵动岛与菜单栏隐藏，并停止刷新配额。AI 用量监控开启时至少保留一个平台。",
+                    "关闭某个平台后，它会从专注岛与菜单栏隐藏，并停止刷新配额。AI 用量监控开启时至少保留一个平台。",
                     "Turning a platform off hides it from the island and menu bar and stops polling it. At least one platform stays on while AI Usage Monitor is on."
                 ))
             }

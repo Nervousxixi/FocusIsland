@@ -232,6 +232,7 @@ extension FocusIslandTestRunner {
             check(AppLanguage.allCases == [.system, .zhHans, .zhHant, .english, .japanese, .french, .spanish, .korean], "language picker order includes all 7 languages")
             check(AppLanguage.resolved(preferredLanguages: ["zh-Hant-TW"]) == .zhHant && AppLanguage.resolved(preferredLanguages: ["zh-HK"]) == .zhHant, "Traditional Chinese locales resolve to zhHant")
             check(L10n.toTraditionalChinese("灵动岛设置与菜单栏") == "動態島設定與選單列", "Traditional Chinese terminology mapping")
+            check(L10n.toTraditionalChinese("专注岛设置") == "專注島設定", "Traditional Chinese Focus Island name")
             check(L10n.toTraditionalChinese("Token 账本") == "Token 帳本", "zh-Hant: ledger title uses 帳, not 賬")
             check(L10n.toTraditionalChinese("缓存命中") == "快取命中" && L10n.toTraditionalChinese("实时速度") == "即時速度", "zh-Hant: Token Ledger cache / live-speed wording")
             check(L10n.toTraditionalChinese("日志里的模型") == "日誌裡的模型" && L10n.toTraditionalChinese("想从哪里打开？") == "想從哪裡打開？", "zh-Hant: locative 里 becomes 裡")
@@ -659,7 +660,7 @@ extension FocusIslandTestRunner {
             check(L10n.t("专注", "Focus", language: .japanese) == "集中", "Japanese Focus")
             check(L10n.t("正计时", "Stopwatch", language: .french) == "Chronomètre", "French Stopwatch")
             check(L10n.t("学习历史", "Study History", language: .spanish) == "Historial de estudio", "Spanish Study History")
-            check(L10n.t("灵动岛", "Dynamic Island", language: .korean) == "Dynamic Island", "Korean Dynamic Island")
+            check(L10n.t("专注岛", "Dynamic Island", language: .korean) == "Dynamic Island", "Korean Dynamic Island")
             check(L10n.t("剩余 \(89)%", "89% left", language: .japanese) == "残り 89%", "Japanese dynamic remaining %")
             check(L10n.t("剩余 \(89)%", "89% left", language: .korean) == "89% 남음", "Korean dynamic remaining %")
         }

@@ -186,7 +186,7 @@ struct TimerSettingsPage: View, SettingsPageSupport {
             Section(t("提醒", "Sounds & Notifications")) {
                 Toggle(t("计时结束播放提示音", "Play Sound When a Phase Ends"), isOn: timerSetting(\.soundEnabled))
                 Toggle(
-                    t("计时结束发送系统通知（灵动岛弹卡片时不重复发）", "Send System Notification (Skipped When Card Shows)"),
+                    t("计时结束发送系统通知（专注岛弹卡片时不重复发）", "Send System Notification (Skipped When Card Shows)"),
                     isOn: timerSetting(\.notificationsEnabled)
                 )
             }

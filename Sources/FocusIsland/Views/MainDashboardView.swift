@@ -63,10 +63,10 @@ struct MainDashboardView: View, @MainActor Equatable {
     private var hintText: String {
         let s = themeManager.surfaces
         guard s.enableGlobalHotkeys else {
-            return t("右键灵动岛：菜单　·　Esc 或双指上滑：收起", "Right-click: menu · Esc / swipe up: collapse")
+            return t("右键专注岛：菜单　·　Esc 或双指上滑：收起", "Right-click: menu · Esc / swipe up: collapse")
         }
         let island = "\(s.hotkeyToggleIsland.displayString) " + t("打开 / 收起", "show/hide")
-        let menu = t("右键灵动岛：菜单", "Right-click: menu")
+        let menu = t("右键专注岛：菜单", "Right-click: menu")
         return showTimer
             ? "\(s.hotkeyToggleTimer.displayString) " + t("开始 / 暂停", "start/pause") + t("　·　", " · ") + island + t("　·　", " · ") + menu
             : island + t("　·　", " · ") + menu + t("　·　", " · ") + t("Esc 收起", "Esc: collapse")

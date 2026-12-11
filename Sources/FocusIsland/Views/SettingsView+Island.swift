@@ -32,7 +32,7 @@ struct IslandSettingsPage: View, SettingsPageSupport {
                     HStack(spacing: 8) {
                         Image(systemName: "eye.slash")
                             .foregroundStyle(.secondary)
-                        Text(t("灵动岛当前已关闭，以下设置在开启后生效。", "Dynamic Island is off. Turn it on to use these settings."))
+                        Text(t("专注岛当前已关闭，以下设置在开启后生效。", "Dynamic Island is off. Turn it on to use these settings."))
                             .font(.system(size: 12))
                         Spacer()
                         Button(t("开启", "Turn On")) {
@@ -92,7 +92,7 @@ struct IslandSettingsPage: View, SettingsPageSupport {
                 }
                 .disabled(!surfaces.hoverToExpandControlEnabled)
                 Toggle(
-                    t("空闲时隐藏灵动岛（关闭则常驻药丸）", "Hide When Idle"),
+                    t("空闲时隐藏专注岛（关闭则常驻药丸）", "Hide When Idle"),
                     isOn: $themeManager.surfaces.hideIslandWhenIdle
                 )
                 .disabled(!surfaces.hideIslandWhenIdleControlEnabled)
@@ -129,7 +129,7 @@ struct IslandSettingsPage: View, SettingsPageSupport {
                 }
                 .disabled(!surfaces.completionCardControlEnabled)
                 HStack {
-                    Text(t("在灵动岛上看一次效果", "Preview on Dynamic Island"))
+                    Text(t("在专注岛上看一次效果", "Preview on Dynamic Island"))
                         .foregroundStyle(.secondary)
                     Spacer()
                     Button(t("预览", "Preview")) { timerStore.triggerPreviewCompletionAlert() }

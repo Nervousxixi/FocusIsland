@@ -162,7 +162,7 @@ struct QuickPalettePopover: View {
                 glassOpacityRow
                 if isAppleIsland {
                     Text(t(
-                        "玻璃设置用于菜单栏和边缘浮窗（灵动岛保持纯黑）。",
+                        "玻璃设置用于菜单栏和边缘浮窗（专注岛保持纯黑）。",
                         "Glass settings apply to the menu bar and edge panel (the Dynamic Island stays pure black)."
                     ))
                     .font(.system(size: 10))

@@ -96,6 +96,7 @@ public enum L10n {
     private static let traditionalTerms: [(String, String)] = [
         ("屏幕边缘磁吸浮窗", "螢幕邊緣磁吸浮動視窗"),
         ("边缘浮窗", "邊緣浮動視窗"),
+        ("专注岛", "專注島"),
         ("灵动岛", "動態島"),
         ("菜单栏", "選單列"),
         ("应用程序", "應用程式"),
