@@ -42,7 +42,7 @@ enum SettingsCategory: String, CaseIterable, Identifiable {
     func title(language: ResolvedLanguage) -> String {
         switch self {
         case .general: return L10n.t("通用与语言", "General", language: language)
-        case .island: return L10n.t("专注岛", "Dynamic Island", language: language)
+        case .island: return L10n.t("专注岛", "Focus Island", language: language)
         case .timer: return L10n.t("计时器", "Timer", language: language)
         case .studyHistory: return L10n.t("学习历史", "Study History", language: language)
         case .tokenLedger: return L10n.t("Token 账本", "Token Ledger", language: language)

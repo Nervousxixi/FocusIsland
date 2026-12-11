@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Changed
+- The app's own island is now called **Focus Island** in English (was "Dynamic Island") and **专注岛 / 專注島** in Chinese (was 灵动岛 / 動態島), in Settings, the menu bar, onboarding, feature previews, the website and the READMEs. Text about Apple's own system island keeps its name.
 - The optional Grok Bot build flag is now `FOCUSISLAND_GROKBOT` (Swift compilation condition and environment variable). The old `LUMEN_GROKBOT` variable still works as a fallback; `build_app.sh` prints a note when it is used.
 - The data directory override is now only `FOCUSISLAND_DATA_DIR`.
 ### Removed

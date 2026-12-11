@@ -13,7 +13,7 @@ Describe the problem you are trying to solve or the workflow you would like to i
 ## Proposed Solution
 
 Describe how the feature should work from the user's perspective.
-- **Affected area(s):** (Dynamic Island / Classic Notch / Menu Bar / Screen-Edge Panel / Study Timer & History / AI Usage Monitor / Settings / Localization)
+- **Affected area(s):** (Focus Island / Classic Notch / Menu Bar / Screen-Edge Panel / Study Timer & History / AI Usage Monitor / Settings / Localization)
 - **Expected interaction or UI:** ...
 
 ## Display & Hardware Context *(optional)*

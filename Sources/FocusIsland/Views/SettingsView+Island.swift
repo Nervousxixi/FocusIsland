@@ -32,7 +32,7 @@ struct IslandSettingsPage: View, SettingsPageSupport {
                     HStack(spacing: 8) {
                         Image(systemName: "eye.slash")
                             .foregroundStyle(.secondary)
-                        Text(t("专注岛当前已关闭，以下设置在开启后生效。", "Dynamic Island is off. Turn it on to use these settings."))
+                        Text(t("专注岛当前已关闭，以下设置在开启后生效。", "Focus Island is off. Turn it on to use these settings."))
                             .font(.system(size: 12))
                         Spacer()
                         Button(t("开启", "Turn On")) {
@@ -107,7 +107,7 @@ struct IslandSettingsPage: View, SettingsPageSupport {
                 } else if surfaces.enabledEntryCount <= 1 {
                     footnote(t(
                         "仅剩唯一入口时会自动禁用「空闲时隐藏」，避免找不到 App。",
-                        "Hide When Idle is disabled while Dynamic Island is the only enabled entry point."
+                        "Hide When Idle is disabled while Focus Island is the only enabled entry point."
                     ))
                 } else if surfaces.effectiveHideIslandWhenIdle {
                     footnote(t(
@@ -129,7 +129,7 @@ struct IslandSettingsPage: View, SettingsPageSupport {
                 }
                 .disabled(!surfaces.completionCardControlEnabled)
                 HStack {
-                    Text(t("在专注岛上看一次效果", "Preview on Dynamic Island"))
+                    Text(t("在专注岛上看一次效果", "Preview on Focus Island"))
                         .foregroundStyle(.secondary)
                     Spacer()
                     Button(t("预览", "Preview")) { timerStore.triggerPreviewCompletionAlert() }

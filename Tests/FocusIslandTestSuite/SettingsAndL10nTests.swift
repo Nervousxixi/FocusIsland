@@ -531,7 +531,7 @@ extension FocusIslandTestRunner {
             // Unified English copy for display style, island slot options, and System language.
             check(AppLanguage.system.displayName(english: true) == AppearancePreference.system.displayName(english: true), "language and appearance share 'System' label")
             check(HardwareStyleOverride.automatic.displayName(english: true) == "Auto-Detect Display (Recommended)", "hardware style automatic uses Title Case")
-            check(HardwareStyleOverride.dynamicIslandOLED.displayName(english: true) == "OLED Floating Dynamic Island", "hardware style OLED uses Title Case")
+            check(HardwareStyleOverride.dynamicIslandOLED.displayName(english: true) == "OLED Floating Focus Island", "hardware style OLED uses Title Case")
             check(HardwareStyleOverride.legacyNotch.displayName(english: true) == "Classic Notch (Flush Top)", "hardware style classic notch uses concise Title Case")
             // The automatic slot label says what sets it apart from "Side Bubble During Media or Camera".
             check(IslandSlotOverride.automatic.displayName(english: true) == "Auto (Center in Full Screen)", "slot automatic names its full-screen behavior")
@@ -660,7 +660,7 @@ extension FocusIslandTestRunner {
             check(L10n.t("专注", "Focus", language: .japanese) == "集中", "Japanese Focus")
             check(L10n.t("正计时", "Stopwatch", language: .french) == "Chronomètre", "French Stopwatch")
             check(L10n.t("学习历史", "Study History", language: .spanish) == "Historial de estudio", "Spanish Study History")
-            check(L10n.t("专注岛", "Dynamic Island", language: .korean) == "Dynamic Island", "Korean Dynamic Island")
+            check(L10n.t("专注岛", "Focus Island", language: .korean) == "Focus Island", "Korean Focus Island")
             check(L10n.t("剩余 \(89)%", "89% left", language: .japanese) == "残り 89%", "Japanese dynamic remaining %")
             check(L10n.t("剩余 \(89)%", "89% left", language: .korean) == "89% 남음", "Korean dynamic remaining %")
         }

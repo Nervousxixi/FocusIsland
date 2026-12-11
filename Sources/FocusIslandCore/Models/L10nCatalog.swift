@@ -80,7 +80,7 @@ public enum L10nCatalog {
                 ko: "태그 \(name) 이름 변경"
             ).text(for: lang)
         }
-        if en.hasPrefix("Enable ") && en != "Enable Global Shortcuts" && en != "Enable Study Timer in General first." && en != "Enable Study Timer, Dynamic Island, and Completion Card first." {
+        if en.hasPrefix("Enable ") && en != "Enable Global Shortcuts" && en != "Enable Study Timer in General first." && en != "Enable Study Timer, Focus Island, and Completion Card first." {
             let name = String(en.dropFirst("Enable ".count))
             return Translations(
                 ja: "\(name) を有効化",
@@ -107,7 +107,7 @@ public enum L10nCatalog {
                 ko: "16진수 색상 \(hex)"
             ).text(for: lang)
         }
-        if en.hasPrefix("Preview ") && en != "Preview on Dynamic Island" && en != "Preview on Island" {
+        if en.hasPrefix("Preview ") && en != "Preview on Focus Island" && en != "Preview on Island" {
             let title = String(en.dropFirst("Preview ".count))
             return Translations(
                 ja: "「\(title)」をプレビュー",
@@ -229,7 +229,7 @@ public enum L10nCatalog {
         "Clear All": Translations(ja: "すべて消去", fr: "Tout effacer", es: "Borrar todo", ko: "모두 지우기"),
         "Clear all study history?": Translations(ja: "学習履歴をすべて消去しますか？", fr: "Effacer tout l’historique d’étude ?", es: "¿Borrar todo el historial de estudio?", ko: "모든 학습 기록을 지울까요?"),
         "Click": Translations(ja: "クリック", fr: "Clic", es: "Clic", ko: "클릭"),
-        "Click Dynamic Island": Translations(ja: "Dynamic Island をクリック", fr: "Cliquez sur Dynamic Island", es: "Haz clic en Dynamic Island", ko: "Dynamic Island 클릭"),
+        "Click Focus Island": Translations(ja: "Focus Island をクリック", fr: "Cliquez sur Focus Island", es: "Haz clic en Focus Island", ko: "Focus Island 클릭"),
         "Click Outside": Translations(ja: "外側をクリック", fr: "Clic extérieur", es: "Clic fuera", ko: "바깥 클릭"),
         "Click a button, then press a new shortcut. Press Esc to cancel.": Translations(ja: "ボタンをクリックしてから新しいショートカットを押してください（Esc で中止）。", fr: "Cliquez puis saisissez un raccourci. Échap pour annuler.", es: "Haz clic y pulsa el nuevo atajo. Esc para cancelar.", ko: "버튼을 누른 뒤 새 단축키를 입력하세요. Esc로 취소합니다."),
         "Click the menu bar icon": Translations(ja: "メニューバーアイコンをクリック", fr: "Cliquez sur l’icône de la barre des menus", es: "Haz clic en la barra de menús", ko: "메뉴 막대 아이콘 클릭"),
@@ -283,16 +283,16 @@ public enum L10nCatalog {
         "Drag the panel to a left or right screen edge to snap it into a 3pt pulsing blue strip; hover over it to slide out the full panel. You can also hide the strip when idle.": Translations(ja: "パネルを画面の左右端にドラッグすると青いバーに吸着し、ホバーで再展開します。待機時の非表示も可能です。", fr: "Glissez le panneau vers un bord pour le réduire en barre bleue ; survolez pour le rouvrir.", es: "Arrastra el panel a un borde para acoplarlo como barra azul; pasa el cursor para abrirlo.", ko: "패널을 화면 좌우 가장자리로 끌면 파란 막대로 붙고, 마우스를 올리면 펼쳐집니다."),
         "Drag to reorder": Translations(ja: "ドラッグして並び替え", fr: "Glisser pour réorganiser", es: "Arrastrar para ordenar", ko: "드래그하여 순서 변경"),
         "Durations": Translations(ja: "時間設定", fr: "Durées", es: "Duraciones", ko: "시간 설정"),
-        "Dynamic Island": Translations(ja: "Dynamic Island", fr: "Dynamic Island", es: "Dynamic Island", ko: "Dynamic Island"),
-        "Dynamic Island Position": Translations(ja: "Dynamic Island の位置", fr: "Position de Dynamic Island", es: "Posición de Dynamic Island", ko: "Dynamic Island 위치"),
-        "Dynamic Island is off. Turn it on to use these settings.": Translations(ja: "Dynamic Island はオフです。設定を使うにはオンにしてください。", fr: "Dynamic Island est désactivée. Activez-la pour utiliser ces réglages.", es: "Dynamic Island está desactivada. Actívala para usar estos ajustes.", ko: "Dynamic Island가 꺼져 있습니다. 설정을 쓰려면 켜세요."),
-        "Dynamic Island shows your highest-usage AI platform, with no timer.": Translations(ja: "タイマーなしで最も使用率の高いAIプラットフォームを表示します。", fr: "Affiche la plateforme IA la plus utilisée, sans minuteur.", es: "Muestra la plataforma de IA con más uso, sin temporizador.", ko: "타이머 없이 사용량이 가장 높은 AI 플랫폼만 표시합니다."),
+        "Focus Island": Translations(ja: "Focus Island", fr: "Focus Island", es: "Focus Island", ko: "Focus Island"),
+        "Focus Island Position": Translations(ja: "Focus Island の位置", fr: "Position de Focus Island", es: "Posición de Focus Island", ko: "Focus Island 위치"),
+        "Focus Island is off. Turn it on to use these settings.": Translations(ja: "Focus Island はオフです。設定を使うにはオンにしてください。", fr: "Focus Island est désactivée. Activez-la pour utiliser ces réglages.", es: "Focus Island está desactivada. Actívala para usar estos ajustes.", ko: "Focus Island가 꺼져 있습니다. 설정을 쓰려면 켜세요."),
+        "Focus Island shows your highest-usage AI platform, with no timer.": Translations(ja: "タイマーなしで最も使用率の高いAIプラットフォームを表示します。", fr: "Affiche la plateforme IA la plus utilisée, sans minuteur.", es: "Muestra la plataforma de IA con más uso, sin temporizador.", ko: "타이머 없이 사용량이 가장 높은 AI 플랫폼만 표시합니다."),
         "Eco": Translations(ja: "省電力", fr: "Éco", es: "Eco", ko: "절전"),
         "Edge Side": Translations(ja: "配置側", fr: "Côté", es: "Borde", ko: "배치 위치"),
         "Editing the palette of the current appearance": Translations(ja: "現在の外観モードの配色を編集中", fr: "Édition de la palette du thème actuel", es: "Editando la paleta del tema actual", ko: "현재 화면 모드의 색상 편집 중"),
         "Enable Global Shortcuts": Translations(ja: "グローバルショートカットを有効にする", fr: "Activer les raccourcis globaux", es: "Activar atajos globales", ko: "전역 단축키 활성화"),
         "Enable Study Timer in General first.": Translations(ja: "先に「一般」で学習タイマーを有効にしてください。", fr: "Activez d’abord le minuteur dans Général.", es: "Activa primero el temporizador en General.", ko: "먼저 일반 설정에서 학습 타이머를 켜세요."),
-        "Enable Study Timer, Dynamic Island, and Completion Card first.": Translations(ja: "先に学習タイマー・Dynamic Island・完了カードを有効にしてください。", fr: "Activez d’abord le minuteur, Dynamic Island et la carte de fin.", es: "Activa primero temporizador, Dynamic Island y tarjeta de fin.", ko: "먼저 학습 타이머, Dynamic Island, 완료 카드를 켜세요."),
+        "Enable Study Timer, Focus Island, and Completion Card first.": Translations(ja: "先に学習タイマー・Focus Island・完了カードを有効にしてください。", fr: "Activez d’abord le minuteur, Focus Island et la carte de fin.", es: "Activa primero temporizador, Focus Island y tarjeta de fin.", ko: "먼저 학습 타이머, Focus Island, 완료 카드를 켜세요."),
         "Entered as remaining %: a platform turns yellow when what is left drops to the Warn value or below, and red at the Crit value or below. When any connected platform crosses one, both its card and the menu bar badge alert.": Translations(ja: "残量の割合で入力：残りが黄色のしきい値以下で黄色、赤のしきい値以下で赤になります。接続中のいずれかのプラットフォームが達すると、カードとメニューバーのバッジも警告表示になります。", fr: "Saisi en % restant : une plateforme passe au jaune quand ce qui reste descend au seuil d’alerte ou en dessous, et au rouge au seuil critique ou en dessous. Dès qu’une plateforme connectée en franchit un, sa carte et la pastille de la barre des menus l’indiquent.", es: "Se introduce como % restante: una plataforma se vuelve amarilla cuando lo que queda baja al valor de aviso o menos, y roja al valor crítico o menos. Si cualquier plataforma conectada cruza uno, su tarjeta y la insignia de la barra de menús lo indican.", ko: "남은 비율로 입력: 남은 양이 노랑 기준 이하로 떨어지면 노랑, 빨강 기준 이하로 떨어지면 빨강이 됩니다. 연결된 플랫폼 중 하나라도 기준에 닿으면 카드와 메뉴 막대 배지가 함께 경고합니다."),
         "Entry Points": Translations(ja: "表示場所", fr: "Points d’accès", es: "Puntos de acceso", ko: "진입 위치"),
         "Esc: collapse": Translations(ja: "Esc: 閉じる", fr: "Échap : réduire", es: "Esc: contraer", ko: "Esc: 접기"),
@@ -321,8 +321,8 @@ public enum L10nCatalog {
         "Glass": Translations(ja: "ガラス", fr: "Verre", es: "Cristal", ko: "유리"),
         "Glass Opacity": Translations(ja: "ガラスの不透明度", fr: "Opacité du verre", es: "Opacidad del cristal", ko: "유리 불투명도"),
         "Glass Tint": Translations(ja: "ガラスの色合い", fr: "Teinte du verre", es: "Tinte del cristal", ko: "유리 색조"),
-        "Glass settings apply to the menu bar and edge panel (the Dynamic Island stays pure black).": Translations(ja: "ガラス設定はメニューバーとエッジパネルに適用されます（Dynamic Island は純黒のまま）。", fr: "Les réglages du verre s’appliquent au menu et au panneau latéral (Dynamic Island reste noire).", es: "El cristal se aplica al menú y al panel lateral (Dynamic Island sigue en negro puro).", ko: "유리 설정은 메뉴 막대와 가장자리 패널에 적용됩니다(Dynamic Island는 순수 블랙 유지)."),
-        "Glass tint and opacity apply to the menu bar popover and screen-edge panel; Dynamic Island stays pure black to blend with the display.": Translations(ja: "ガラスの色合いと不透明度はメニューバーと画面端パネルに適用されます。Dynamic Island はベゼルになじむ純黒のままです。", fr: "La teinte et l’opacité s’appliquent aux panneaux flottants ; Dynamic Island reste noire.", es: "El tinte y la opacidad se aplican a los paneles flotantes; Dynamic Island sigue en negro puro.", ko: "유리 색조와 불투명도는 메뉴 막대와 가장자리 패널에 적용되며, Dynamic Island는 순수 블랙을 유지합니다."),
+        "Glass settings apply to the menu bar and edge panel (the Focus Island stays pure black).": Translations(ja: "ガラス設定はメニューバーとエッジパネルに適用されます（Focus Island は純黒のまま）。", fr: "Les réglages du verre s’appliquent au menu et au panneau latéral (Focus Island reste noire).", es: "El cristal se aplica al menú y al panel lateral (Focus Island sigue en negro puro).", ko: "유리 설정은 메뉴 막대와 가장자리 패널에 적용됩니다(Focus Island는 순수 블랙 유지)."),
+        "Glass tint and opacity apply to the menu bar popover and screen-edge panel; Focus Island stays pure black to blend with the display.": Translations(ja: "ガラスの色合いと不透明度はメニューバーと画面端パネルに適用されます。Focus Island はベゼルになじむ純黒のままです。", fr: "La teinte et l’opacité s’appliquent aux panneaux flottants ; Focus Island reste noire.", es: "El tinte y la opacidad se aplican a los paneles flotantes; Focus Island sigue en negro puro.", ko: "유리 색조와 불투명도는 메뉴 막대와 가장자리 패널에 적용되며, Focus Island는 순수 블랙을 유지합니다."),
         "Global Shortcuts": Translations(ja: "グローバルショートカット", fr: "Raccourcis globaux", es: "Atajos globales", ko: "전역 단축키"),
         "Global shortcuts are off in Settings › General; turn them back on anytime.": Translations(ja: "設定 › 一般 でグローバルショートカットがオフになっています。", fr: "Les raccourcis globaux sont désactivés dans Réglages › Général.", es: "Los atajos globales están desactivados en Ajustes › General.", ko: "설정 › 일반에서 전역 단축키가 꺼져 있습니다."),
         "Glow": Translations(ja: "グロー", fr: "Lueur", es: "Brillo", ko: "광채"),
@@ -334,7 +334,7 @@ public enum L10nCatalog {
         "Hidden-when-idle is disabled while only one entry point remains.": Translations(ja: "入口が1つだけのときは待機時非表示を無効にします。", fr: "Le masquage au repos est désactivé s’il ne reste qu’un seul accès.", es: "Ocultar en reposo se desactiva si solo queda un punto de acceso.", ko: "진입점이 하나만 남으면 대기 시 숨기기가 자동으로 비활성화됩니다."),
         "Hide Edge Strip When Idle": Translations(ja: "待機時にエッジバーを隠す", fr: "Masquer la barre latérale au repos", es: "Ocultar barra lateral en reposo", ko: "대기 시 가장자리 바 숨기기"),
         "Hide When Idle": Translations(ja: "待機時に非表示", fr: "Masquer au repos", es: "Ocultar en reposo", ko: "대기 시 숨기기"),
-        "Hide When Idle is disabled while Dynamic Island is the only enabled entry point.": Translations(ja: "入口が Dynamic Island のみのときは待機時非表示が無効になります。", fr: "Masquer au repos est désactivé si Dynamic Island est le seul accès.", es: "Ocultar en reposo se desactiva si Dynamic Island es el único acceso.", ko: "Dynamic Island만 켜져 있을 때는 대기 시 숨기기가 비활성화됩니다."),
+        "Hide When Idle is disabled while Focus Island is the only enabled entry point.": Translations(ja: "入口が Focus Island のみのときは待機時非表示が無効になります。", fr: "Masquer au repos est désactivé si Focus Island est le seul accès.", es: "Ocultar en reposo se desactiva si Focus Island es el único acceso.", ko: "Focus Island만 켜져 있을 때는 대기 시 숨기기가 비활성화됩니다."),
         "Hide When Idle only applies while Study Timer is enabled.": Translations(ja: "「待機時に非表示」は学習タイマーがオンのときのみ有効です。", fr: "Masquer au repos nécessite le minuteur d’étude.", es: "Ocultar en reposo solo aplica con el temporizador activo.", ko: "대기 시 숨기기는 학습 타이머가 켜진 경우에만 적용됩니다."),
         "Hold 0.5s": Translations(ja: "0.5秒長押し", fr: "Maintenir 0,5 s", es: "Mantener 0,5 s", ko: "0.5초 길게 누르기"),
         "Hover Top": Translations(ja: "上端にホバー", fr: "Survol en haut", es: "Cursor arriba", ko: "상단 호버"),
@@ -384,8 +384,8 @@ public enum L10nCatalog {
         "Not linked": Translations(ja: "未接続", fr: "Non lié", es: "Sin vincular", ko: "미연결"),
         "Note: Due to macOS system protections, the system Music/Camera island still appears on top while media or capture is active.": Translations(ja: "注意：macOS の保護仕様により、メディア再生やカメラ使用中はシステム側の島が常に前面に表示されます。", fr: "Remarque : macOS affiche toujours l’îlot système au premier plan pendant les médias ou la caméra.", es: "Nota: por protección de macOS, la isla del sistema siempre aparece encima con música o cámara.", ko: "참고: macOS 시스템 보호 정책으로 미디어 또는 카메라 사용 시 시스템 아일랜드가 위에 표시됩니다."),
         "OK": Translations(ja: "OK", fr: "OK", es: "Aceptar", ko: "확인"),
-        "OLED Floating Dynamic Island": Translations(ja: "OLED フローティング Dynamic Island", fr: "Dynamic Island OLED flottante", es: "Dynamic Island OLED flotante", ko: "OLED 플로팅 Dynamic Island"),
-        "OLED models have a floating camera pill, so Dynamic Island sits below the top edge; notched models blend flush into the bezel. Auto-detection works for most Macs, or you can switch manually to preview.": Translations(ja: "OLEDモデルはカメラ周囲に浮かび、ノッチモデルは上端ベゼルになじみます。通常は自動検出のまま、プレビュー時は手動切替できます。", fr: "Les modèles OLED ont une pilule flottante ; les modèles à encoche se fondent dans la bordure.", es: "Los modelos OLED flotan bajo el borde superior; los modelos con notch se funden con el bisel.", ko: "OLED 모델은 상단 여백 아래에 뜨며, 노치 모델은 베젤에 밀착됩니다. 보통 자동 감지를 권장합니다."),
+        "OLED Floating Focus Island": Translations(ja: "OLED フローティング Focus Island", fr: "Focus Island OLED flottante", es: "Focus Island OLED flotante", ko: "OLED 플로팅 Focus Island"),
+        "OLED models have a floating camera pill, so Focus Island sits below the top edge; notched models blend flush into the bezel. Auto-detection works for most Macs, or you can switch manually to preview.": Translations(ja: "OLEDモデルはカメラ周囲に浮かび、ノッチモデルは上端ベゼルになじみます。通常は自動検出のまま、プレビュー時は手動切替できます。", fr: "Les modèles OLED ont une pilule flottante ; les modèles à encoche se fondent dans la bordure.", es: "Los modelos OLED flotan bajo el borde superior; los modelos con notch se funden con el bisel.", ko: "OLED 모델은 상단 여백 아래에 뜨며, 노치 모델은 베젤에 밀착됩니다. 보통 자동 감지를 권장합니다."),
         "Offline": Translations(ja: "オフライン", fr: "Hors ligne", es: "Sin conexión", ko: "오프라인"),
         "Once signed in, you can close this Terminal window — FocusIsland will refresh your usage automatically.": Translations(ja: "ログイン完了後、このターミナルウィンドウを閉じても自動で更新されます。", fr: "Une fois connecté, vous pouvez fermer ce Terminal : l’actualisation est automatique.", es: "Al iniciar sesión puedes cerrar esta terminal; FocusIsland actualizará el uso.", ko: "로그인 후 터미널 창을 닫아도 FocusIsland가 사용량을 자동 갱신합니다."),
         "Open Dashboard": Translations(ja: "ダッシュボードを開く", fr: "Ouvrir le panneau", es: "Abrir panel", ko: "대시보드 열기"),
@@ -414,7 +414,7 @@ public enum L10nCatalog {
         "Press Esc or click outside": Translations(ja: "Esc または外側をクリック", fr: "Échap ou clic à l’extérieur", es: "Esc o clic fuera", ko: "Esc 또는 바깥 클릭"),
         "Press shortcut…": Translations(ja: "ショートカットを入力…", fr: "Saisissez le raccourci…", es: "Pulsa el atajo…", ko: "단축키 입력…"),
         "Preview": Translations(ja: "プレビュー", fr: "Aperçu", es: "Vista previa", ko: "미리보기"),
-        "Preview on Dynamic Island": Translations(ja: "Dynamic Island でプレビュー", fr: "Aperçu sur Dynamic Island", es: "Probar en Dynamic Island", ko: "Dynamic Island에서 미리보기"),
+        "Preview on Focus Island": Translations(ja: "Focus Island でプレビュー", fr: "Aperçu sur Focus Island", es: "Probar en Focus Island", ko: "Focus Island에서 미리보기"),
         "Preview on Island": Translations(ja: "アイランドで実機プレビュー", fr: "Tester sur l’îlot", es: "Probar en la isla", ko: "아일랜드에서 미리보기"),
         "Purple": Translations(ja: "パープル", fr: "Violet", es: "Morado", ko: "보라"),
         "Quick start": Translations(ja: "クイックスタート", fr: "Démarrage rapide", es: "Inicio rápido", ko: "빠른 시작"),
@@ -441,7 +441,7 @@ public enum L10nCatalog {
         "Retry": Translations(ja: "再試行", fr: "Réessayer", es: "Reintentar", ko: "재시도"),
         "Right Edge": Translations(ja: "画面右端", fr: "Bord droit", es: "Borde derecho", ko: "화면 오른쪽"),
         "Right-Click": Translations(ja: "右クリック", fr: "Clic droit", es: "Clic derecho", ko: "우클릭"),
-        "Right-click Dynamic Island for a quick menu too. Global shortcuts are off in Settings › General; turn them back on anytime.": Translations(ja: "Dynamic Island を右クリックしてもメニューが開きます。グローバルショートカットはオフになっています。", fr: "Faites un clic droit sur Dynamic Island pour le menu. Raccourcis globaux désactivés.", es: "Haz clic derecho en Dynamic Island para abrir el menú. Atajos globales desactivados.", ko: "Dynamic Island를 우클릭해도 메뉴를 열 수 있습니다. 전역 단축키는 꺼져 있습니다."),
+        "Right-click Focus Island for a quick menu too. Global shortcuts are off in Settings › General; turn them back on anytime.": Translations(ja: "Focus Island を右クリックしてもメニューが開きます。グローバルショートカットはオフになっています。", fr: "Faites un clic droit sur Focus Island pour le menu. Raccourcis globaux désactivés.", es: "Haz clic derecho en Focus Island para abrir el menú. Atajos globales desactivados.", ko: "Focus Island를 우클릭해도 메뉴를 열 수 있습니다. 전역 단축키는 꺼져 있습니다."),
         "Right-click: menu": Translations(ja: "右クリック: メニュー", fr: "Clic droit : menu", es: "Clic der.: menú", ko: "우클릭: 메뉴"),
         "Right-click: menu · Esc / swipe up: collapse": Translations(ja: "右クリック: メニュー · Esc / 上スワイプ: 閉じる", fr: "Clic droit : menu · Échap / haut : réduire", es: "Clic der.: menú · Esc / arriba: contraer", ko: "우클릭: 메뉴 · Esc / 위로 쓸기: 접기"),
         "Ring and buttons": Translations(ja: "リングとボタン", fr: "Anneau et boutons", es: "Anillo y botones", ko: "링 및 버튼"),
@@ -454,7 +454,7 @@ public enum L10nCatalog {
         "Send System Notification (Skipped When Card Shows)": Translations(ja: "終了時にシステム通知を送信（カード表示時は省略）", fr: "Notification système (ignorée si la carte s’affiche)", es: "Notificación del sistema (se omite si sale la tarjeta)", ko: "종료 시 시스템 알림 전송(카드 표시 시 생략)"),
         "Settings…": Translations(ja: "設定…", fr: "Réglages…", es: "Ajustes…", ko: "설정…"),
         "Short Break": Translations(ja: "小休憩", fr: "Pause courte", es: "Descanso corto", ko: "짧은 휴식"),
-        "Show / Hide Dynamic Island": Translations(ja: "Dynamic Island を表示 / 非表示", fr: "Afficher / masquer Dynamic Island", es: "Mostrar / ocultar Dynamic Island", ko: "Dynamic Island 표시 / 숨기기"),
+        "Show / Hide Focus Island": Translations(ja: "Focus Island を表示 / 非表示", fr: "Afficher / masquer Focus Island", es: "Mostrar / ocultar Focus Island", ko: "Focus Island 표시 / 숨기기"),
         "Show Completion Card When a Phase Ends": Translations(ja: "フェーズ終了時に完了カードを表示", fr: "Afficher la carte de fin de phase", es: "Mostrar tarjeta al terminar fase", ko: "단계 종료 시 완료 카드 표시"),
         "Show Guide…": Translations(ja: "ガイドを表示…", fr: "Afficher le guide…", es: "Ver guía…", ko: "가이드 보기…"),
         "Show Usage As": Translations(ja: "使用量の表示", fr: "Afficher l’usage en", es: "Mostrar uso como", ko: "사용량 표시 방식"),
@@ -497,7 +497,7 @@ public enum L10nCatalog {
         "The FocusIsland icon at the top right opens the dashboard.": Translations(ja: "右上の FocusIsland アイコンからパネルを開けます。", fr: "L’icône FocusIsland en haut à droite ouvre le panneau.", es: "El icono de FocusIsland arriba a la derecha abre el panel.", ko: "오른쪽 상단 FocusIsland 아이콘을 누르면 대시보드가 열립니다."),
         "The blue strip expands into the dashboard and tucks away when you leave.": Translations(ja: "青いバーにホバーするとパネルが開き、離れると自動で戻ります。", fr: "La barre bleue se déploie en panneau et se rétracte ensuite.", es: "La barra azul se despliega en panel y se oculta al salir.", ko: "파란 막대에 마우스를 올리면 패널이 열리고 벗어나면 다시 들어갑니다."),
         "The pill shows your highest-usage platform and turns yellow, then red, as you approach the limit.": Translations(ja: "ピルには最も使用率が高いプラットフォームが表示され、上限に近づくと黄・赤に変化します。", fr: "La pilule affiche la plateforme la plus utilisée et passe au jaune puis au rouge.", es: "La píldora muestra la plataforma con más uso y cambia a amarillo y rojo.", ko: "알약 바에 가장 사용량이 높은 플랫폼이 표시되며 한도 근접 시 노랑/빨강으로 변합니다."),
-        "These gestures aren’t shown on Dynamic Island, but they always work. On a touchscreen, press and hold to right-click.": Translations(ja: "これらのジェスチャーは常に有効です。タッチ画面では長押しが右クリックになります。", fr: "Ces gestes fonctionnent toujours. Sur écran tactile, maintenez pour le clic droit.", es: "Estos gestos siempre están activos. En pantalla táctil, mantén pulsado para clic derecho.", ko: "이 제스처들은 항상 동작합니다. 터치스크린에서는 길게 누르기가 우클릭입니다."),
+        "These gestures aren’t shown on Focus Island, but they always work. On a touchscreen, press and hold to right-click.": Translations(ja: "これらのジェスチャーは常に有効です。タッチ画面では長押しが右クリックになります。", fr: "Ces gestes fonctionnent toujours. Sur écran tactile, maintenez pour le clic droit.", es: "Estos gestos siempre están activos. En pantalla táctil, mantén pulsado para clic derecho.", ko: "이 제스처들은 항상 동작합니다. 터치스크린에서는 길게 누르기가 우클릭입니다."),
         "Three things to know": Translations(ja: "3つの基本操作", fr: "Trois points clés", es: "Tres cosas clave", ko: "세 가지 핵심 기능"),
         "Time until quota resets": Translations(ja: "クォータリセットまでの残り時間", fr: "Temps avant réinitialisation", es: "Tiempo hasta el reinicio", ko: "할당량 초기화까지 남은 시간"),
         "Timer": Translations(ja: "タイマー", fr: "Minuteur", es: "Temporizador", ko: "타이머"),
@@ -519,9 +519,9 @@ public enum L10nCatalog {
         "Weekly (7d) usage for Claude/GPT models in Antigravity": Translations(ja: "Antigravity 内の Claude/GPT モデルの週間使用量（7日間）", fr: "Usage hebdomadaire (7 j) des modèles Claude/GPT sur Antigravity", es: "Uso semanal (7 d) de modelos Claude/GPT en Antigravity", ko: "Antigravity 내 Claude/GPT 모델 주간 사용량(7일)"),
         "Welcome Guide": Translations(ja: "ようこそガイド", fr: "Guide de bienvenue", es: "Guía de bienvenida", ko: "환영 가이드"),
         "Welcome to FocusIsland": Translations(ja: "FocusIsland へようこそ", fr: "Bienvenue dans FocusIsland", es: "Bienvenido a FocusIsland", ko: "FocusIsland에 오신 것을 환영합니다"),
-        "When a phase ends, this card appears from Dynamic Island so you can start the next phase right away. It auto-dismisses after about 20s and skips duplicate system notifications.": Translations(ja: "フェーズ終了時に Dynamic Island からこのカードが降りてすぐ次を開始できます（約20秒で自動終了・通知重複なし）。", fr: "À la fin d’une phase, cette carte s’affiche pour lancer la suivante (disparaît après ~20 s).", es: "Al terminar una fase, aparece esta tarjeta para iniciar la siguiente (se cierra tras ~20 s).", ko: "단계가 끝나면 Dynamic Island에서 이 카드가 내려와 바로 다음 단계를 시작할 수 있습니다."),
+        "When a phase ends, this card appears from Focus Island so you can start the next phase right away. It auto-dismisses after about 20s and skips duplicate system notifications.": Translations(ja: "フェーズ終了時に Focus Island からこのカードが降りてすぐ次を開始できます（約20秒で自動終了・通知重複なし）。", fr: "À la fin d’une phase, cette carte s’affiche pour lancer la suivante (disparaît après ~20 s).", es: "Al terminar una fase, aparece esta tarjeta para iniciar la siguiente (se cierra tras ~20 s).", ko: "단계가 끝나면 Focus Island에서 이 카드가 내려와 바로 다음 단계를 시작할 수 있습니다."),
         "When any connected platform crosses its warning or critical threshold, both its card and the menu bar badge alert.": Translations(ja: "いずれかのプラットフォームが警告・危険しきい値に達すると、カードとメニューバーに色がつきます。", fr: "Si une plateforme dépasse le seuil, sa carte et l’icône du menu changent de couleur.", es: "Cuando una plataforma supera el umbral, tanto su tarjeta como el icono cambian de color.", ko: "연결된 플랫폼이 임계값을 넘으면 카드와 메뉴 막대 배지가 함께 알림 색으로 바뀝니다."),
-        "When enabled, hovering over Dynamic Island for about 0.25s opens the compact card, and it closes about 0.4s after the pointer leaves. When off, click to open.": Translations(ja: "有効時、約0.25秒のホバーでミニカードが開き、離れて約0.4秒で閉じます。オフ時はクリックで開きます。", fr: "Activé, survolez ~0,25 s pour ouvrir et quittez ~0,4 s pour fermer. Sinon, cliquez.", es: "Al activarlo, pasa el cursor ~0,25 s para abrir y sal ~0,4 s para cerrar.", ko: "켜면 약 0.25초 호버 시 미니 카드가 열리고, 벗어나면 약 0.4초 후 닫힙니다."),
+        "When enabled, hovering over Focus Island for about 0.25s opens the compact card, and it closes about 0.4s after the pointer leaves. When off, click to open.": Translations(ja: "有効時、約0.25秒のホバーでミニカードが開き、離れて約0.4秒で閉じます。オフ時はクリックで開きます。", fr: "Activé, survolez ~0,25 s pour ouvrir et quittez ~0,4 s pour fermer. Sinon, cliquez.", es: "Al activarlo, pasa el cursor ~0,25 s para abrir y sal ~0,4 s para cerrar.", ko: "켜면 약 0.25초 호버 시 미니 카드가 열리고, 벗어나면 약 0.4초 후 닫힙니다."),
         "Where should FocusIsland appear?": Translations(ja: "FocusIsland をどこに表示しますか？", fr: "Où afficher FocusIsland ?", es: "¿Dónde mostrar FocusIsland?", ko: "FocusIsland를 어디에 표시할까요?"),
         "Works in any app. You can change the shortcut in Settings › General.": Translations(ja: "どのアプリからでも使えます。ショートカットは 設定 › 一般 で変更できます。", fr: "Fonctionne dans toute app. Modifiable dans Réglages › Général.", es: "Funciona en cualquier app. Cámbialo en Ajustes › General.", ko: "모든 앱에서 동작합니다. 단축키는 설정 › 일반에서 변경할 수 있습니다."),
         "agy CLI not found on this Mac. Install Antigravity (agy CLI) or open Antigravity first.": Translations(ja: "この Mac に agy CLI が見つかりません。Antigravity をインストールまたは起動してください。", fr: "CLI agy introuvable. Installez ou ouvrez Antigravity d’abord.", es: "No se encontró agy CLI. Instala o abre Antigravity primero.", ko: "이 Mac에서 agy CLI를 찾을 수 없습니다. Antigravity를 설치하거나 실행하세요."),

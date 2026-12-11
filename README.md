@@ -22,7 +22,7 @@
   <img src="docs/assets/demo.gif" alt="The island opening from a small pill into a focus card and closing again" width="600">
 </p>
 
-**FocusIsland** is a native macOS app that puts a study timer (Pomodoro + stopwatch) and an AI usage monitor in the Dynamic Island / notch, the menu bar, and a screen-edge panel. Pure Swift, no third-party dependencies, no telemetry.
+**FocusIsland** is a native macOS app that puts a study timer (Pomodoro + stopwatch) and an AI usage monitor in a Focus Island around the notch, the menu bar, and a screen-edge panel. Pure Swift, no third-party dependencies, no telemetry.
 
 > **Disclaimer**: FocusIsland is an independent project, not affiliated with or endorsed by Apple, Anthropic, Google, OpenAI, Muse, xAI or Cursor. The AI usage monitor reads credentials that other apps already keep on your Mac and calls endpoints that are not documented public APIs; they may change or stop working at any time. Please check that this fits each provider's terms before you turn it on.
 
@@ -61,15 +61,15 @@ The collapsed island looks like the system's own Music island: a plain black pil
 
 Modules (study timer, AI usage) and desktop entry points (island, menu bar, edge panel) can be combined freely; at least one of each stays on.
 
-### Dynamic Island / notch
-- Works with OLED pill cutouts (floating pill) and classic notches (flush-top shape); detected automatically, can be overridden in Settings › Dynamic Island.
+### Focus Island / notch
+- Works with OLED pill cutouts (floating pill) and classic notches (flush-top shape); detected automatically, can be overridden in Settings › Focus Island.
 - Shares the top of the screen with the system's own islands: holds the center when idle, moves to a 33pt bubble beside the system island while music or the camera/microphone is active, and to a compact left pill when both music and camera/microphone are active. Five position modes, including `"Always Center Island"`. After playback pauses it waits (12s while a track is still loaded, 0.8s once the player is idle) before taking the center back.
-- Click opens a compact card (or opens the full dashboard directly if enabled in Settings › Dynamic Island); click its header or ⌄ for the full dashboard. Right-click or press-and-hold (0.5s) for a menu; Option-click toggles start/pause. Esc, a two-finger swipe up, or a click outside collapses the card. Optional Hover to Expand.
+- Click opens a compact card (or opens the full dashboard directly if enabled in Settings › Focus Island); click its header or ⌄ for the full dashboard. Right-click or press-and-hold (0.5s) for a menu; Option-click toggles start/pause. Esc, a two-finger swipe up, or a click outside collapses the card. Optional Hover to Expand.
 - Adapts cleanly to displays without a camera cutout using a compact 24pt top-edge mini-pill.
 - A completion card drops from the island when a Pomodoro phase ends (Start next / Later / Open dashboard); it closes after 20s unless you hover it, and no duplicate system banner is sent.
 
 ### Menu bar and edge panel
-- Menu bar icon: left-click opens the dashboard; right-click offers **Open Dashboard**, **Refresh AI Usage**, **Dynamic Island Position**, **Settings…**, and **Quit FocusIsland** (items for modules that are off are hidden).
+- Menu bar icon: left-click opens the dashboard; right-click offers **Open Dashboard**, **Refresh AI Usage**, **Focus Island Position**, **Settings…**, and **Quit FocusIsland** (items for modules that are off are hidden).
 - Screen-Edge Panel: drag its top bar within 24pt of the left or right screen edge (including corners) to dock it as a 3pt strip that slides out on hover (optionally invisible while idle); pin it open or float it anywhere. It remembers which display it was docked to.
 
 ### Study timer and history
@@ -97,7 +97,7 @@ Modules (study timer, AI usage) and desktop entry points (island, menu bar, edge
 - Only model names, times, ids and token counts are read and kept; message text is never read. Logs are only scanned while the page is open.
 
 ### Other
-- Global shortcuts via Carbon (no Accessibility permission): ⌃⌥P start/pause, ⌃⌥L show/hide Dynamic Island; re-recordable, conflicts are reported in Settings › General.
+- Global shortcuts via Carbon (no Accessibility permission): ⌃⌥P start/pause, ⌃⌥L show/hide Focus Island; re-recordable, conflicts are reported in Settings › General.
 - Chinese / English UI (or follow the system), switches instantly.
 - Light / dark / system themes with adjustable Accent, Glow / Progress Shimmer, Glass Tint, Glass Opacity (35–95%), and Glow Intensity (0–100%).
 - Data files are written atomically; an unreadable file is moved aside as `<name>.corrupt-<timestamp>` instead of being overwritten.

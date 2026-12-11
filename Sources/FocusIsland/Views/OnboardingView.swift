@@ -23,7 +23,7 @@ struct OnboardingView: View {
                 let count = AIPlatform.allCases.count
                 return L10n.t(
                     "专注岛显示计时，展开后还能实时读取 \(count) 个平台的 AI 配额（Claude / Antigravity / Gemini）。",
-                    "Dynamic Island shows your timer; expand it to track live AI quotas across \(count) platforms (Claude, Antigravity, Gemini).",
+                    "Focus Island shows your timer; expand it to track live AI quotas across \(count) platforms (Claude, Antigravity, Gemini).",
                     language: language
                 )
             case .timerOnly:
@@ -35,7 +35,7 @@ struct OnboardingView: View {
             case .usageOnly:
                 return L10n.t(
                     "专注岛显示用量最高的 AI 平台，不显示计时器。",
-                    "Dynamic Island shows your highest-usage AI platform, with no timer.",
+                    "Focus Island shows your highest-usage AI platform, with no timer.",
                     language: language
                 )
             }
@@ -228,7 +228,7 @@ struct OnboardingView: View {
 
             VStack(spacing: 8) {
                 surfaceRow(
-                    t("专注岛", "Dynamic Island"),
+                    t("专注岛", "Focus Island"),
                     t("屏幕顶部摄像头旁的黑色药丸，点一下出小卡。", "A black pill around the camera at the top of your screen. Click it to open a compact card."),
                     "capsule.fill", isOn: $useIsland
                 )
@@ -270,7 +270,7 @@ struct OnboardingView: View {
         if useIsland {
             list.append((
                 "hand.tap",
-                t("点一下专注岛", "Click Dynamic Island"),
+                t("点一下专注岛", "Click Focus Island"),
                 t("屏幕顶部摄像头两侧的黑色药丸就是它。点一下出小卡，再点小卡的 ⌄ 打开完整面板。",
                   "It’s the black pill around the camera at the top. Click once for the compact card, then click ⌄ for the full dashboard.")
             ))
@@ -294,14 +294,14 @@ struct OnboardingView: View {
                 t("在面板里开始 / 暂停", "Start or pause from the dashboard"),
                 useIsland
                     ? t("右键专注岛也能打开快捷菜单。全局快捷键已在「设置 › 通用与语言」关闭，可随时重新开启。",
-                        "Right-click Dynamic Island for a quick menu too. Global shortcuts are off in Settings › General; turn them back on anytime.")
+                        "Right-click Focus Island for a quick menu too. Global shortcuts are off in Settings › General; turn them back on anytime.")
                     : t("全局快捷键已在「设置 › 通用与语言」关闭，可随时重新开启。",
                         "Global shortcuts are off in Settings › General; turn them back on anytime.")
             ))
         } else if choice?.showsTimer == true {
             let hotkeyDetail: String = useIsland
                 ? t("在任何 app 里都有效；\(islandKey) 打开或收起专注岛。快捷键可在设置里改。",
-                    "Works in any app. Press \(islandKey) to show or hide Dynamic Island. Customize both in Settings.")
+                    "Works in any app. Press \(islandKey) to show or hide Focus Island. Customize both in Settings.")
                 : t("在任何 app 里都有效，快捷键可在「设置 › 通用与语言」里修改。",
                     "Works in any app. You can change the shortcut in Settings › General.")
             list.append((

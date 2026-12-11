@@ -163,7 +163,7 @@ struct QuickPalettePopover: View {
                 if isAppleIsland {
                     Text(t(
                         "玻璃设置用于菜单栏和边缘浮窗（专注岛保持纯黑）。",
-                        "Glass settings apply to the menu bar and edge panel (the Dynamic Island stays pure black)."
+                        "Glass settings apply to the menu bar and edge panel (the Focus Island stays pure black)."
                     ))
                     .font(.system(size: 10))
                     .foregroundStyle(.secondary)

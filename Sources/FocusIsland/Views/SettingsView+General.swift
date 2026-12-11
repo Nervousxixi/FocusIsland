@@ -295,7 +295,7 @@ struct GeneralSettingsPage: View, SettingsPageSupport {
 
             Section {
                 Toggle(t("菜单栏图标", "Menu Bar Icon"), isOn: $themeManager.surfaces.showMenuBar)
-                Toggle(t("专注岛", "Dynamic Island"), isOn: $themeManager.surfaces.showDynamicIsland)
+                Toggle(t("专注岛", "Focus Island"), isOn: $themeManager.surfaces.showDynamicIsland)
                 Toggle(isOn: $themeManager.surfaces.showFloatingHUD) {
                     titled(t("屏幕边缘磁吸浮窗", "Screen-Edge Panel"), .floatingEdgeHUD)
                 }
@@ -351,7 +351,7 @@ struct GeneralSettingsPage: View, SettingsPageSupport {
                 .disabled(!themeManager.surfaces.enableGlobalHotkeys || !themeManager.surfaces.showTimerModule)
                 hotkeyProblemLine(.toggleTimer)
                 HStack {
-                    Text(t("打开 / 收起专注岛", "Show / Hide Dynamic Island"))
+                    Text(t("打开 / 收起专注岛", "Show / Hide Focus Island"))
                     Spacer()
                     HotkeyRecorderButton(
                         action: .toggleIsland,

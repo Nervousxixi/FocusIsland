@@ -52,25 +52,25 @@ enum SettingsFeaturePreview: String, Identifiable {
         case .hoverToExpand:
             return L10n.t(
                 "打开后，鼠标停在专注岛上约 0.25 秒就会展开小卡；移开约 0.4 秒后自动收起。关闭时需要点一下才展开。",
-                "When enabled, hovering over Dynamic Island for about 0.25s opens the compact card, and it closes about 0.4s after the pointer leaves. When off, click to open.",
+                "When enabled, hovering over Focus Island for about 0.25s opens the compact card, and it closes about 0.4s after the pointer leaves. When off, click to open.",
                 english: english
             )
         case .islandGestures:
             return L10n.t(
                 "这些操作在专注岛上看不出来，但随时可用。触屏上的长按等同于右键。",
-                "These gestures aren’t shown on Dynamic Island, but they always work. On a touchscreen, press and hold to right-click.",
+                "These gestures aren’t shown on Focus Island, but they always work. On a touchscreen, press and hold to right-click.",
                 english: english
             )
         case .completionAlert:
             return L10n.t(
                 "一个阶段结束时，专注岛会落下这张卡片，可以直接开始下一阶段；约 20 秒无操作后自动收起，此时不再重复发送系统通知。",
-                "When a phase ends, this card appears from Dynamic Island so you can start the next phase right away. It auto-dismisses after about 20s and skips duplicate system notifications.",
+                "When a phase ends, this card appears from Focus Island so you can start the next phase right away. It auto-dismisses after about 20s and skips duplicate system notifications.",
                 english: english
             )
         case .legacyNotch:
             return L10n.t(
                 "OLED 机型的摄像头是一颗悬浮药丸，专注岛与屏幕顶边留有间隙；刘海屏机型则与顶边融为一体。一般保持自动识别即可，也可以手动切换预览。",
-                "OLED models have a floating camera pill, so Dynamic Island sits below the top edge; notched models blend flush into the bezel. Auto-detection works for most Macs, or you can switch manually to preview.",
+                "OLED models have a floating camera pill, so Focus Island sits below the top edge; notched models blend flush into the bezel. Auto-detection works for most Macs, or you can switch manually to preview.",
                 english: english
             )
         case .floatingEdgeHUD:
@@ -785,7 +785,7 @@ private struct CompletionAlertDemo: View {
                 .disabled(onLivePreview == nil)
 
                 if onLivePreview == nil {
-                    Text(t("需先开启学习计时器、专注岛和完成卡片", "Enable Study Timer, Dynamic Island, and Completion Card first."))
+                    Text(t("需先开启学习计时器、专注岛和完成卡片", "Enable Study Timer, Focus Island, and Completion Card first."))
                         .font(.system(size: 10.5))
                         .foregroundStyle(.secondary)
                         .lineLimit(2)

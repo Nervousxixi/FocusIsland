@@ -25,7 +25,7 @@ public enum HardwareStyleOverride: String, Codable, CaseIterable, Equatable, Sen
         case .automatic:
             return L10n.t("自动识别屏幕硬件 (推荐)", "Auto-Detect Display (Recommended)", language: language)
         case .dynamicIslandOLED:
-            return L10n.t("OLED 悬浮专注岛", "OLED Floating Dynamic Island", language: language)
+            return L10n.t("OLED 悬浮专注岛", "OLED Floating Focus Island", language: language)
         case .legacyNotch:
             return L10n.t("经典刘海屏 (Notch 贴顶融合)", "Classic Notch (Flush Top)", language: language)
         }

@@ -253,7 +253,7 @@ final class MenuBarController: NSObject {
         }
 
         if surfaces.menuBarShowsIslandPosition(detectedStyle: DynamicIslandGeometry.detectedPresentationStyle()) {
-            let slotMenuItem = NSMenuItem(title: t("专注岛位置模式", "Dynamic Island Position"), action: nil, keyEquivalent: "")
+            let slotMenuItem = NSMenuItem(title: t("专注岛位置模式", "Focus Island Position"), action: nil, keyEquivalent: "")
             let slotSubmenu = NSMenu()
             for mode in IslandSlotOverride.allCases {
                 let sub = NSMenuItem(title: mode.displayName(language: lang), action: #selector(menuSelectSlotOverride(_:)), keyEquivalent: "")
