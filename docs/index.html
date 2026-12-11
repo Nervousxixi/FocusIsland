@@ -231,6 +231,50 @@ h1 { font-size: clamp(46px, 8vw, 96px); line-height: 1.02; letter-spacing: -.045
 .tisland { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 133px; height: 30px; border-radius: 15px; background: #000; box-shadow: 0 0 0 1px rgba(255,255,255,.06); display: flex; align-items: center; justify-content: space-between; padding: 0 11px 0 9px; opacity: 0; transition: opacity .5s; }
 .tisland.on { opacity: 1; }
 
+/* ---------- screens: notch / no notch ---------- */
+.screens { padding: 150px 0 0; }
+.sc-ctl { display: flex; flex-wrap: wrap; gap: 12px 18px; justify-content: center; align-items: center; margin-top: 34px; }
+.seg { display: inline-flex; padding: 3px; border-radius: 99px; background: #151519; border: 1px solid var(--line-2); gap: 2px; }
+.seg button { all: unset; cursor: pointer; padding: 8px 16px; border-radius: 99px; font-size: 14px; color: var(--text-2); transition: background .3s var(--ease), color .3s; white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: #f5f5f7; color: #000; font-weight: 600; }
+.seg button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.seg.small button { padding: 6px 12px; font-size: 13px; }
+.seg.small button[aria-pressed="true"] { background: #2c2c31; color: var(--text); }
+.sc-guess { margin: 16px auto 0; max-width: 680px; text-align: center; font-size: 14px; color: var(--text-3); }
+.sc-guess b { color: var(--text-2); font-weight: 600; }
+.sc-stage { max-width: 920px; margin: 30px auto 0; }
+#scrMac { --w: 880px; --h: 300px; }
+#scrMac .menubar { height: var(--mb, 38px); transition: height .4s var(--ease); }
+.sc-hw { position: absolute; left: 50%; top: 0; transform: translateX(-50%); z-index: 2; background: #000; border-radius: 0 0 9px 9px; }
+.sc-hw::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2a3350, #07080c 70%); }
+.sc-hwline { position: absolute; left: 50%; top: 0; transform: translateX(-50%); z-index: 5; border: 1px dashed rgba(255,255,255,.3); border-top: 0; border-radius: 0 0 9px 9px; pointer-events: none; transition: opacity .3s; }
+.sc-isl { position: absolute; left: 50%; top: 0; z-index: 4; cursor: pointer; }
+.sc-isl:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 12px; }
+.sc-c, .sc-card { position: absolute; left: 0; top: 0; transform-origin: 50% 0; transition: opacity .3s var(--ease), filter .35s var(--ease), transform .55s var(--spring); }
+.sc-card { opacity: 0; filter: blur(8px); transform: scale(.7, .3); pointer-events: none; }
+.sc-isl.open .sc-card { opacity: 1; filter: none; transform: none; pointer-events: auto; }
+.sc-isl.open .sc-c { opacity: 0; filter: blur(6px); transform: scale(.96); }
+.sc-isl svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.sc-in { animation: scIn .45s var(--ease); }
+@keyframes scIn { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: none; } }
+.sc-ear { position: absolute; top: 0; display: flex; align-items: center; }
+.sc-t { font-weight: 600; font-size: 11.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sc-pill { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; }
+.sc-cin { position: absolute; inset: 0; padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; }
+.sc-hd { display: flex; align-items: center; justify-content: space-between; flex: none; }
+.sc-hd .l { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.sc-hd .l i { width: 6px; height: 6px; border-radius: 50%; }
+.sc-hd .l small { font-size: 11px; color: rgba(255,255,255,.6); }
+.sc-btns { display: flex; gap: 8px; }
+.sc-btns span { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; flex: none; font-size: 12px; }
+.sc-btns b { flex: 1; height: 32px; border-radius: 99px; background: linear-gradient(90deg, #1d6bff, #38bdf8); display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; }
+.sc-use { display: flex; gap: 12px; color: rgba(255,255,255,.66); font-size: 11.5px; white-space: nowrap; }
+.sc-use b { color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sc-facts { list-style: none; padding: 0; margin: 30px auto 0; max-width: 760px; display: grid; gap: 12px; }
+.sc-facts li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; color: var(--text-2); font-size: 15.5px; }
+.sc-facts svg { width: 18px; height: 18px; margin-top: 3px; stroke: var(--cyan); }
+.sc-note { margin: 22px auto 0; max-width: 760px; font-size: 13.5px; color: var(--text-3); text-align: center; }
+
 /* ---------- usage ---------- */
 .usage { padding: 150px 0 0; }
 .usage-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 56px; align-items: center; margin-top: 10px; }
@@ -407,6 +451,11 @@ footer a:hover { color: var(--text); }
   #edgeMac { --w: 640px; }
   .edge-wins .win:nth-child(2) { left: 200px; width: 300px; }
   .edge-wins .win:nth-child(1) { width: 380px; }
+  #scrMac { --w: 560px; }
+  #scrMac .menubar .l span, #scrMac .menubar .l b + b, #scrMac .menubar .r span:not(.clock) { display: none; }
+  .seg { max-width: 100%; }
+  .seg button { padding: 7px 12px; font-size: 13px; white-space: normal; text-align: center; }
+  .seg.small button { padding: 6px 9px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; }
@@ -542,6 +591,44 @@ footer a:hover { color: var(--text); }
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ SCREENS: notch / no notch ============ -->
+<section class="screens" id="screens">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow"><span lang="en">Every Mac</span><span lang="zh">每一台 Mac</span></div>
+      <h2><span lang="en">Notch or no notch.</span><span lang="zh">有刘海，没刘海，都行。</span></h2>
+      <p class="sub"><span lang="en">FocusIsland looks at the top of your screen and takes the shape that fits. Pick a Mac and a state to see it.</span><span lang="zh">FocusIsland 会看你屏幕顶部长什么样，再换成合适的形状。选一种 Mac 和状态看看。</span></p>
+    </div>
+    <div class="sc-ctl reveal d1">
+      <div class="seg" role="group" aria-label="Screen type" id="scMode">
+        <button type="button" data-mode="notch" aria-pressed="true"><span lang="en">MacBook with a notch</span><span lang="zh">带刘海的 MacBook</span></button>
+        <button type="button" data-mode="plain" aria-pressed="false"><span lang="en">Mac without a notch</span><span lang="zh">没有刘海的 Mac</span></button>
+      </div>
+      <div class="seg small" role="group" aria-label="Island state" id="scState">
+        <button type="button" data-st="idle" aria-pressed="false"><span lang="en">Idle</span><span lang="zh">空闲</span></button>
+        <button type="button" data-st="run" aria-pressed="true"><span lang="en">Timing</span><span lang="zh">计时中</span></button>
+        <button type="button" data-st="open" aria-pressed="false"><span lang="en">Clicked</span><span lang="zh">点开</span></button>
+        <button type="button" data-st="usage" aria-pressed="false"><span lang="en">AI usage only</span><span lang="zh">只看 AI 用量</span></button>
+      </div>
+    </div>
+    <p class="sc-guess" id="scGuess" aria-live="polite"></p>
+    <div class="fit sc-stage reveal d1" data-fit="scrMac">
+      <div class="mac" id="scrMac">
+        <div class="menubar">
+          <div class="l"><b></b><b>Safari</b><span lang="en">File</span><span lang="zh">文件</span><span lang="en">Edit</span><span lang="zh">编辑</span><span lang="en">History</span><span lang="zh">历史记录</span></div>
+          <div class="r"><span>◔</span><span>Wi‑Fi</span><span class="clock">Wed 9:41</span></div>
+        </div>
+        <div class="story-wins"><div class="win"><i></i><i></i><i></i><i></i></div><div class="win"><i></i><i></i><i></i><i></i></div></div>
+        <div class="sc-hw" id="scHw" aria-hidden="true"></div>
+        <div class="sc-isl" id="scIsl" role="button" tabindex="0" aria-expanded="false" aria-label="FocusIsland demo: click to open"></div>
+        <div class="sc-hwline" id="scHwLine" aria-hidden="true"></div>
+      </div>
+    </div>
+    <ul class="sc-facts" id="scFacts"></ul>
+    <p class="sc-note"><span lang="en">The app detects the screen by itself, and you can override it in Settings › Focus Island. On these two kinds of screen the island always stays in the middle; the side bubble and the left pill in the story above only happen on Macs with a pill-shaped camera cutout. Times and percentages here are examples.</span><span lang="zh">App 会自己识别屏幕，也可以在「设置 › 专注岛」里手动改。在这两种屏幕上，专注岛始终待在正中；上面故事里的小圆泡和左侧小胶囊，只出现在摄像头开孔是药丸形的 Mac 上。这里的时间和百分比都是示例。</span></p>
   </div>
 </section>
 
@@ -855,6 +942,135 @@ footer a:hover { color: var(--text); }
   island.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); auto = false; toggle(); } if (e.key === "Escape") toggle(false); });
   document.addEventListener("click", e => { if (!island.contains(e.target)) toggle(false); });
   if (!reduced) setTimeout(function loop() { if (!auto) return; toggle(true); setTimeout(() => { if (auto) toggle(false); setTimeout(loop, 4200); }, 3600); }, 1800);
+
+  /* ---------- screens: notch / no notch ----------
+     Sizes follow DynamicIslandGeometry in the app:
+     - classic notch (legacyNotch): flush with the top, as tall as the menu bar (max(safeAreaTop, 32)),
+       | 10 fillet | 40 ear (86 in usage-only) | notch (>= 184) | ear | fillet |, bottom corners 15;
+       progress runs along the notch outline (NotchPerimeterProgressShape, inset 1.5, 2.4 wide).
+       The card is 336 + 24 wide and starts below the notch (top clearance added to its height).
+     - no cutout (floatingPill + CutoutStyle.none): 98 x 24 pill (114 in usage-only), 2pt from the top,
+       progress inside the rim (CapsulePerimeterShape, inset 1.1); card 336 wide, 2pt from the top.
+     The browser cannot see a notch, so the default is a guess from the screen size (see scGuess). */
+  const scIsl = $("#scIsl"), scHw = $("#scHw"), scHwLine = $("#scHwLine"), scMacEl = $("#scrMac");
+  const TAG = "#3b82f6", AMBER = "#fbbf24", NOTCH_W = 190, USAGE_P = .82;
+  // Default "looks like" sizes of notched MacBooks in CSS px (= points). Native resolutions are on
+  // Apple's tech specs (14": 3024x1964, 16": 3456x2234, 13" Air: 2560x1664, 15" Air: 2880x1864);
+  // the scaled defaults themselves are not listed by Apple, so the Air rows are unverified.
+  const SC_MODELS = [
+    { w: 1512, h: 982, en: "a 14-inch MacBook Pro", zh: "14 英寸 MacBook Pro", top: 38 },
+    { w: 1728, h: 1117, en: "a 16-inch MacBook Pro", zh: "16 英寸 MacBook Pro", top: 38 },
+    { w: 1470, h: 956, en: "a MacBook Air with a notch", zh: "带刘海的 MacBook Air", top: 32 },
+    { w: 1710, h: 1112, en: "a MacBook Air with a notch", zh: "带刘海的 MacBook Air", top: 32 },
+    { w: 1280, h: 832, en: "a 13-inch MacBook Air", zh: "13 英寸 MacBook Air", top: 32 },
+    { w: 1440, h: 932, en: "a 15-inch MacBook Air", zh: "15 英寸 MacBook Air", top: 32 },
+  ];
+  function guessScreen() {
+    const q = new URLSearchParams(location.search).get("fi-screen") || "";
+    let isMac = /Mac/.test(navigator.platform || "") || /Macintosh/.test(navigator.userAgent);
+    if (navigator.maxTouchPoints > 1) isMac = false; // iPadOS also says "Macintosh"
+    let sw = screen.width, sh = screen.height;
+    const m = q.match(/^(\d+)x(\d+)$/);
+    if (m) { isMac = true; sw = +m[1]; sh = +m[2]; } // test hook: ?fi-screen=1512x982
+    if (q === "notch" || q === "plain") return { mode: q, kind: "forced", top: 38 };
+    if (!isMac) return { mode: "notch", kind: "other", top: 38 };
+    const W = Math.max(sw, sh), H = Math.min(sw, sh), model = SC_MODELS.find(d => d.w === W && d.h === H);
+    if (model) return { mode: "notch", kind: "model", model, top: model.top };
+    // Every notched MacBook panel is about 1.54:1; 16:10 and 16:9 displays are 1.6 and 1.78.
+    const ar = W / H;
+    if (ar > 1.53 && ar < 1.556) return { mode: "notch", kind: "ratio", top: 38 };
+    return { mode: "plain", kind: "plain", top: 38 };
+  }
+  const scG = guessScreen();
+  const scS = { mode: scG.mode, base: "run", open: false }; // base: idle | run | usage
+  const gTxt = {
+    model: [`Looks like you’re on <b>${scG.model?.en}</b> (a guess from your screen size, so it may be wrong), so this starts with the notch version.`, `看起来你用的是<b>${scG.model?.zh}</b>（按屏幕尺寸猜的，可能不准），所以先显示刘海版。`],
+    ratio: ["Your screen has the shape of a <b>MacBook with a notch</b> (a guess, so it may be wrong), so this starts with the notch version.", "你的屏幕比例像<b>带刘海的 MacBook</b>（猜的，可能不准），所以先显示刘海版。"],
+    plain: ["Your screen looks like it has <b>no notch</b>: an external display, an iMac or an older MacBook, perhaps (a guess, so it may be wrong). Switch above to see the notch version.", "看起来你的屏幕<b>没有刘海</b>，可能是外接显示器、iMac 或旧款 MacBook（猜的，可能不准）。可以在上面切换到刘海版。"],
+    other: ["Starting with the notch version, where FocusIsland feels most at home. Use the switch above to see a Mac without a notch.", "先给你看刘海版，这是 FocusIsland 最常见的样子。用上面的切换看看没有刘海的 Mac。"],
+    forced: ["Screen type set by the page address.", "屏幕类型由网址参数指定。"],
+  }[scG.kind];
+  $("#scGuess").innerHTML = `<span lang="en">${gTxt[0]}</span><span lang="zh">${gTxt[1]}</span>`;
+  const ok = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7.5"/></svg>';
+  const scFacts = {
+    notch: [["It grows out of both sides of the notch, flush with the menu bar, so nothing hangs down over your windows.", "从刘海两侧长出来，和菜单栏齐平，不会往下挡住窗口。"],
+            ["Left: a small ring in your tag’s colour. Right: the time. The progress runs along the island’s outline, around the notch.", "左边是标签颜色的小圆环，右边是时间；进度沿着专注岛包住刘海的那圈轮廓描出来。"],
+            ["Click it and a card drops down; its content starts below the notch, so nothing hides behind the camera.", "点一下，卡片往下展开；内容从刘海下方开始，不会被摄像头挡住。"]],
+    plain: [["A small 24pt pill at the top centre of the screen: a tag-coloured dot and the time.", "屏幕顶部正中一颗 24pt 高的小胶囊：标签颜色的圆点 + 时间。"],
+            ["The progress runs around the inside of its edge, in your tag’s colour.", "进度用标签颜色，沿着胶囊内圈描一圈。"],
+            ["The same click-to-open card. Works on external displays, iMacs and MacBooks without a notch.", "一样可以点开卡片。外接显示器、iMac、没有刘海的 MacBook 都适用。"]],
+  };
+  // AppleNotchShape / NotchPerimeterProgressShape as an SVG path (open = no closing edge along the top).
+  function notchD(W, H, tR, bR, inset = 0, open = false) {
+    const t = Math.min(tR, W * .25, H * .45), ob = Math.min(bR, W / 2 - t, H - t);
+    const i = Math.min(inset, W / 2 - t, H - t), b = Math.max(ob - i, 0), x0 = i, x1 = W - i, y1 = H - i;
+    return `M${x0},0 Q${x0 + t},0 ${x0 + t},${t} L${x0 + t},${y1 - b} Q${x0 + t},${y1} ${x0 + t + b},${y1} L${x1 - t - b},${y1} Q${x1 - t},${y1} ${x1 - t},${y1 - b} L${x1 - t},${t} Q${x1 - t},0 ${x1},0` + (open ? "" : " Z");
+  }
+  // CapsulePerimeterShape: clockwise from 12 o'clock.
+  function capD(W, H, i) {
+    const x0 = i, y0 = i, x1 = W - i, y1 = H - i, r = (y1 - y0) / 2, cx = W / 2;
+    return `M${cx},${y0} L${x1 - r},${y0} A${r},${r} 0 0 1 ${x1 - r},${y1} L${x0 + r},${y1} A${r},${r} 0 0 1 ${x0 + r},${y0} Z`;
+  }
+  const miniRing = (size, col, sw) => `<svg viewBox="0 0 16 16" style="position:static;width:${size}px;height:${size}px;flex:none;filter:drop-shadow(0 0 2.5px ${col}80)"><circle cx="8" cy="8" r="6.6" fill="none" stroke="${col}" stroke-opacity=".35" stroke-width="${sw}"/><circle class="sc-mini" cx="8" cy="8" r="6.6" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" transform="rotate(-90 8 8)"/></svg>`;
+  function scCard(notch, top, usage) {
+    const head = usage
+      ? `<div class="sc-hd"><span class="l"><span lang="en">AI Usage</span><span lang="zh">AI 用量</span></span><span class="sc-t" style="font-size:12px;color:${AMBER}">Claude 82%</span></div>`
+      : `<div class="sc-hd"><span class="l"><i class="sc-dot"></i><b><span lang="en">Focus</span><span lang="zh">专注</span></b><small>Math</small></span><span class="sc-t sc-time" style="font-size:15px">24:13</span></div>`;
+    const btns = usage ? "" : `<div class="sc-btns"><span>↺</span><b class="sc-pp"></b><span>⏭</span><span>⌄</span></div>`;
+    const use = `<div class="sc-use"><span>Claude <b${usage ? ` style="color:${AMBER}"` : ""}>${usage ? 82 : 38}%</b></span><span>Gemini <b>41%</b></span><span>ChatGPT <b>12%</b></span></div>`;
+    return `<div class="sc-cin" style="padding-top:${notch ? top : 0}px">${head.replace('class="sc-hd"', `class="sc-hd" style="height:${notch ? 32 : 33}px"`)}${btns}${use}</div>`;
+  }
+  function scRender() {
+    const notch = scS.mode === "notch", usage = scS.base === "usage", top = notch ? scG.top : 24;
+    scMacEl.style.setProperty("--mb", top + "px");
+    scHw.style.display = scHwLine.style.display = notch ? "" : "none";
+    scHw.style.width = scHwLine.style.width = NOTCH_W + "px"; scHw.style.height = scHwLine.style.height = top + "px";
+    const cardW = 336 + (notch ? 24 : 0), cardH = (usage ? 132 : 150) + (notch ? top : 0);
+    let html, W, H, x = 0, y = 0;
+    if (notch) {
+      const ear = usage ? 86 : 40; W = NOTCH_W + 2 * (ear + 10); H = Math.max(top, 32);
+      const col = usage ? AMBER : TAG;
+      html = `<div class="sc-c" style="width:${W}px;height:${H}px"><svg width="${W}" height="${H}"><path d="${notchD(W, H, 10, 15)}" fill="#000"/><path d="${notchD(W, H, 10, 15, 1.5, true)}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/><path class="sc-prg" d="${notchD(W, H, 10, 15, 1.5, true)}" fill="none" stroke="${col}" stroke-width="${usage ? 2.2 : 2.4}" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="filter:drop-shadow(0 0 2.5px ${col}cc)"/></svg>
+        <div class="sc-ear" style="left:10px;width:${ear}px;height:${H - 1}px;padding-left:${usage ? 8 : 10}px">${miniRing(usage ? 14 : 11, col, usage ? 2.3 : 2.9)}</div>
+        <div class="sc-ear" style="left:${10 + ear + NOTCH_W}px;width:${ear}px;height:${H - 1}px;justify-content:flex-end;padding-right:${usage ? 8 : 6}px"><span class="sc-t${usage ? "" : " sc-time"}" style="font-size:${usage ? 11 : 11.5}px">${usage ? "Claude 82%" : "24:13"}</span></div></div>`;
+      html += `<div class="sc-card" style="width:${cardW}px;height:${cardH}px;left:${(W - cardW) / 2}px"><svg width="${cardW}" height="${cardH}" style="filter:drop-shadow(0 6px 14px rgba(0,0,0,.52))"><path d="${notchD(cardW, cardH, 12, 28)}" fill="#000"/><path d="${notchD(cardW, cardH, 12, 28, .5, true)}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1"/></svg><div style="position:absolute;inset:0 12px">${scCard(true, top, usage)}</div></div>`;
+    } else {
+      W = usage ? 114 : 98; H = 24; y = 2;
+      const col = usage ? AMBER : TAG;
+      const edge = usage ? `stroke="${AMBER}" stroke-opacity=".6" stroke-width="1"` : `stroke="rgba(255,255,255,.1)" stroke-width=".75"`;
+      html = `<div class="sc-c" style="width:${W}px;height:${H}px;top:${y}px"><svg width="${W}" height="${H}"><rect x=".4" y=".4" width="${W - .8}" height="${H - .8}" rx="${(H - .8) / 2}" fill="#000" ${edge}/>${usage ? "" : `<path class="sc-trk" d="${capD(W, H, 1.1)}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.8"/><path class="sc-prg" d="${capD(W, H, 1.1)}" fill="none" stroke="${TAG}" stroke-width="2.4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="filter:drop-shadow(0 0 2.5px ${TAG}d9)"/>`}</svg>
+        <div class="sc-pill">${usage ? `${miniRing(12, AMBER, 2.7)}<span class="sc-t" style="font-size:11px;color:${AMBER}">Claude 82%</span>` : `<i class="sc-dot" style="width:7px;height:7px;border-radius:50%;background:${TAG}"></i><span class="sc-t sc-time">24:13</span>`}</div></div>`;
+      html += `<div class="sc-card" style="width:${cardW}px;height:${cardH}px;left:${(W - cardW) / 2}px;top:2px;border-radius:30px;background:#000;box-shadow:0 6px 14px rgba(0,0,0,.52),inset 0 0 0 1px rgba(255,255,255,.12)">${scCard(false, 0, usage)}</div>`;
+    }
+    scIsl.style.width = W + "px"; scIsl.style.height = (H + y) + "px"; scIsl.style.marginLeft = (-W / 2) + "px";
+    scIsl.innerHTML = html;
+    if (!reduced) scIsl.firstElementChild.classList.add("sc-in");
+    scIsl.classList.toggle("open", scS.open);
+    scIsl.setAttribute("aria-expanded", String(scS.open));
+    $("#scFacts").innerHTML = scFacts[scS.mode].map(f => `<li>${ok}<span><span lang="en">${f[0]}</span><span lang="zh">${f[1]}</span></span></li>`).join("");
+    $$("#scMode button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === scS.mode)));
+    $$("#scState button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.st === (scS.open ? "open" : scS.base))));
+    scTick();
+  }
+  // Live numbers: same example session as the hero (45 min, counting down).
+  function scTick() {
+    const idle = scS.base === "idle", usage = scS.base === "usage", run = scS.base === "run";
+    const done = 1 - left / total, p = usage ? USAGE_P : run ? done : 0;
+    $$(".sc-prg", scIsl).forEach(e => { e.setAttribute("stroke-dashoffset", (100 - p * 100).toFixed(2)); e.style.opacity = p > .002 ? 1 : 0; });
+    $$(".sc-trk", scIsl).forEach(e => { e.style.opacity = run ? 1 : 0; }); // the app draws this track only during a session
+    $$(".sc-mini", scIsl).forEach(e => e.setAttribute("stroke-dashoffset", usage ? (100 - USAGE_P * 100).toFixed(2) : run ? (100 - Math.max(done, .02) * 100).toFixed(2) : "0"));
+    $$(".sc-time", scIsl).forEach(e => { e.textContent = idle ? "45:00" : fmt(left); e.style.color = idle ? "rgba(255,255,255,.88)" : "#fff"; });
+    $$(".sc-dot", scIsl).forEach(e => { e.style.background = run ? TAG : (e.closest(".sc-hd") ? "rgba(255,255,255,.45)" : TAG); e.style.boxShadow = `0 0 ${run ? 5 : 3}px ${TAG}${run ? "d9" : "4d"}`; });
+    $$(".sc-pp", scIsl).forEach(e => { e.innerHTML = run ? '⏸ <span lang="en">Pause</span><span lang="zh">暂停</span>' : '▶ <span lang="en">Start</span><span lang="zh">开始</span>'; });
+  }
+  setInterval(scTick, 1000);
+  $$("#scMode button").forEach(b => b.addEventListener("click", () => { scS.mode = b.dataset.mode; scRender(); }));
+  $$("#scState button").forEach(b => b.addEventListener("click", () => { if (b.dataset.st === "open") { if (!scS.open) scToggle(); return; } else { scS.base = b.dataset.st; scS.open = false; } scRender(); }));
+  // Clicking the island opens / folds the card, like the app; the card matches the current state.
+  const scToggle = () => { scS.open = !scS.open; scIsl.classList.toggle("open", scS.open); scIsl.setAttribute("aria-expanded", String(scS.open)); $$("#scState button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.st === (scS.open ? "open" : scS.base)))); };
+  scIsl.addEventListener("click", e => { e.stopPropagation(); scToggle(); });
+  scIsl.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); scToggle(); } });
+  scRender();
 
   /* ---------- scroll-driven sections ---------- */
   function progressOf(el) { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); }
