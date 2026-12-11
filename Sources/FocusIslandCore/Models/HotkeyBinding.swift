@@ -45,7 +45,7 @@ public struct HotkeyRecorderState: Equatable, Sendable {
 public enum HotkeyProblem: Equatable, Sendable {
     /// The system or another app already owns this key combination.
     case unavailable
-    /// Same combination as the other FocusIsland shortcut.
+    /// Same combination as the other Tokenisle shortcut.
     case duplicate
 
     public func text(language: ResolvedLanguage) -> String {

@@ -4,7 +4,7 @@ import Foundation
 ///
 /// Claude Code gives its status line command the account's 5-hour and 7-day usage
 /// (`rate_limits`) after every reply. A line in that command writes them to
-/// `claude_rate_limits.json` next to FocusIsland's settings:
+/// `claude_rate_limits.json` next to Tokenisle's settings:
 ///
 ///     {"rate_limits":{"five_hour":{"used_percentage":23.5,"resets_at":1738425600},
 ///                     "seven_day":{"used_percentage":41.2,"resets_at":1738857600}},
@@ -20,6 +20,24 @@ public enum ClaudeStatusLineBridge {
 
     public static func defaultURL() -> URL {
         PersistencePaths().baseDirectory.appendingPathComponent(fileName)
+    }
+
+    /// The file in the pre-rename folder (`Application Support/Tokenisle`). A status line set up
+    /// before the rename still runs the old helper, which writes there, so it is read as well.
+    /// Nil when a data-directory override is set.
+    public static func legacyDefaultURL(environment: [String: String] = ProcessInfo.processInfo.environment) -> URL? {
+        guard AppIdentity.firstEnvironmentValue(AppIdentity.dataDirectoryEnvironmentNames, in: environment) == nil else { return nil }
+        return PersistencePaths.legacyBaseDirectory().appendingPathComponent(fileName)
+    }
+
+    /// The newest usable numbers among `urls` (e.g. the current and the pre-rename file).
+    public static func read(at urls: [URL], maxAge: TimeInterval, now: Date = Date()) -> AIUsageSnapshot? {
+        urls.compactMap { read(at: $0, maxAge: maxAge, now: now) }.max { $0.updatedAt < $1.updatedAt }
+    }
+
+    /// The newest modification date among `urls`.
+    public static func latestModificationDate(of urls: [URL]) -> Date? {
+        urls.compactMap { modificationDate(of: $0) }.max()
     }
 
     /// The bridged usage if the file holds at least one window, was written within `maxAge`, and
@@ -74,17 +92,17 @@ public enum ClaudeStatusLineBridge {
 
     // MARK: - Setup for anyone (no jq, any existing status line)
 
-    /// A small script FocusIsland keeps next to its settings. Claude Code runs it as the status
+    /// A small script Tokenisle keeps next to its settings. Claude Code runs it as the status
     /// line: it writes the usage file, then runs the user's own status line command (passed as
     /// its one argument) with the same input, so their status line looks the same as before.
     public static let helperFileName = "claude-statusline-bridge.sh"
 
     public static let helperScript = """
     #!/bin/sh
-    # FocusIsland: hands Claude Code's 5-hour / 7-day usage % to FocusIsland (no token, no chat
+    # Tokenisle: hands Claude Code's 5-hour / 7-day usage % to Tokenisle (no token, no chat
     # content), then runs your own status line command, if any, with the same input.
     input=$(cat)
-    dir="$HOME/Library/Application Support/FocusIsland"
+    dir="$HOME/Library/Application Support/Tokenisle"
     if [ -d "$dir" ]; then
       printf '%s' "$input" | /usr/bin/plutil -extract rate_limits json -o "$dir/.claude_rate_limits.tmp" - 2>/dev/null \\
         && mv -f "$dir/.claude_rate_limits.tmp" "$dir/\(fileName)"
@@ -108,9 +126,9 @@ public enum ClaudeStatusLineBridge {
 
     /// The status line command that runs the helper and then `original` (the user's own
     /// command, kept as one single-quoted argument), e.g.
-    /// `sh "$HOME/Library/Application Support/FocusIsland/claude-statusline-bridge.sh" 'bash ~/.claude/statusline.sh'`.
+    /// `sh "$HOME/Library/Application Support/Tokenisle/claude-statusline-bridge.sh" 'bash ~/.claude/statusline.sh'`.
     public static func statusLineCommand(wrapping original: String?) -> String {
-        let helper = "sh \"$HOME/Library/Application Support/FocusIsland/\(helperFileName)\""
+        let helper = "sh \"$HOME/Library/Application Support/Tokenisle/\(helperFileName)\""
         guard let original = original?.trimmingCharacters(in: .whitespacesAndNewlines), !original.isEmpty else {
             return helper
         }

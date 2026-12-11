@@ -1086,7 +1086,7 @@ public final class TimerStore: ObservableObject {
         }
         guard plan.sendBanner else { return }
         let content = UNMutableNotificationContent()
-        content.title = "FocusIsland"
+        content.title = "Tokenisle"
         let tagName = currentTag?.name ?? L10n.t("学习", "Study", language: preferredLanguage)
         content.body = completedPhase == .focus
             ? L10n.t("专注时段已完成 (\(tagName))，休息一下吧。", "Focus session complete (\(tagName)). Time for a break.", language: preferredLanguage)

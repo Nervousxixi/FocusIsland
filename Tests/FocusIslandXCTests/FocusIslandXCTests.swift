@@ -1,10 +1,10 @@
 import XCTest
-import FocusIslandTestSuite
+import TokenisleTestSuite
 
-final class FocusIslandXCTests: XCTestCase {
+final class TokenisleXCTests: XCTestCase {
     @MainActor
     func testAllSuites() {
-        let result = FocusIslandTestSuite.runAll()
+        let result = TokenisleTestSuite.runAll()
         XCTAssertGreaterThan(result.passed, 0)
         XCTAssertEqual(result.failed, 0, result.failures.joined(separator: "\n"))
     }

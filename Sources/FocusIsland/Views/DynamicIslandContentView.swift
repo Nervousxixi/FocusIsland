@@ -1,5 +1,5 @@
 import SwiftUI
-import FocusIslandCore
+import TokenisleCore
 
 @MainActor
 final class DynamicIslandViewModel: ObservableObject {

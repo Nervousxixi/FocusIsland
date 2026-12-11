@@ -1,6 +1,6 @@
 import SwiftUI
 import Combine
-import FocusIslandCore
+import TokenisleCore
 
 // MARK: - 3. Timer
 

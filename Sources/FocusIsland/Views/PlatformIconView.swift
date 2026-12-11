@@ -1,6 +1,6 @@
 import SwiftUI
 import AppKit
-import FocusIslandCore
+import TokenisleCore
 
 /// Each platform's real logo, taken from its app installed on this Mac. Nothing is bundled; when
 /// the app is not installed the generic symbol is shown instead.
@@ -19,7 +19,7 @@ struct PlatformIconView: View {
         case .gemini: return ["Gemini"]
         case .chatgpt: return ["ChatGPT", "Codex"]
         case .muse: return ["Muse"]
-        #if FOCUSISLAND_GROKBOT
+        #if TOKENISLE_GROKBOT
         case .grokBot: return ["Grok Bot", "Grok"]
         #endif
         }

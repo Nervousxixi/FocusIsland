@@ -1,9 +1,9 @@
 import Foundation
-import FocusIslandCore
+import TokenisleCore
 
 /// Token Ledger: the three log parsers (numbers only, dedup, model carry-over), price matching and
 /// overrides, range / streak / payback math, formatting, settings decoding and the file cache.
-extension FocusIslandTestRunner {
+extension TokenisleTestRunner {
     static func runTokenLedgerTests(_ harness: TestHarness) {
         func check(_ condition: Bool, _ name: String, file: String = #file, line: Int = #line) {
             harness.check(condition, name, file: file, line: line)

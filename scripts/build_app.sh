@@ -24,9 +24,9 @@ if [ "$FALLBACK_VERSION" != "$APP_VERSION" ]; then
 fi
 echo "Version: $APP_VERSION"
 
-# Optional build flag: `FOCUSISLAND_GROKBOT=1 bash scripts/build_app.sh` (or `--grokbot`) compiles in
+# Optional build flag: `TOKENISLE_GROKBOT=1 bash scripts/build_app.sh` (or `--grokbot`) compiles in
 # the optional Grok Bot usage platform. Unset, empty or 0 (the default) compiles it out.
-# Precedence: `--grokbot` / `--no-grokbot` > FOCUSISLAND_GROKBOT (an empty variable counts as unset,
+# Precedence: `--grokbot` / `--no-grokbot` > TOKENISLE_GROKBOT (an empty variable counts as unset,
 # the same as in Package.swift).
 ARG_FLAG=""
 for arg in "$@"; do
@@ -36,44 +36,46 @@ for arg in "$@"; do
         *) echo "error: unknown argument '$arg' (expected --grokbot or --no-grokbot)" >&2; exit 1 ;;
     esac
 done
+TI_FLAG="$(printf '%s' "${TOKENISLE_GROKBOT:-}" | tr -d '[:space:]')"
+# FOCUSISLAND_GROKBOT and LUMEN_GROKBOT: the flag's names before the app was renamed (FocusIsland
+# 1.0, and before that LumenNotch); still read as fallbacks, in that order.
 FI_FLAG="$(printf '%s' "${FOCUSISLAND_GROKBOT:-}" | tr -d '[:space:]')"
-# LUMEN_GROKBOT: the flag's name before the app was renamed; still read as the last fallback.
 LG_FLAG="$(printf '%s' "${LUMEN_GROKBOT:-}" | tr -d '[:space:]')"
-if [ -z "${ARG_FLAG}${FI_FLAG}" ] && [ -n "$LG_FLAG" ]; then
-    echo "note: LUMEN_GROKBOT is the flag's old name; use FOCUSISLAND_GROKBOT"
+if [ -z "${ARG_FLAG}${TI_FLAG}" ] && [ -n "${FI_FLAG}${LG_FLAG}" ]; then
+    echo "note: FOCUSISLAND_GROKBOT / LUMEN_GROKBOT are the flag's old names; use TOKENISLE_GROKBOT"
 fi
-RAW_FLAG="${ARG_FLAG:-${FI_FLAG:-${LG_FLAG}}}"
+RAW_FLAG="${ARG_FLAG:-${TI_FLAG:-${FI_FLAG:-${LG_FLAG}}}}"
 case "$(printf '%s' "$RAW_FLAG" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')" in
     ""|0|false|no|off) GROKBOT_FLAG=0 ;;
     *) GROKBOT_FLAG=1 ;;
 esac
-unset LUMEN_GROKBOT
-export FOCUSISLAND_GROKBOT="$GROKBOT_FLAG"
+unset LUMEN_GROKBOT FOCUSISLAND_GROKBOT
+export TOKENISLE_GROKBOT="$GROKBOT_FLAG"
 if [ "$GROKBOT_FLAG" = "1" ]; then
-    echo "Optional build flag FOCUSISLAND_GROKBOT: on (Grok Bot platform included)"
+    echo "Optional build flag TOKENISLE_GROKBOT: on (Grok Bot platform included)"
 else
-    echo "Optional build flag FOCUSISLAND_GROKBOT: off (Grok Bot platform compiled out)"
+    echo "Optional build flag TOKENISLE_GROKBOT: off (Grok Bot platform compiled out)"
 fi
 
-echo "Building FocusIsland (Release)..."
+echo "Building Tokenisle (Release)..."
 swift build -c release
 
 # The binary must match the flag: SwiftPM caches the evaluated manifest, so check the result
 # rather than trust that a flag change triggered a rebuild.
-BUILT_BINARY="$ROOT_DIR/.build/release/FocusIsland"
+BUILT_BINARY="$ROOT_DIR/.build/release/Tokenisle"
 if grep -q -a "api2.cursor.sh" "$BUILT_BINARY"; then BINARY_HAS_GROKBOT=1; else BINARY_HAS_GROKBOT=0; fi
 if [ "$BINARY_HAS_GROKBOT" != "$GROKBOT_FLAG" ]; then
-    echo "error: FOCUSISLAND_GROKBOT=$GROKBOT_FLAG but the built binary $([ "$BINARY_HAS_GROKBOT" = "1" ] && echo "contains" || echo "lacks") the Grok Bot code; run 'swift package clean' and build again" >&2
+    echo "error: TOKENISLE_GROKBOT=$GROKBOT_FLAG but the built binary $([ "$BINARY_HAS_GROKBOT" = "1" ] && echo "contains" || echo "lacks") the Grok Bot code; run 'swift package clean' and build again" >&2
     exit 1
 fi
-echo "Verified: binary matches FOCUSISLAND_GROKBOT=$GROKBOT_FLAG"
+echo "Verified: binary matches TOKENISLE_GROKBOT=$GROKBOT_FLAG"
 
-APP_DIR="$ROOT_DIR/build/FocusIsland.app"
+APP_DIR="$ROOT_DIR/build/Tokenisle.app"
 rm -rf "$APP_DIR"
 mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources"
 
-cp "$ROOT_DIR/.build/release/FocusIsland" "$APP_DIR/Contents/MacOS/FocusIsland"
-chmod +x "$APP_DIR/Contents/MacOS/FocusIsland"
+cp "$ROOT_DIR/.build/release/Tokenisle" "$APP_DIR/Contents/MacOS/Tokenisle"
+chmod +x "$APP_DIR/Contents/MacOS/Tokenisle"
 
 # App icon: optional, so a checkout without Resources/AppIcon.icns still builds (generic icon).
 if [ -f "$ROOT_DIR/Resources/AppIcon.icns" ]; then
@@ -96,15 +98,17 @@ cat > "$APP_DIR/Contents/Info.plist" << EOF
         <string>zh-Hant</string>
     </array>
     <key>CFBundleExecutable</key>
-    <string>FocusIsland</string>
+    <string>Tokenisle</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
-    <string>io.github.nervousxixi.FocusIsland</string>
+    <string>io.github.nervousxixi.Tokenisle</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>FocusIsland</string>
+    <string>Tokenisle</string>
+    <key>CFBundleDisplayName</key>
+    <string>Tokenisle</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>

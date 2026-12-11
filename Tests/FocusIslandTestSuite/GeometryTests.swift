@@ -1,9 +1,9 @@
 import Foundation
-import FocusIslandCore
+import TokenisleCore
 
 /// Island geometry (OLED pill / side bubbles / spacing, hit rects and layers, classic notch,
 /// dismiss backdrop, hover keep-alive, compact card) and the edge panel's placement.
-extension FocusIslandTestRunner {
+extension TokenisleTestRunner {
     static func runGeometryTests(_ harness: TestHarness) {
         func check(_ condition: Bool, _ name: String, file: String = #file, line: Int = #line) {
             harness.check(condition, name, file: file, line: line)

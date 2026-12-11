@@ -1,10 +1,10 @@
 import Foundation
 import Combine
-import FocusIslandCore
+import TokenisleCore
 
 /// Timer state machine, tags, completion card, study history queries, monotonic clock,
 /// midnight / daylight-saving boundaries, relaunch, timer logic edge cases and redraw savings.
-extension FocusIslandTestRunner {
+extension TokenisleTestRunner {
     static func runTimerStoreTests(_ harness: TestHarness) {
         func check(_ condition: Bool, _ name: String, file: String = #file, line: Int = #line) {
             harness.check(condition, name, file: file, line: line)
@@ -12,7 +12,7 @@ extension FocusIslandTestRunner {
 
         // 1. TimerStore tests
         do {
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("FocusIslandTest-\(UUID().uuidString)")
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("TokenisleTest-\(UUID().uuidString)")
             defer { try? FileManager.default.removeItem(at: dir) }
             let store = TimerStore(paths: PersistencePaths(baseDirectory: dir), enableSystemAlerts: false)
 
@@ -45,7 +45,7 @@ extension FocusIslandTestRunner {
 
         // 2b. Completion card + settings compatibility
         do {
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("FocusIslandTest-\(UUID().uuidString)")
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("TokenisleTest-\(UUID().uuidString)")
             defer { try? FileManager.default.removeItem(at: dir) }
             let store = TimerStore(paths: PersistencePaths(baseDirectory: dir), enableSystemAlerts: false)
             check(store.activeCompletionInfo == nil, "no completion info at launch")
@@ -78,7 +78,7 @@ extension FocusIslandTestRunner {
 
         // 11. Study history queries
         do {
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("FocusIslandTest-\(UUID().uuidString)")
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("TokenisleTest-\(UUID().uuidString)")
             defer { try? FileManager.default.removeItem(at: dir) }
             let paths = PersistencePaths(baseDirectory: dir)
             let store = TimerStore(paths: paths, enableSystemAlerts: false)
@@ -158,7 +158,7 @@ extension FocusIslandTestRunner {
 
         // 14. Timing: monotonic clock, system time changes, sleep
         do {
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("FocusIslandTest-\(UUID().uuidString)")
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("TokenisleTest-\(UUID().uuidString)")
             defer { try? FileManager.default.removeItem(at: dir) }
             var mono: TimeInterval = 10_000
             var wall = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 8, hour: 23, minute: 50)) ?? Date()
@@ -200,7 +200,7 @@ extension FocusIslandTestRunner {
 
         // 15. Local-day boundaries: midnight and daylight saving
         do {
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("FocusIslandTest-\(UUID().uuidString)")
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("TokenisleTest-\(UUID().uuidString)")
             defer { try? FileManager.default.removeItem(at: dir) }
             let store = TimerStore(paths: PersistencePaths(baseDirectory: dir), enableSystemAlerts: false)
             var cal = Calendar(identifier: .gregorian)
@@ -241,7 +241,7 @@ extension FocusIslandTestRunner {
 
         // 16. Quit while paused, then relaunch
         do {
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("FocusIslandTest-\(UUID().uuidString)")
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("TokenisleTest-\(UUID().uuidString)")
             defer { try? FileManager.default.removeItem(at: dir) }
             let paths = PersistencePaths(baseDirectory: dir)
             var mono: TimeInterval = 50
@@ -258,7 +258,7 @@ extension FocusIslandTestRunner {
 
         // 23. Timer logic: stopwatch minutes, mode switches, settings clamps, completion alerts
         do {
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("FocusIslandTest-\(UUID().uuidString)")
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("TokenisleTest-\(UUID().uuidString)")
             defer { try? FileManager.default.removeItem(at: dir) }
             var mono: TimeInterval = 1000
             let store = TimerStore(paths: PersistencePaths(baseDirectory: dir), enableSystemAlerts: false, monotonicNow: { mono })
@@ -350,7 +350,7 @@ extension FocusIslandTestRunner {
 
         // Redraw savings: no publish for unchanged values, single-pass totals, contrast cache.
         do {
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("FocusIslandTest-\(UUID().uuidString)")
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("TokenisleTest-\(UUID().uuidString)")
             defer { try? FileManager.default.removeItem(at: dir) }
             let store = TimerStore(paths: PersistencePaths(baseDirectory: dir), enableSystemAlerts: false)
             var publishes = 0
@@ -413,7 +413,7 @@ extension FocusIslandTestRunner {
         }
 
         do {
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("FocusIslandTest-\(UUID().uuidString)")
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("TokenisleTest-\(UUID().uuidString)")
             defer { try? FileManager.default.removeItem(at: dir) }
             let manager = ThemeManager(paths: PersistencePaths(baseDirectory: dir))
             var publishes = 0
@@ -588,7 +588,7 @@ extension FocusIslandTestRunner {
             let round = (try? JSONEncoder().encode(custom)).flatMap { try? dec.decode(TimerSettings.self, from: $0) }
             check(round?.focusPresetSeconds == [600, 1170, 5400, 7200], "presets: encode/decode round trip")
 
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("FocusIslandTest-\(UUID().uuidString)")
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("TokenisleTest-\(UUID().uuidString)")
             defer { try? FileManager.default.removeItem(at: dir) }
             let store = TimerStore(paths: PersistencePaths(baseDirectory: dir), enableSystemAlerts: false)
             store.setFocusPreset(at: 1, seconds: 1170)

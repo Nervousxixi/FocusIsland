@@ -1,6 +1,6 @@
 import WebKit
 import AppKit
-import FocusIslandCore
+import TokenisleCore
 
 @MainActor
 final class GeminiSignInWindowController: NSWindowController, NSWindowDelegate, WKNavigationDelegate, WKScriptMessageHandler {

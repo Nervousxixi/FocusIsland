@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 import Combine
-import FocusIslandCore
+import TokenisleCore
 
 /// Owns the windows that make up the top-of-screen island.
 ///

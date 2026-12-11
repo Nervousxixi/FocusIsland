@@ -23,7 +23,7 @@ public struct ChatGPTUsageProvider: Sendable {
         request.timeoutInterval = 12
         request.setValue("Bearer \(credentials.accessToken)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        request.setValue("FocusIsland/1.0", forHTTPHeaderField: "User-Agent")
+        request.setValue("Tokenisle/1.1", forHTTPHeaderField: "User-Agent")
         if let accountId = credentials.accountId {
             request.setValue(accountId, forHTTPHeaderField: "ChatGPT-Account-Id")
         }

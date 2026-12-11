@@ -1,10 +1,10 @@
 import Foundation
-import FocusIslandCore
+import TokenisleCore
 
 /// Keychain round trip, the four platform parsers, `ProcessRunner` (no pipe deadlock, timeouts),
 /// agy detection, bilingual usage / error text, and `UsageCoordinator` (module switch, retry,
 /// cancel).
-extension FocusIslandTestRunner {
+extension TokenisleTestRunner {
     static func runUsageProvidersTests(_ harness: TestHarness) {
         func check(_ condition: Bool, _ name: String, file: String = #file, line: Int = #line) {
             harness.check(condition, name, file: file, line: line)
@@ -12,7 +12,7 @@ extension FocusIslandTestRunner {
 
         // 2c. Keychain round trip through /usr/bin/security (no per-build password prompt)
         do {
-            let service = "io.github.nervousxixi.FocusIsland.selftest"
+            let service = "io.github.nervousxixi.Tokenisle.selftest"
             let account = "roundtrip-\(UUID().uuidString)"
             let secret = Data(#"{"access_token":"a\"b c","n":1}"#.utf8)
             check(KeychainHelper.save(service: service, account: account, data: secret), "keychain save")
@@ -50,7 +50,7 @@ extension FocusIslandTestRunner {
             let g1 = try? GeminiUsageProvider.parseGraphQLResponse(geminiJson.data(using: .utf8)!)
             check(g1?.state.isConnected == true && abs((g1?.primaryWindow?.usedPercent ?? 0) - 45.0) < 0.01 && abs((g1?.secondaryWindow?.usedPercent ?? 0) - 21.0) < 0.01, "Gemini UsagePageQuery")
 
-            #if FOCUSISLAND_GROKBOT
+            #if TOKENISLE_GROKBOT
             let grokCamel = #"{"usagePercent":18.5,"nextResetTimestampUtc":"2026-12-10T00:00:00Z","availableBankedResetCount":2}"#.data(using: .utf8)!
             let gr1 = try? GrokBotUsageProvider.parseSandUsageJSON(grokCamel)
             check(gr1?.state.isConnected == true && abs((gr1?.primaryWindow?.usedPercent ?? 0) - 18.5) < 0.01 && gr1?.note == .bankedResets(count: 2) && gr1?.note?.shortText(english: false) == "备用重置 ×2", "GrokBot camelCase")
@@ -262,7 +262,7 @@ extension FocusIslandTestRunner {
             let started = Date()
             let slow = ProcessRunner.run("/bin/sleep", arguments: ["5"], timeout: 0.3)
             check(slow.timedOut && Date().timeIntervalSince(started) < 3, "a command that does not finish is stopped after its timeout")
-            let missing = ProcessRunner.run("/nonexistent/focusisland-tool", arguments: [], timeout: 1)
+            let missing = ProcessRunner.run("/nonexistent/tokenisle-tool", arguments: [], timeout: 1)
             check(missing.launchFailed && missing.output.isEmpty, "a missing executable is reported, not thrown")
             let stdinStarted = Date()
             let cat = ProcessRunner.run("/bin/cat", arguments: [], timeout: 3)
@@ -286,15 +286,15 @@ extension FocusIslandTestRunner {
             let script = AntigravityUsageProvider.signInScript(agyPath: "/Users/o'neil/.local/bin/agy", english: true)
             check(script.contains("'/Users/o'\\''neil/.local/bin/agy'") && script.contains("Starting Antigravity") && script.contains("refresh your usage automatically") && !script.contains("正在"), "sign-in script quotes the path and follows the app language")
             let scriptZh = AntigravityUsageProvider.signInScript(agyPath: "/usr/local/bin/agy", english: false)
-            check(script.contains("=== FocusIsland: Starting Antigravity") && scriptZh.contains("=== FocusIsland: 正在启动"),
-                  "sign-in script is branded FocusIsland in both languages")
+            check(script.contains("=== Tokenisle: Starting Antigravity") && scriptZh.contains("=== Tokenisle: 正在启动"),
+                  "sign-in script is branded Tokenisle in both languages")
         }
 
         // 21. Usage states render in either language; no Chinese leaks into English
         do {
             func hasCJK(_ s: String) -> Bool { s.unicodeScalars.contains { (0x4E00...0x9FFF).contains($0.value) } }
             var auths: [UsageAuthReason] = [.claudeNotSignedIn, .claudeExpired, .agyNotInstalled, .agyNotSignedIn, .geminiSignIn, .geminiConnect, .chatgptNotSignedIn, .chatgptExpired, .museSignIn, .museConnect, .manuallyDisconnected]
-            #if FOCUSISLAND_GROKBOT
+            #if TOKENISLE_GROKBOT
             auths += [.grokSignIn, .grokExpired]
             #endif
             check(auths.allSatisfy { !hasCJK($0.text(english: true)) && hasCJK($0.text(english: false)) }, "every sign-in hint exists in both languages")
@@ -374,7 +374,7 @@ extension FocusIslandTestRunner {
             check(UsageNote.bankedResets(count: 3).longText(english: true) == "Banked resets ×3" && UsageNote.bankedResets(count: 3).tag(english: true) == ("Bank", "×3"), "banked resets note in English")
             check(UsageNote.claudeGPTWeekly(percent: 40).longText(english: false) == "Claude/GPT 7d 40%", "C/G note long form")
 
-            #if FOCUSISLAND_GROKBOT
+            #if TOKENISLE_GROKBOT
             let grok = try? GrokBotUsageProvider.parseSandUsageJSON(Data(#"{"usagePercent": 10}"#.utf8))
             check(grok?.primaryWindow?.label == UsageWindow.cycleLabel, "Grok stores a language-neutral window label")
             #endif
@@ -417,7 +417,7 @@ extension FocusIslandTestRunner {
             check(coord.disconnectedPlatforms == [.claude, .chatgpt], "disconnected platforms are stored")
             for p in [AIPlatform.claude, .chatgpt] {
                 let snap = coord.snapshot(for: p)
-                check(snap.state == .needsAuth(.manuallyDisconnected) && snap.sourceName == "FocusIsland" && !snap.state.isConnected && snap.alertLevel == .normal, "\(p.rawValue) reads as disconnected, never alerting")
+                check(snap.state == .needsAuth(.manuallyDisconnected) && snap.sourceName == "Tokenisle" && !snap.state.isConnected && snap.alertLevel == .normal, "\(p.rawValue) reads as disconnected, never alerting")
                 check(coord.action(for: p) == .connect, "\(p.rawValue) disconnected: the button connects")
                 check(snap.settingsStatusText(moduleEnabled: true, english: true) == en, "\(p.rawValue) disconnected: Settings subtitle is the reason")
             }
@@ -492,7 +492,7 @@ extension FocusIslandTestRunner {
             check(AlertLevel.effectiveMenuBarAlert(showUsageModule: true, platformAlerts: [.normal, .warning, .normal]) == .warning, "menu bar aggregates all connected platforms")
             check(AlertLevel.effectiveMenuBarAlert(showUsageModule: true, platformAlerts: [.warning, .critical]) == .critical, "menu bar picks highest severity")
             check(AlertLevel.effectiveMenuBarAlert(showUsageModule: false, platformAlerts: [.critical]) == .normal, "menu bar stays normal when usage module is off")
-            #if FOCUSISLAND_GROKBOT
+            #if TOKENISLE_GROKBOT
             check(snap(.grokBot, nil, nil).alertLevel == .normal, "no windows is normal")
             #else
             check(snap(.antigravity, nil, nil).alertLevel == .normal, "no windows is normal")
@@ -550,10 +550,10 @@ extension FocusIslandTestRunner {
 
             // Setup for anyone: the helper wraps the user's own status line command.
             let wrapped = ClaudeStatusLineBridge.statusLineCommand(wrapping: "bash ~/.claude/statusline.sh")
-            check(wrapped == #"sh "$HOME/Library/Application Support/FocusIsland/claude-statusline-bridge.sh" 'bash ~/.claude/statusline.sh'"#,
+            check(wrapped == #"sh "$HOME/Library/Application Support/Tokenisle/claude-statusline-bridge.sh" 'bash ~/.claude/statusline.sh'"#,
                   "setup: the helper runs first, the user's command follows as one quoted argument")
             check(ClaudeStatusLineBridge.statusLineCommand(wrapping: "echo 'hi'").hasSuffix(#" 'echo '\''hi'\'''"#), "setup: single quotes in the command are escaped")
-            check(ClaudeStatusLineBridge.statusLineCommand(wrapping: "  ") == #"sh "$HOME/Library/Application Support/FocusIsland/claude-statusline-bridge.sh""#, "setup: no command of their own, only the helper")
+            check(ClaudeStatusLineBridge.statusLineCommand(wrapping: "  ") == #"sh "$HOME/Library/Application Support/Tokenisle/claude-statusline-bridge.sh""#, "setup: no command of their own, only the helper")
             let snippet = ClaudeStatusLineBridge.statusLineSettingsSnippet(wrapping: "bash ~/.claude/statusline.sh")
             let parsedSnippet = (try? JSONSerialization.jsonObject(with: Data(("{" + snippet + "}").utf8))) as? [String: Any]
             check((parsedSnippet?["statusLine"] as? [String: Any])?["command"] as? String == wrapped, "setup: the copied snippet is valid JSON holding that command")
@@ -650,18 +650,18 @@ extension FocusIslandTestRunner {
                   && !UsageCoordinator.shouldAskClaudeWeb(afterOAuth: oauthExpired, backupOn: true, webSignedOut: true),
                   "claude: no claude.ai read with the backup off or signed out")
 
-            let suiteName = "FocusIsland.selftest.\(UUID().uuidString)"
+            let suiteName = "Tokenisle.selftest.\(UUID().uuidString)"
             if let defaults = UserDefaults(suiteName: suiteName) {
-                defaults.set(true, forKey: "FocusIsland.claudeWebBackup")
-                defaults.set(t0.addingTimeInterval(1800), forKey: "FocusIsland.claudeOAuthRetryAt")
+                defaults.set(true, forKey: "Tokenisle.claudeWebBackup")
+                defaults.set(t0.addingTimeInterval(1800), forKey: "Tokenisle.claudeOAuthRetryAt")
                 let relaunched = UsageCoordinator(claudeDefaults: defaults, now: t0)
                 check(relaunched.isClaudeWebBackupOn, "claude: the claude.ai backup switch survives a relaunch")
                 check(relaunched.claudeOAuthRetryTime(now: t0) == t0.addingTimeInterval(1800),
                       "claude: the OAuth Retry-After survives a relaunch (no 429 right at launch)")
-                defaults.set(t0.addingTimeInterval(-10), forKey: "FocusIsland.claudeOAuthRetryAt")
+                defaults.set(t0.addingTimeInterval(-10), forKey: "Tokenisle.claudeOAuthRetryAt")
                 check(UsageCoordinator(claudeDefaults: defaults, now: t0).claudeOAuthRetryTime(now: t0) == nil,
                       "claude: a Retry-After already past is dropped")
-                defaults.set(t0.addingTimeInterval(5 * 3600), forKey: "FocusIsland.claudeOAuthRetryAt")
+                defaults.set(t0.addingTimeInterval(5 * 3600), forKey: "Tokenisle.claudeOAuthRetryAt")
                 check(UsageCoordinator(claudeDefaults: defaults, now: t0).claudeOAuthRetryTime(now: t0) == nil,
                       "claude: a saved wait over an hour (clock change) is dropped")
                 check(!UsageCoordinator().isClaudeWebBackupOn && UsageCoordinator().claudeOAuthRetryTime() == nil,

@@ -1,5 +1,5 @@
 import SwiftUI
-import FocusIslandCore
+import TokenisleCore
 
 /// First-run guide: pick which half of the app you want, then the three gestures that are not
 /// discoverable by looking at the island. Reachable again from Settings.
@@ -23,7 +23,7 @@ struct OnboardingView: View {
                 let count = AIPlatform.allCases.count
                 return L10n.t(
                     "专注岛显示计时，展开后还能实时读取 \(count) 个平台的 AI 配额（Claude / Antigravity / Gemini）。",
-                    "Focus Island shows your timer; expand it to track live AI quotas across \(count) platforms (Claude, Antigravity, Gemini).",
+                    "Tokenisle shows your timer; expand it to track live AI quotas across \(count) platforms (Claude, Antigravity, Gemini).",
                     language: language
                 )
             case .timerOnly:
@@ -35,7 +35,7 @@ struct OnboardingView: View {
             case .usageOnly:
                 return L10n.t(
                     "专注岛显示用量最高的 AI 平台，不显示计时器。",
-                    "Focus Island shows your highest-usage AI platform, with no timer.",
+                    "Tokenisle shows your highest-usage AI platform, with no timer.",
                     language: language
                 )
             }
@@ -100,7 +100,7 @@ struct OnboardingView: View {
 
     private var choicePage: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(t("你想用 FocusIsland 做什么？", "How do you want to use FocusIsland?"))
+            Text(t("你想用 Tokenisle 做什么？", "How do you want to use Tokenisle?"))
                 .font(.system(size: 19, weight: .semibold))
             Text(t("支持学习计时与实时读取 AI 用量；只有选择含 AI 用量后才会开始读取。", "Supports study timers & live AI usage tracking; quotas are only read if you opt in."))
                 .font(.system(size: 11.5))
@@ -220,7 +220,7 @@ struct OnboardingView: View {
 
     private var surfacesPage: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(t("想从哪里使用？", "Where should FocusIsland appear?"))
+            Text(t("想从哪里使用？", "Where should Tokenisle appear?"))
                 .font(.system(size: 19, weight: .semibold))
             Text(t("可以多选，至少保留一个。之后在「设置 › 通用与语言」里改。", "Choose at least one. You can change this anytime in Settings › General."))
                 .font(.system(size: 12))
@@ -228,7 +228,7 @@ struct OnboardingView: View {
 
             VStack(spacing: 8) {
                 surfaceRow(
-                    t("专注岛", "Focus Island"),
+                    t("专注岛", "Tokenisle"),
                     t("屏幕顶部摄像头旁的黑色药丸，点一下出小卡。", "A black pill around the camera at the top of your screen. Click it to open a compact card."),
                     "capsule.fill", isOn: $useIsland
                 )
@@ -270,7 +270,7 @@ struct OnboardingView: View {
         if useIsland {
             list.append((
                 "hand.tap",
-                t("点一下专注岛", "Click Focus Island"),
+                t("点一下专注岛", "Click Tokenisle"),
                 t("屏幕顶部摄像头两侧的黑色药丸就是它。点一下出小卡，再点小卡的 ⌄ 打开完整面板。",
                   "It’s the black pill around the camera at the top. Click once for the compact card, then click ⌄ for the full dashboard.")
             ))
@@ -278,7 +278,7 @@ struct OnboardingView: View {
             list.append((
                 "menubar.rectangle",
                 t("点菜单栏图标", "Click the menu bar icon"),
-                t("右上角的 FocusIsland 图标，点一下打开面板。", "The FocusIsland icon at the top right opens the dashboard.")
+                t("右上角的 Tokenisle 图标，点一下打开面板。", "The Tokenisle icon at the top right opens the dashboard.")
             ))
         } else {
             list.append((
@@ -294,14 +294,14 @@ struct OnboardingView: View {
                 t("在面板里开始 / 暂停", "Start or pause from the dashboard"),
                 useIsland
                     ? t("右键专注岛也能打开快捷菜单。全局快捷键已在「设置 › 通用与语言」关闭，可随时重新开启。",
-                        "Right-click Focus Island for a quick menu too. Global shortcuts are off in Settings › General; turn them back on anytime.")
+                        "Right-click Tokenisle for a quick menu too. Global shortcuts are off in Settings › General; turn them back on anytime.")
                     : t("全局快捷键已在「设置 › 通用与语言」关闭，可随时重新开启。",
                         "Global shortcuts are off in Settings › General; turn them back on anytime.")
             ))
         } else if choice?.showsTimer == true {
             let hotkeyDetail: String = useIsland
                 ? t("在任何 app 里都有效；\(islandKey) 打开或收起专注岛。快捷键可在设置里改。",
-                    "Works in any app. Press \(islandKey) to show or hide Focus Island. Customize both in Settings.")
+                    "Works in any app. Press \(islandKey) to show or hide Tokenisle. Customize both in Settings.")
                 : t("在任何 app 里都有效，快捷键可在「设置 › 通用与语言」里修改。",
                     "Works in any app. You can change the shortcut in Settings › General.")
             list.append((

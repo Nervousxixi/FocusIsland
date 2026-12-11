@@ -1,5 +1,5 @@
 import SwiftUI
-import FocusIslandCore
+import TokenisleCore
 
 struct AIUsageGridView: View {
     @ObservedObject var usageCoordinator: UsageCoordinator

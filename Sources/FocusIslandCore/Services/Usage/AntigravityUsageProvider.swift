@@ -103,7 +103,7 @@ public struct AntigravityUsageProvider: Sendable {
     @discardableResult
     public func launchCLISignIn(english: Bool = false) -> Bool {
         guard let agyBin = Self.locateAgy() else { return false }
-        let scriptURL = FileManager.default.temporaryDirectory.appendingPathComponent("focusisland_agy_login.command")
+        let scriptURL = FileManager.default.temporaryDirectory.appendingPathComponent("tokenisle_agy_login.command")
         let script = Self.signInScript(agyPath: agyBin, english: english)
         do {
             try script.write(to: scriptURL, atomically: true, encoding: .utf8)
@@ -118,8 +118,8 @@ public struct AntigravityUsageProvider: Sendable {
     }
 
     public static func signInScript(agyPath: String, english: Bool) -> String {
-        let title = L10n.t("=== FocusIsland: 正在启动 Antigravity (agy) 登录 ===", "=== FocusIsland: Starting Antigravity (agy) Sign-In ===", english: english)
-        let note = L10n.t("完成登录后可直接关闭此终端窗口，FocusIsland 会自动刷新配额。", "Once signed in, you can close this Terminal window — FocusIsland will refresh your usage automatically.", english: english)
+        let title = L10n.t("=== Tokenisle: 正在启动 Antigravity (agy) 登录 ===", "=== Tokenisle: Starting Antigravity (agy) Sign-In ===", english: english)
+        let note = L10n.t("完成登录后可直接关闭此终端窗口，Tokenisle 会自动刷新配额。", "Once signed in, you can close this Terminal window — Tokenisle will refresh your usage automatically.", english: english)
         let quotedPath = "'" + agyPath.replacingOccurrences(of: "'", with: "'\\''") + "'"
         return """
         #!/bin/bash

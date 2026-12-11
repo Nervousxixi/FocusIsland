@@ -1,6 +1,6 @@
 import WebKit
 import AppKit
-import FocusIslandCore
+import TokenisleCore
 
 @MainActor
 final class MuseSignInWindowController: NSWindowController, NSWindowDelegate, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {

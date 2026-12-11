@@ -1,5 +1,5 @@
 import SwiftUI
-import FocusIslandCore
+import TokenisleCore
 
 /// The custom focus length popover: hour / minute / second wheels and a field to type into,
 /// kept in step with each other. Used for the focus length itself (click the time, "Custom") and

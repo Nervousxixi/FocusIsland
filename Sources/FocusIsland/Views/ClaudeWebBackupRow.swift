@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 import WebKit
-import FocusIslandCore
+import TokenisleCore
 
 /// Under the Claude row in Settings: the claude.ai backup (`ClaudeWebUsageProvider`). Anthropic's
 /// usage endpoint shares its small limit with Claude Code and the Claude desktop app; while it
@@ -70,8 +70,8 @@ struct ClaudeWebBackupRow: View {
                     .foregroundStyle(.orange)
             }
             Text(t(
-                "Anthropic 的用量接口与 Claude 桌面版、Claude Code 共用一个很小的限额，常回「请求太频繁」，登录凭据也偶尔会过期。连接后，它读不到时改从 claude.ai 读 5 小时与 7 天用量。只需在 FocusIsland 里登录一次，登录信息只留在这台 Mac。",
-                "Anthropic's usage endpoint shares one small limit with the Claude desktop app and Claude Code, so it often answers \"too many requests\", and its credentials sometimes expire. Once connected, the 5-hour and 7-day usage is read from claude.ai whenever it can't answer. Sign in once inside FocusIsland; the sign-in stays on this Mac."
+                "Anthropic 的用量接口与 Claude 桌面版、Claude Code 共用一个很小的限额，常回「请求太频繁」，登录凭据也偶尔会过期。连接后，它读不到时改从 claude.ai 读 5 小时与 7 天用量。只需在 Tokenisle 里登录一次，登录信息只留在这台 Mac。",
+                "Anthropic's usage endpoint shares one small limit with the Claude desktop app and Claude Code, so it often answers \"too many requests\", and its credentials sometimes expire. Once connected, the 5-hour and 7-day usage is read from claude.ai whenever it can't answer. Sign in once inside Tokenisle; the sign-in stays on this Mac."
             ))
             .font(.system(size: 11))
             .foregroundStyle(.secondary)

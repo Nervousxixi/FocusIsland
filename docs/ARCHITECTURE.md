@@ -1,4 +1,4 @@
-# FocusIsland Architecture
+# Tokenisle Architecture
 
 [README](../README.md) · [简体中文 README](../README.zh-CN.md) · [Building](BUILDING.md) · [Contributing](../CONTRIBUTING.md)
 
@@ -9,21 +9,21 @@ find something here that no longer matches the code, the code wins — please fi
 ## 1. Modules
 
 `Package.swift` defines five targets: the two shown below, plus the test plumbing — the checks live
-in the `FocusIslandTestSuite` library (`Tests/FocusIslandTestSuite/`), run by the
-`FocusIslandTestRunner` executable (`Tests/FocusIslandTestRunner/`) and by the `FocusIslandXCTests`
+in the `TokenisleTestSuite` library (`Tests/FocusIslandTestSuite/`), run by the
+`TokenisleTestRunner` executable (`Tests/FocusIslandTestRunner/`) and by the `TokenisleXCTests`
 test target (`Tests/FocusIslandXCTests/`, for `swift test`). There are no third-party dependencies.
 
 ```
 ┌───────────────────────────────┐      ┌──────────────────────────────────┐
-│ FocusIsland  (executable)      │      │ FocusIslandTestRunner (executable)│
+│ Tokenisle  (executable)      │      │ TokenisleTestRunner (executable)│
 │ Sources/FocusIsland/           │      │ Tests/FocusIslandTestSuite/       │
 │ AppKit + SwiftUI: windows,    │      │ plain executable, no XCTest      │
 │ views, hotkeys, app lifecycle │      │                                  │
 └───────────────┬───────────────┘      └─────────────────┬────────────────┘
-                │ import FocusIslandCore                   │ import FocusIslandCore
+                │ import TokenisleCore                   │ import TokenisleCore
                 ▼                                         ▼
         ┌────────────────────────────────────────────────────────┐
-        │ FocusIslandCore  (library)   Sources/FocusIslandCore/    │
+        │ TokenisleCore  (library)   Sources/FocusIslandCore/    │
         │ Models/    settings, timer/session types, usage types, │
         │            language, version, hotkey bindings          │
         │ Geometry/  island + edge-panel layout math (pure)      │
@@ -33,14 +33,14 @@ test target (`Tests/FocusIslandXCTests/`, for `swift test`). There are no third-
         └────────────────────────────────────────────────────────┘
 ```
 
-- **FocusIslandCore** holds everything that can be tested without a window: models, geometry,
+- **TokenisleCore** holds everything that can be tested without a window: models, geometry,
   the timer engine, persistence, the full-screen / media slot logic and the AI usage providers.
   Some of it still imports AppKit/WebKit (e.g. `ThemeManager` reads the system appearance,
   `GeminiUsageProvider` owns a hidden `WKWebView`), but the decisions are exposed as `static`
   pure functions so the test runner can call them.
-- **FocusIsland** (the app) is the composition root plus everything that draws: window
+- **Tokenisle** (the app) is the composition root plus everything that draws: window
   controllers in `Windows/`, SwiftUI views in `Views/`, and app plumbing in `App/`.
-- **FocusIslandTestRunner** (through `FocusIslandTestSuite`) only links `FocusIslandCore`. Anything
+- **TokenisleTestRunner** (through `TokenisleTestSuite`) only links `TokenisleCore`. Anything
   you want to test must live there.
 
 ## 2. Main types
@@ -49,7 +49,7 @@ test target (`Tests/FocusIslandXCTests/`, for `swift test`). There are no third-
 
 | Type | File | Responsibility |
 |---|---|---|
-| `FocusIslandApp`, `AppDelegate` | `App/FocusIslandApp.swift` | `@main`. Sets `.accessory` activation policy (no Dock icon), starts / shuts down `AppCoordinator`. |
+| `TokenisleApp`, `AppDelegate` | `App/TokenisleApp.swift` | `@main`. Sets `.accessory` activation policy (no Dock icon), starts / shuts down `AppCoordinator`. |
 | `AppCoordinator` | `App/AppCoordinator.swift` | Composition root. Creates the four shared stores and the three entry-point controllers, keeps usage polling, global hotkeys, language and window appearance in sync with settings, owns the auxiliary windows (Settings, Study History, onboarding, Gemini sign-in), handles developer launch arguments. |
 | `GlobalHotkeyManager` | `App/GlobalHotkeyManager.swift` | System-wide shortcuts via Carbon hot keys (no Accessibility permission). |
 | `MenuBarController` | `Windows/MenuBarController.swift` | Status item; left click opens `MainDashboardView` in an `NSPopover`, right click a menu; alert dot when usage crosses a threshold. |
@@ -67,8 +67,8 @@ test target (`Tests/FocusIslandXCTests/`, for `swift test`). There are no third-
 |---|---|---|
 | `TimerStore` | `Services/TimerStore.swift` | Pomodoro / stopwatch engine, tags, study history, phase-completion alerts. Persists `timer_state.json`. |
 | `ThemeManager` | `Services/ThemeManager.swift` | Appearance (`ThemeConfig` → `theme_config.json`) and every user switch (`SurfaceSettings` → `surface_settings.json`). Normalises settings so at least one module and one entry point stay on. |
-| `UsageCoordinator` | `Services/Usage/UsageCoordinator.swift` | Owns the usage providers (five by default, six with the optional `FOCUSISLAND_GROKBOT` build flag), the periodic refresh timer and the published `snapshots: [AIPlatform: AIUsageSnapshot]`. |
-| `ClaudeUsageProvider`, `AntigravityUsageProvider`, `GeminiUsageProvider`, `ChatGPTUsageProvider`, `MuseUsageProvider`, `GrokBotUsageProvider` | `Services/Usage/` | One per `AIPlatform`; each has `fetchUsage() async -> AIUsageSnapshot` plus `static` parsers that the tests call directly. `GrokBotUsageProvider` exists only with the optional `FOCUSISLAND_GROKBOT` build flag (see below). |
+| `UsageCoordinator` | `Services/Usage/UsageCoordinator.swift` | Owns the usage providers (five by default, six with the optional `TOKENISLE_GROKBOT` build flag), the periodic refresh timer and the published `snapshots: [AIPlatform: AIUsageSnapshot]`. |
+| `ClaudeUsageProvider`, `AntigravityUsageProvider`, `GeminiUsageProvider`, `ChatGPTUsageProvider`, `MuseUsageProvider`, `GrokBotUsageProvider` | `Services/Usage/` | One per `AIPlatform`; each has `fetchUsage() async -> AIUsageSnapshot` plus `static` parsers that the tests call directly. `GrokBotUsageProvider` exists only with the optional `TOKENISLE_GROKBOT` build flag (see below). |
 | `KeychainHelper` | `Services/Usage/KeychainHelper.swift` | Keychain access through `/usr/bin/security` (see `docs/BUILDING.md` for why). |
 | `ProcessRunner` | `Services/ProcessRunner.swift` | Runs short-lived commands with timeouts and without pipe-buffer deadlocks. |
 | `SystemMediaMonitor` | `Services/SystemMediaMonitor.swift` | Full-screen detection, audio / camera / Now Playing signals → `resolvedSlotMode` (where the island sits). Also contains `NowPlayingHelper`, `NowPlayingOutputParser`, `NowPlayingRestartPolicy`. |
@@ -145,10 +145,10 @@ Where each provider reads from (details in each provider's doc comment):
 
 All providers depend on undocumented endpoints or page structure and may change; keep parsing in `static` functions with tests.
 
-**Optional build flag `FOCUSISLAND_GROKBOT`.** The Grok Bot platform is compiled in only when the build
-sets `FOCUSISLAND_GROKBOT=1` (`Package.swift` turns it into the Swift compilation condition
-`FOCUSISLAND_GROKBOT` for all five targets; see `docs/BUILDING.md`). It is off by default. Everything
-Grok-specific is wrapped in `#if FOCUSISLAND_GROKBOT`: the `AIPlatform.grokBot` case, the
+**Optional build flag `TOKENISLE_GROKBOT`.** The Grok Bot platform is compiled in only when the build
+sets `TOKENISLE_GROKBOT=1` (`Package.swift` turns it into the Swift compilation condition
+`TOKENISLE_GROKBOT` for all five targets; see `docs/BUILDING.md`). It is off by default. Everything
+Grok-specific is wrapped in `#if TOKENISLE_GROKBOT`: the `AIPlatform.grokBot` case, the
 `UsageAuthReason.grokSignIn` / `.grokExpired` cases, the whole `GrokBotUsageProvider.swift`, the
 coordinator's Grok provider / sign-in / disconnect members, and the Grok rows of the Settings page.
 Because the enum case itself is conditional, code that iterates platforms (`AIPlatform.allCases`,
@@ -201,7 +201,7 @@ every Space and over full-screen apps.
 Levels are expressed relative to `NSWindow.Level.mainMenu` (24). The comment on
 `collapsedWindowLevel` records the measurement this is based on: the system menu bar is
 layer 24, and **`MenuBarAgent` — which draws the system's own islands (Now Playing, camera/mic)
-and their expanded cards — is layer 26.** FocusIsland never uses 26; it picks a side of it:
+and their expanded cards — is layer 26.** Tokenisle never uses 26; it picks a side of it:
 
 | Level | Constant | Used for | Why |
 |---|---|---|---|
@@ -267,7 +267,7 @@ cannot ask directly. `NowPlayingHelper` (in `SystemMediaMonitor.swift`) instead 
 long-lived `/usr/bin/osascript -l JavaScript` child** with an inline JXA script and the app's PID:
 
 ```
-FocusIsland ──spawn──► /usr/bin/osascript (JXA, Apple-signed)
+Tokenisle ──spawn──► /usr/bin/osascript (JXA, Apple-signed)
     ▲                    loop every 0.5 s:
     │                      parent PID gone? → exit
     │                      MRNowPlayingRequest.localIsPlaying / localNowPlayingItem
@@ -295,8 +295,8 @@ All state is small JSON files in one directory, resolved by `PersistencePaths`:
 | `surface_settings.json` | `ThemeManager` (`surfaces` didSet) | `SurfaceSettings` |
 | `hud_state.json` | `FloatingHUDController` | `PersistedHUDState` |
 
-**Data directory.** `~/Library/Application Support/FocusIsland/` by default. If the environment
-variable `FOCUSISLAND_DATA_DIR` is set and non-empty, that directory is used instead — use it to
+**Data directory.** `~/Library/Application Support/Tokenisle/` by default. If the environment
+variable `TOKENISLE_DATA_DIR` is set and non-empty, that directory is used instead — use it to
 run a development build with throwaway data. Tests pass an explicit `baseDirectory` under
 `$TMPDIR`.
 
@@ -350,20 +350,20 @@ so tests can drive time.
 
 ## 10. Testing conventions
 
-- **Put logic in `FocusIslandCore`.** The test runner cannot see the app target. If a decision
+- **Put logic in `TokenisleCore`.** The test runner cannot see the app target. If a decision
   lives in a view or window controller, move the decision into a `static` / pure function in
   Core (as with `DynamicIslandGeometry`, `EdgeSnapGeometry`, `PersistedHUDState`,
   `StudyFormatting`, `HotkeyRecorderState`) and call it from the app.
-- **Runner.** `swift run FocusIslandTestRunner` builds and runs a plain executable (no XCTest, so it
-  works with Command Line Tools only). It prints `FocusIslandTestRunner: N passed, M failed` and
+- **Runner.** `swift run TokenisleTestRunner` builds and runs a plain executable (no XCTest, so it
+  works with Command Line Tools only). It prints `TokenisleTestRunner: N passed, M failed` and
   exits non-zero on any failure; a failing check prints `FAIL [name] at file:line`.
 - **Layout.** `Tests/FocusIslandTestSuite/TestHarness.swift` defines `TestHarness.check(_:_:)` and the
-  `FocusIslandTestRunner` namespace. Each topic file adds one `run…Tests(_:)` extension:
+  `TokenisleTestRunner` namespace. Each topic file adds one `run…Tests(_:)` extension:
   `TimerStoreTests`, `GeometryTests`, `MediaMonitorTests`, `SettingsAndL10nTests`,
   `PersistenceAndVersionTests`, `UsageProvidersTests`, `CoverageGapTests` (Core code the other
   groups do not reach: saved-file decoding and migration, multi-screen geometry, malformed usage
   responses, settings repair rules), `ClassicNotchTests`, `TokenLedgerTests`.
-  `FocusIslandTestSuite.runAll()` (in `FocusIslandTestSuite.swift`) only calls the groups; the
+  `TokenisleTestSuite.runAll()` (in `TokenisleTestSuite.swift`) only calls the groups; the
   runner's `main.swift` and the XCTest target both call it — add your checks to the matching file,
   or add a new file plus one line in `runAll()`.
 - **Isolation.** Tests never touch real settings: persistence tests use `PersistencePaths(baseDirectory:)`
@@ -372,9 +372,9 @@ so tests can drive time.
   via `/usr/bin/security` (see `docs/BUILDING.md`).
 - **Version check.** The runner and `scripts/build_app.sh` both fail if `AppVersion.fallback`
   differs from the `VERSION` file.
-- **Optional build flag.** Grok Bot checks only exist with `FOCUSISLAND_GROKBOT=1`, so the default run
-  has fewer checks than `FOCUSISLAND_GROKBOT=1 swift run FocusIslandTestRunner`; both must end with 0 failed.
+- **Optional build flag.** Grok Bot checks only exist with `TOKENISLE_GROKBOT=1`, so the default run
+  has fewer checks than `TOKENISLE_GROKBOT=1 swift run TokenisleTestRunner`; both must end with 0 failed.
 
-Before a PR: `swift run FocusIslandTestRunner` (0 failed) and `bash scripts/build_app.sh`, plus the
-same two commands with `FOCUSISLAND_GROKBOT=1` if you touched usage code
+Before a PR: `swift run TokenisleTestRunner` (0 failed) and `bash scripts/build_app.sh`, plus the
+same two commands with `TOKENISLE_GROKBOT=1` if you touched usage code
 (see [CONTRIBUTING.md](../CONTRIBUTING.md)).

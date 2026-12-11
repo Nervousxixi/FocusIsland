@@ -1,7 +1,7 @@
 import Foundation
 import WebKit
 
-/// Claude usage read from claude.ai, with the sign-in made in FocusIsland's claude.ai window
+/// Claude usage read from claude.ai, with the sign-in made in Tokenisle's claude.ai window
 /// (cookies in `WKWebsiteDataStore.default()`).
 ///
 /// Anthropic's OAuth usage endpoint (`ClaudeUsageProvider`) shares one small limit with Claude Code
@@ -176,7 +176,7 @@ public final class ClaudeWebUsageProvider: NSObject, WKNavigationDelegate {
         loadContinuation = nil
     }
 
-    /// Signs FocusIsland out of claude.ai: removes claude.ai's WebKit records (cookies, storage).
+    /// Signs Tokenisle out of claude.ai: removes claude.ai's WebKit records (cookies, storage).
     public func clearCookies() async {
         organizationID = nil
         let store = WKWebsiteDataStore.default()

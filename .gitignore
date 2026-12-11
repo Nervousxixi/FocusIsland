@@ -7,7 +7,7 @@ DerivedData/
 *.xcworkspace/xcuserdata/
 
 # Backups the app makes of unreadable data files (only appear if you point
-# FOCUSISLAND_DATA_DIR inside the repo)
+# TOKENISLE_DATA_DIR inside the repo)
 *.corrupt-*
 
 # macOS

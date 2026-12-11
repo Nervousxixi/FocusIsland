@@ -1,6 +1,6 @@
 import Foundation
 
-/// Owns the usage providers (five, or six with the optional `FOCUSISLAND_GROKBOT` build flag) and the
+/// Owns the usage providers (five, or six with the optional `TOKENISLE_GROKBOT` build flag) and the
 /// published per-platform snapshots the UI shows.
 ///
 /// Polling runs only while the AI usage module is on (`AppCoordinator.syncUsagePolling`); a stop
@@ -10,7 +10,7 @@ import Foundation
 public final class UsageCoordinator: ObservableObject {
     @Published public private(set) var snapshots: [AIPlatform: AIUsageSnapshot] = [:]
     @Published public private(set) var isRefreshing: Bool = false
-    #if FOCUSISLAND_GROKBOT
+    #if TOKENISLE_GROKBOT
     @Published public private(set) var isGrokAuthInProgress: Bool = false
     #endif
     @Published public private(set) var isAgyConnectInProgress: Bool = false
@@ -36,13 +36,13 @@ public final class UsageCoordinator: ObservableObject {
     private let geminiProvider = GeminiUsageProvider()
     private let chatgptProvider = ChatGPTUsageProvider()
     private let museProvider = MuseUsageProvider()
-    #if FOCUSISLAND_GROKBOT
+    #if TOKENISLE_GROKBOT
     private let grokProvider = GrokBotUsageProvider()
     #endif
 
     private var refreshTimer: Timer?
     private var intervalSeconds: Int = 180
-    #if FOCUSISLAND_GROKBOT
+    #if TOKENISLE_GROKBOT
     private var grokAuthTask: Task<Bool, Never>?
     #endif
     /// Platforms with a fetch in flight. A second request for the same platform is dropped instead
@@ -70,13 +70,14 @@ public final class UsageCoordinator: ObservableObject {
 
     /// Where Claude Code's status line leaves the 5h / 7d usage (`ClaudeStatusLineBridge`).
     private let claudeBridgeURL: URL
+    private let claudeBridgeLegacyURL: URL?
     /// Checks that file for new numbers between the minutes-long polls.
     private var bridgeWatchTimer: Timer?
     private var lastBridgeModification: Date?
 
     /// Where the last good numbers are kept between launches (nil: not kept, as in tests).
     private let lastGoodURL: URL?
-    private static let lastGoodQueue = DispatchQueue(label: "FocusIsland.UsageLastGood", qos: .utility)
+    private static let lastGoodQueue = DispatchQueue(label: "Tokenisle.UsageLastGood", qos: .utility)
     /// Bumped when the Mac goes to sleep or wakes: a fetch that spans it is dropped, not counted
     /// as a failure (a page or request frozen by sleep times out, but nothing is wrong).
     private var sleepEpoch = 0
@@ -85,8 +86,8 @@ public final class UsageCoordinator: ObservableObject {
     /// Where the claude.ai backup switch and the OAuth endpoint's Retry-After are kept between
     /// launches (nil: not kept, as in tests).
     private let claudeDefaults: UserDefaults?
-    static let claudeWebBackupKey = "FocusIsland.claudeWebBackup"
-    static let claudeOAuthRetryAtKey = "FocusIsland.claudeOAuthRetryAt"
+    static let claudeWebBackupKey = "Tokenisle.claudeWebBackup"
+    static let claudeOAuthRetryAtKey = "Tokenisle.claudeOAuthRetryAt"
     /// Anthropic's OAuth usage endpoint is not asked again before this (its Retry-After, or the
     /// back-off when it gave none). Kept across relaunches and Settings changes: asking early
     /// only restarts its limit.
@@ -99,11 +100,13 @@ public final class UsageCoordinator: ObservableObject {
 
     public init(
         claudeBridgeURL: URL = ClaudeStatusLineBridge.defaultURL(),
+        claudeBridgeLegacyURL: URL? = nil,
         lastGoodURL: URL? = nil,
         claudeDefaults: UserDefaults? = nil,
         now: Date = Date()
     ) {
         self.claudeBridgeURL = claudeBridgeURL
+        self.claudeBridgeLegacyURL = claudeBridgeLegacyURL
         self.lastGoodURL = lastGoodURL
         self.claudeDefaults = claudeDefaults
         resetSnapshotsToLoading()
@@ -213,7 +216,7 @@ public final class UsageCoordinator: ObservableObject {
         inFlight.removeAll()
         isRefreshing = false
         isAgyConnectInProgress = false
-        #if FOCUSISLAND_GROKBOT
+        #if TOKENISLE_GROKBOT
         cancelGrokBotAuth()
         #endif
         geminiProvider.tearDown()
@@ -253,7 +256,7 @@ public final class UsageCoordinator: ObservableObject {
             if p == .muse { museProvider.tearDown() }
             if p == .claude { claudeWebProvider.tearDown() }
             if p == .antigravity { cancelAntigravityConnect() }
-            #if FOCUSISLAND_GROKBOT
+            #if TOKENISLE_GROKBOT
             if p == .grokBot { cancelGrokBotAuth() }
             #endif
         }
@@ -289,7 +292,7 @@ public final class UsageCoordinator: ObservableObject {
     }
 
     private static func manuallyDisconnectedSnapshot(for platform: AIPlatform) -> AIUsageSnapshot {
-        AIUsageSnapshot(platform: platform, state: .needsAuth(.manuallyDisconnected), sourceName: "FocusIsland")
+        AIUsageSnapshot(platform: platform, state: .needsAuth(.manuallyDisconnected), sourceName: "Tokenisle")
     }
 
     public func refreshAll() async {
@@ -370,7 +373,7 @@ public final class UsageCoordinator: ObservableObject {
         case .gemini: snap = await geminiProvider.fetchUsage()
         case .chatgpt: snap = await chatgptProvider.fetchUsage()
         case .muse: snap = await museProvider.fetchUsage()
-        #if FOCUSISLAND_GROKBOT
+        #if TOKENISLE_GROKBOT
         case .grokBot: snap = await grokProvider.fetchUsage()
         #endif
         }
@@ -482,7 +485,7 @@ public final class UsageCoordinator: ObservableObject {
         await refresh(.claude)
     }
 
-    /// Turns the claude.ai backup off and signs FocusIsland out of claude.ai.
+    /// Turns the claude.ai backup off and signs Tokenisle out of claude.ai.
     public func disconnectClaudeWeb() async {
         isClaudeWebBackupOn = false
         claudeWebSignedOut = false
@@ -527,21 +530,26 @@ public final class UsageCoordinator: ObservableObject {
     private func keptSnapshot(for platform: AIPlatform, now: Date) -> AIUsageSnapshot? {
         let kept = lastGood[platform]
         guard platform == .claude,
-              let bridged = ClaudeStatusLineBridge.read(at: claudeBridgeURL, maxAge: UsageRefreshPolicy.keepLastGoodFor, now: now)
+              let bridged = ClaudeStatusLineBridge.read(at: claudeBridgeURLs, maxAge: UsageRefreshPolicy.keepLastGoodFor, now: now)
         else { return kept }
         guard let kept else { return bridged }
         return bridged.updatedAt > kept.updatedAt ? bridged : kept
     }
 
     private func freshBridgedClaude(now: Date = Date()) -> AIUsageSnapshot? {
-        ClaudeStatusLineBridge.read(at: claudeBridgeURL, maxAge: ClaudeStatusLineBridge.freshFor, now: now)
+        ClaudeStatusLineBridge.read(at: claudeBridgeURLs, maxAge: ClaudeStatusLineBridge.freshFor, now: now)
+    }
+
+    /// The status line file, plus the pre-rename one when given (an old status line setup).
+    private var claudeBridgeURLs: [URL] {
+        [claudeBridgeURL] + (claudeBridgeLegacyURL.map { [$0] } ?? [])
     }
 
     /// Shows new status line numbers as soon as the file changes, without waiting for the poll.
     public func applyBridgeIfChanged(now: Date = Date()) {
         guard isActive, enabledPlatforms.contains(.claude), !disconnectedPlatforms.contains(.claude),
               !inFlight.contains(.claude),
-              let modified = ClaudeStatusLineBridge.modificationDate(of: claudeBridgeURL),
+              let modified = ClaudeStatusLineBridge.latestModificationDate(of: claudeBridgeURLs),
               modified != lastBridgeModification else { return }
         lastBridgeModification = modified
         guard let bridged = freshBridgedClaude(now: now) else { return }
@@ -623,7 +631,7 @@ public final class UsageCoordinator: ObservableObject {
         isAgyConnectInProgress = false
     }
 
-    #if FOCUSISLAND_GROKBOT
+    #if TOKENISLE_GROKBOT
     public func connectGrokBot() async -> Bool {
         guard isActive, !isGrokAuthInProgress else { return false }
         isGrokAuthInProgress = true

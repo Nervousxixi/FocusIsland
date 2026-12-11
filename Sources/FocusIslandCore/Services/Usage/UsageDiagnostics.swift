@@ -11,7 +11,7 @@ public enum UsageDiagnostics {
     nonisolated(unsafe) static var fileURL: URL? = PersistencePaths().baseDirectory
         .appendingPathComponent("usage_diagnostics.log")
 
-    private static let queue = DispatchQueue(label: "FocusIsland.UsageDiagnostics", qos: .utility)
+    private static let queue = DispatchQueue(label: "Tokenisle.UsageDiagnostics", qos: .utility)
     private static let stamp: ISO8601DateFormatter = {
         let f = ISO8601DateFormatter()
         f.formatOptions = [.withInternetDateTime]

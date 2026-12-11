@@ -28,7 +28,7 @@ public final class ThemeManager: ObservableObject {
     /// Serial queue for the debounced JSON writes, so the file I/O stays off the main thread and
     /// writes to the same file never overlap or go out of order.
     private static let persistenceQueue = DispatchQueue(
-        label: "io.github.nervousxixi.FocusIsland.persistence",
+        label: "io.github.nervousxixi.Tokenisle.persistence",
         qos: .utility
     )
     /// `0` writes synchronously on every change (unit tests); above `0` a burst of changes (a

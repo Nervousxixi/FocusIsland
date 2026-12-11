@@ -15,7 +15,7 @@ public enum NowPlayingState: Equatable, Sendable {
 }
 
 /// Monitors system audio, camera/microphone capture, and full-screen menu bar visibility
-/// so FocusIsland seamlessly acts as:
+/// so Tokenisle seamlessly acts as:
 /// - `.centerPrimary` when idle or in Full-Screen Spaces (where system Music island hides)
 /// - `.rightSecondaryMusic` / `.rightSecondaryCamera` (33pt circle, 7.5pt from the system island) when 1 system island is active
 /// - `.leftCompactPill` when 2+ system activities (e.g. Camera/Mic + Music) occupy both center and right.
@@ -50,7 +50,7 @@ public final class SystemMediaMonitor: ObservableObject {
     /// The window-list, CoreAudio and CoreMediaIO probes are blocking IPC to WindowServer /
     /// coreaudiod / the camera daemon; they run here, never on the main thread.
     private static let probeQueue = DispatchQueue(
-        label: "io.github.nervousxixi.FocusIsland.mediaProbe",
+        label: "io.github.nervousxixi.Tokenisle.mediaProbe",
         qos: .utility
     )
     /// `.menuBarOnly` (pointer moved) reads just the window list; `.full` (timer, Space change,

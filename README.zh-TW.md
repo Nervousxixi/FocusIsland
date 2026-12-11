@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/assets/hero.svg" alt="FocusIsland：住在 Mac 瀏海裡的學習計時器與 AI 用量監控" width="100%">
+  <img src="docs/assets/hero.svg" alt="Tokenisle：住在 Mac 瀏海裡的學習計時器與 AI 用量監控" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://nervousxixi.github.io/FocusIsland/"><b>官網</b></a> ·
+  <a href="https://nervousxixi.github.io/Tokenisle/"><b>官網</b></a> ·
   <a href="#下載"><b>下載</b></a> ·
   <a href="#建置與執行"><b>建置</b></a> ·
   <a href="#隱私"><b>隱私</b></a> ·
@@ -22,9 +22,9 @@
   <img src="docs/assets/demo.gif" alt="專注島從小膠囊展開成專注卡片，再收回去" width="600">
 </p>
 
-**FocusIsland** 是一款原生 macOS 應用程式，把學習計時器（番茄鐘 + 正計時）和 AI 用量監控放進瀏海區域的專注島、選單列和螢幕邊緣面板。純 Swift 開發，零第三方依賴，零遙測。
+**Tokenisle** 是一款原生 macOS 應用程式，把學習計時器（番茄鐘 + 正計時）和 AI 用量監控放進瀏海區域的專注島、選單列和螢幕邊緣面板。純 Swift 開發，零第三方依賴，零遙測。
 
-> **免責聲明**：FocusIsland 為獨立專案，與 Apple、Anthropic、Google、OpenAI、Muse、xAI、Cursor 均無關聯，也未獲其背書。AI 用量監控會讀取其他 App 已存在你 Mac 上的登入資訊，並呼叫未公開的介面，隨時可能變動或失效。開啟前請自行確認是否符合各服務的條款。
+> **免責聲明**：Tokenisle 為獨立專案，與 Apple、Anthropic、Google、OpenAI、Muse、xAI、Cursor 均無關聯，也未獲其背書。AI 用量監控會讀取其他 App 已存在你 Mac 上的登入資訊，並呼叫未公開的介面，隨時可能變動或失效。開啟前請自行確認是否符合各服務的條款。
 
 完整的功能說明、權限與隱私細節請見 [English README](README.md)；這裡是重點整理。
 
@@ -68,12 +68,12 @@
 
 ## 下載
 
-1. 在 [Releases](https://github.com/nervousxixi/FocusIsland/releases/latest) 下載 `FocusIsland-<版本>-macOS.zip`，解壓縮後把 **FocusIsland.app** 拖進「應用程式」。
+1. 在 [Releases](https://github.com/nervousxixi/Tokenisle/releases/latest) 下載 `Tokenisle-<版本>-macOS.zip`，解壓縮後把 **Tokenisle.app** 拖進「應用程式」。
 2. 這個 App 沒有經過 Apple 公證（只有臨時簽名），第一次打開時 macOS 會說無法檢查它是否含有惡意軟體，按「完成」。
-3. 打開「系統設定 › 隱私權與安全性」，捲到「安全性」，在「已阻擋 FocusIsland」旁按「強制打開」，輸入密碼確認。之後就能正常打開。
+3. 打開「系統設定 › 隱私權與安全性」，捲到「安全性」，在「已阻擋 Tokenisle」旁按「強制打開」，輸入密碼確認。之後就能正常打開。
    - macOS 14 也可以在 Finder 裡按住 Control 點 App，選「打開」，再按「打開」。
-   - 或在終端機執行：`xattr -dr com.apple.quarantine /Applications/FocusIsland.app`
-4. FocusIsland 在選單列和瀏海裡，不會出現在 Dock。
+   - 或在終端機執行：`xattr -dr com.apple.quarantine /Applications/Tokenisle.app`
+4. Tokenisle 在選單列和瀏海裡，不會出現在 Dock。
 
 下載版是預設建置（五個平台，不含 Grok Bot）。想自己編譯，請看下面。
 
@@ -82,18 +82,18 @@
 需要 macOS 14 或更新版本，以及 Swift 5.10（Xcode 15.3 或命令列工具）。建置時不需要網路。
 
 ```bash
-git clone https://github.com/nervousxixi/FocusIsland.git && cd FocusIsland
-swift run FocusIslandTestRunner   # 選用：執行自我測試
-bash scripts/build_app.sh        # 建置 build/FocusIsland.app
-open build/FocusIsland.app
+git clone https://github.com/nervousxixi/Tokenisle.git && cd Tokenisle
+swift run TokenisleTestRunner   # 選用：執行自我測試
+bash scripts/build_app.sh        # 建置 build/Tokenisle.app
+open build/Tokenisle.app
 ```
 
-> 預設建置包含 Claude、Antigravity、Gemini、ChatGPT、Muse 五個平台。可選的 Grok Bot（第六個平台）需要加上 `FOCUSISLAND_GROKBOT=1` 才會編譯進去，詳見 [docs/BUILDING.md](docs/BUILDING.md)。
+> 預設建置包含 Claude、Antigravity、Gemini、ChatGPT、Muse 五個平台。可選的 Grok Bot（第六個平台）需要加上 `TOKENISLE_GROKBOT=1` 才會編譯進去，詳見 [docs/BUILDING.md](docs/BUILDING.md)。
 
 ## 隱私
 
 - **沒有遙測**：沒有統計分析、沒有當機回報，也沒有自己的伺服器。
-- **資料只留在本機**：學習記錄和設定都是 `~/Library/Application Support/FocusIsland/` 裡的 JSON 檔。
+- **資料只留在本機**：學習記錄和設定都是 `~/Library/Application Support/Tokenisle/` 裡的 JSON 檔。
 - **登入資訊只讀不改**：只會送到它所屬的服務。Token 帳本只保留模型名稱、時間和數量，從不讀取訊息內容。
 - **關掉就是真的關掉**：關閉 AI 用量模組後，所有請求、輪詢和鑰匙圈讀取都會停止。全新安裝時這個模組預設開啟。
 

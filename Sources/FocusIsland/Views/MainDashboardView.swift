@@ -1,5 +1,5 @@
 import SwiftUI
-import FocusIslandCore
+import TokenisleCore
 
 struct MainDashboardView: View, @MainActor Equatable {
     /// Not observed here: `elapsedSeconds` changes four times a second while the timer runs, and
@@ -183,7 +183,7 @@ struct MainDashboardView: View, @MainActor Equatable {
             HStack(spacing: 8) {
                 // Mode Pill Switcher
                 if !showTimer {
-                    Text("FocusIsland")
+                    Text("Tokenisle")
                         .font(.system(size: 11.5, weight: .semibold))
                         .foregroundStyle(secondaryText)
                 }

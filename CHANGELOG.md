@@ -1,15 +1,24 @@
 # Changelog
 
-All notable changes to FocusIsland will be documented in this file.
+All notable changes to Tokenisle (called FocusIsland up to 1.0.0) will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.0] - 2026-12-11
 ### Changed
-- The app's own island is now called **Focus Island** in English (was "Dynamic Island") and **专注岛 / 專注島** in Chinese (was 灵动岛 / 動態島), in Settings, the menu bar, onboarding, feature previews, the website and the READMEs. Text about Apple's own system island keeps its name.
-- The optional Grok Bot build flag is now `FOCUSISLAND_GROKBOT` (Swift compilation condition and environment variable). The old `LUMEN_GROKBOT` variable still works as a fallback; `build_app.sh` prints a note when it is used.
-- The data directory override is now only `FOCUSISLAND_DATA_DIR`.
+- **Renamed from FocusIsland to Tokenisle** (English name only; the Chinese name 专注岛 / 專注島 is unchanged). Bundle id is now `io.github.nervousxixi.Tokenisle`, the app is `Tokenisle.app`, the release zip is `Tokenisle-1.1.0-macOS.zip`, and the Swift package, targets and modules are `Tokenisle*`. The English feature name "Focus Island" is now simply "Tokenisle" in Settings, the menu bar, onboarding, feature previews, the website, the READMEs and the issue templates. The GitHub repository moved to `Nervousxixi/Tokenisle`; the old URL redirects.
+- The optional Grok Bot build flag is now `TOKENISLE_GROKBOT` and the data directory override is `TOKENISLE_DATA_DIR`. The old names `FOCUSISLAND_*` and `LUMEN_GROKBOT` are still read as fallbacks (the new name wins).
+- In notch mode the timer and the progress ring are centred in the notch ears (timer ear width 40 → 44, collapsed island 298 wide on a 190 notch).
+- Website: on a Mac the Download button now downloads the zip directly (other visitors go to the release page and see a "macOS only" note); a highlighted first-launch hint (System Settings › Privacy & Security › Open Anyway); the notch demo matches the app; the hint no longer breaks inside a path step, is no wider than the buttons, and the footer line no longer leaves an orphan word.
+
+### Added
+- **Automatic migration on first launch** (copy only, never deletes the old data): the data folder `~/Library/Application Support/FocusIsland/` is copied to `Tokenisle/`, settings are copied from the old preferences domain, and the Grok Bot keychain item is copied to the new service name. Because the bundle id changed, macOS may ask for permissions (for example Accessibility, notifications, keychain access) again.
+
+### History of the previous unreleased changes
+- The app's own island was renamed to "Focus Island" in English (was "Dynamic Island") and **专注岛 / 專注島** in Chinese (was 灵动岛 / 動態島); the English name was then replaced by Tokenisle in this release.
+- Grok Bot flag `FOCUSISLAND_GROKBOT` and data override `FOCUSISLAND_DATA_DIR` (superseded by the `TOKENISLE_*` names above).
+
 ### Removed
 - The one-time copy of settings from the pre-rename `LumenNotch` data folder, and the matching Grok Bot keychain migration.
 

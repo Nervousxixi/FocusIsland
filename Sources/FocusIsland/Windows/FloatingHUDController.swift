@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 import Combine
-import FocusIslandCore
+import TokenisleCore
 
 private final class FloatingHUDPanel: NSPanel {
     override var canBecomeKey: Bool { true }
@@ -183,7 +183,7 @@ private struct FloatingHUDContainerView: View {
 /// second small panel, clicking the top badge opens the dashboard.
 ///
 /// Its position, docked edge, pin state and docked display are saved to `hud_state.json` (see
-/// `PersistedHUDState` and `EdgeSnapGeometry` in FocusIslandCore). The docked side and vertical
+/// `PersistedHUDState` and `EdgeSnapGeometry` in TokenisleCore). The docked side and vertical
 /// position are mirrored into `SurfaceSettings` so Settings can show and change them.
 @MainActor
 final class FloatingHUDController: NSObject {

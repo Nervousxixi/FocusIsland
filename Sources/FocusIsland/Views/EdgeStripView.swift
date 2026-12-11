@@ -1,5 +1,5 @@
 import SwiftUI
-import FocusIslandCore
+import TokenisleCore
 
 struct EdgeStripView: View {
     @ObservedObject var timerStore: TimerStore

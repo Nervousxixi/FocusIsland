@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FocusIsland — focus, right in the notch</title>
-<meta name="description" content="FocusIsland is a native macOS study timer and AI usage monitor that lives in a Focus Island around the notch, the menu bar and a screen-edge panel. Pure Swift, no dependencies, no telemetry.">
-<meta property="og:title" content="FocusIsland — focus, right in the notch">
+<title>Tokenisle — focus, right in the notch</title>
+<meta name="description" content="Tokenisle is a native macOS study timer and AI usage monitor that lives in a Tokenisle around the notch, the menu bar and a screen-edge panel. Pure Swift, no dependencies, no telemetry.">
+<meta property="og:title" content="Tokenisle — focus, right in the notch">
 <meta property="og:description" content="A study timer and AI usage monitor that lives in your Mac's notch.">
-<meta property="og:image" content="https://nervousxixi.github.io/FocusIsland/assets/social-preview.png">
+<meta property="og:image" content="https://nervousxixi.github.io/Tokenisle/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -148,7 +148,14 @@ h1 { font-size: clamp(46px, 8vw, 96px); line-height: 1.02; letter-spacing: -.045
 .dl-hint { margin-top: 14px; }
 .dl-hint ~ .meta:not(.dl-hint) { margin-top: 6px; }
 .dl-hint-mac { margin-top: 16px; }
-.dl-hint-mac:not([hidden]) ~ .meta:not(.dl-hint) { margin-top: 12px; }
+.dl-wrap:has(> .dl-hint-mac:not([hidden])) ~ .meta:not(.dl-hint) { margin-top: 12px; }
+/* The buttons and the first-launch hint share one column as wide as the button row: the hint
+   (contain: inline-size) adds nothing to the column's width, so the pill never gets wider. */
+.dl-wrap { display: grid; justify-items: center; width: fit-content; max-width: 100%; margin: 0 auto; }
+.dl-wrap > .dl-hint-mac { contain: inline-size; justify-self: stretch; min-width: 0; }
+/* Keeps a phrase on one line; lines break only between phrases (after › or ·). */
+.nw { white-space: nowrap; }
+.meta-fine { text-wrap: balance; }
 .dl-pill { display: inline-flex; align-items: flex-start; gap: 8px; max-width: 100%; box-sizing: border-box; padding: 7px 14px 7px 11px; border-radius: 14px; font-size: 13px; line-height: 1.45; color: #dff4ff; text-align: left;
   background: linear-gradient(90deg, rgba(79,209,255,.13), rgba(139,92,246,.13)); box-shadow: inset 0 0 0 1px rgba(79,209,255,.38), 0 0 18px rgba(79,209,255,.08); }
 .dl-pill svg { flex: none; width: 15px; height: 15px; margin-top: 2px; stroke: var(--cyan); }
@@ -476,7 +483,7 @@ footer a:hover { color: var(--text); }
 
 <nav class="nav">
   <div class="nav-in">
-    <a class="brand" href="#top"><img src="assets/icon.png" alt="">FocusIsland</a>
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="">Tokenisle</a>
     <div class="nav-links">
       <a href="#story"><span lang="en">Island</span><span lang="zh">专注岛</span></a>
       <a href="#timer"><span lang="en">Timer</span><span lang="zh">计时器</span></a>
@@ -497,12 +504,12 @@ footer a:hover { color: var(--text); }
 <header class="hero" id="top">
   <div class="hero-screen" aria-hidden="true">
     <div class="menubar">
-      <div class="l"><b></b><b>FocusIsland</b><span lang="en">File</span><span lang="zh">文件</span><span lang="en">Edit</span><span lang="zh">编辑</span><span lang="en">View</span><span lang="zh">显示</span></div>
+      <div class="l"><b></b><b>Tokenisle</b><span lang="en">File</span><span lang="zh">文件</span><span lang="en">Edit</span><span lang="zh">编辑</span><span lang="en">View</span><span lang="zh">显示</span></div>
       <div class="r"><span>◔</span><span>Wi‑Fi</span><span class="clock">Wed 9:41</span></div>
     </div>
   </div>
   <div class="island-wrap" id="islandWrap">
-    <div class="island" id="island" role="button" tabindex="0" aria-expanded="false" aria-label="FocusIsland demo: click to open">
+    <div class="island" id="island" role="button" tabindex="0" aria-expanded="false" aria-label="Tokenisle demo: click to open">
       <div class="oring" id="heroRing"></div>
       <div class="compact">
         <svg class="mini-ring" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="rgba(59,130,246,.35)" stroke-width="2.2"/><circle class="mini" cx="8" cy="8" r="6.4" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="54" transform="rotate(-90 8 8)"/></svg>
@@ -523,13 +530,15 @@ footer a:hover { color: var(--text); }
     <span lang="en">A study timer and AI usage monitor that lives in your Mac’s notch, menu bar and screen edge. Native Swift. Nothing to install but the app.</span>
     <span lang="zh">一个住在 Mac 刘海、菜单栏和屏幕边缘的学习计时器与 AI 用量监控。原生 Swift，没有任何第三方依赖。</span>
   </p>
+  <div class="dl-wrap">
   <div class="ctas reveal in d2">
     <a class="btn btn-primary" data-repo data-path="/releases/latest" data-download href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span lang="en">Download</span><span lang="zh">下载</span></a>
     <a class="btn btn-ghost" data-repo href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span lang="en">View on GitHub</span><span lang="zh">在 GitHub 查看</span></a>
   </div>
-  <p class="meta dl-hint dl-hint-mac reveal in d2" data-dl-hint="mac" hidden><span class="dl-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><span class="dl-pill-t"><span lang="en">First launch: System Settings › Privacy &amp; Security › Open Anyway</span><span lang="zh">第一次打开：系统设置 › 隐私与安全性 › 仍要打开</span></span></span></p>
+  <p class="meta dl-hint dl-hint-mac reveal in d2" data-dl-hint="mac" hidden><span class="dl-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><span class="dl-pill-t"><span lang="en"><span class="nw">First launch:</span> <span class="nw">System Settings ›</span> <span class="nw">Privacy &amp; Security ›</span> <span class="nw">Open Anyway</span></span><span lang="zh"><span class="nw">第一次打开：系统设置 ›</span> <span class="nw">隐私与安全性 ›</span> <span class="nw">仍要打开</span></span></span></span></p>
+  </div>
   <p class="meta dl-hint reveal in d2" data-dl-hint="other" hidden><span lang="en">macOS only · Download opens the release page on GitHub</span><span lang="zh">仅限 macOS · 「下载」会打开 GitHub 发布页</span></p>
-  <p class="meta reveal in d3"><span lang="en">Free and open source · MIT · macOS 14 Sonoma or later</span><span lang="zh">免费开源 · MIT 许可 · 需要 macOS 14 Sonoma 或更新版本</span></p>
+  <p class="meta meta-fine reveal in d3"><span lang="en"><span class="nw">Free and open source ·</span> <span class="nw">MIT ·</span> <span class="nw">macOS 14 Sonoma or later</span></span><span lang="zh"><span class="nw">免费开源 ·</span> <span class="nw">MIT 许可 ·</span> <span class="nw">需要 macOS 14 Sonoma 或更新版本</span></span></p>
   <div class="scroll-cue" aria-hidden="true"></div>
 </header>
 
@@ -575,14 +584,14 @@ footer a:hover { color: var(--text); }
         <div class="steps" id="storySteps"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="caps" id="storyCaps">
           <div class="cap on">
-            <div class="eyebrow"><span lang="en">Focus Island</span><span lang="zh">专注岛</span></div>
+            <div class="eyebrow"><span lang="en">Tokenisle</span><span lang="zh">专注岛</span></div>
             <h2><span lang="en">Right where your eyes already are.</span><span lang="zh">就在你视线停留的地方。</span></h2>
             <p class="sub"><span lang="en">A quiet black pill around the camera. Your session’s progress traces its outline, a hair’s width away.</span><span lang="zh">摄像头外一颗安静的黑色胶囊。专注进度就沿着它的外圈，细细地描出来。</span></p>
           </div>
           <div class="cap">
             <div class="eyebrow"><span lang="en">Plays well with others</span><span lang="zh">和平共处</span></div>
             <h2><span lang="en">Music starts? It steps aside.</span><span lang="zh">音乐响起？它自动让位。</span></h2>
-            <p class="sub"><span lang="en">When the system shows what’s playing, FocusIsland shrinks into a bubble right beside it. No fighting for the notch.</span><span lang="zh">系统显示正在播放时，FocusIsland 缩成旁边的一颗小圆泡，不跟系统抢刘海。</span></p>
+            <p class="sub"><span lang="en">When the system shows what’s playing, Tokenisle shrinks into a bubble right beside it. No fighting for the notch.</span><span lang="zh">系统显示正在播放时，Tokenisle 缩成旁边的一颗小圆泡，不跟系统抢刘海。</span></p>
           </div>
           <div class="cap">
             <div class="eyebrow"><span lang="en">Busy notch</span><span lang="zh">刘海很忙时</span></div>
@@ -611,7 +620,7 @@ footer a:hover { color: var(--text); }
     <div class="center reveal">
       <div class="eyebrow"><span lang="en">Every Mac</span><span lang="zh">每一台 Mac</span></div>
       <h2><span lang="en">Notch or no notch.</span><span lang="zh">有刘海，没刘海，都行。</span></h2>
-      <p class="sub"><span lang="en">FocusIsland looks at the top of your screen and takes the shape that fits. Pick a Mac and a state to see it.</span><span lang="zh">FocusIsland 会看你屏幕顶部长什么样，再换成合适的形状。选一种 Mac 和状态看看。</span></p>
+      <p class="sub"><span lang="en">Tokenisle looks at the top of your screen and takes the shape that fits. Pick a Mac and a state to see it.</span><span lang="zh">Tokenisle 会看你屏幕顶部长什么样，再换成合适的形状。选一种 Mac 和状态看看。</span></p>
     </div>
     <div class="sc-ctl reveal d1">
       <div class="seg" role="group" aria-label="Screen type" id="scMode">
@@ -634,12 +643,12 @@ footer a:hover { color: var(--text); }
         </div>
         <div class="story-wins"><div class="win"><i></i><i></i><i></i><i></i></div><div class="win"><i></i><i></i><i></i><i></i></div></div>
         <div class="sc-hw" id="scHw" aria-hidden="true"></div>
-        <div class="sc-isl" id="scIsl" role="button" tabindex="0" aria-expanded="false" aria-label="FocusIsland demo: click to open"></div>
+        <div class="sc-isl" id="scIsl" role="button" tabindex="0" aria-expanded="false" aria-label="Tokenisle demo: click to open"></div>
         <div class="sc-hwline" id="scHwLine" aria-hidden="true"></div>
       </div>
     </div>
     <ul class="sc-facts" id="scFacts"></ul>
-    <p class="sc-note"><span lang="en">The app detects the screen by itself, and you can override it in Settings › Focus Island. On these two kinds of screen the island always stays in the middle; the side bubble and the left pill in the story above only happen on Macs with a pill-shaped camera cutout. Times and percentages here are examples.</span><span lang="zh">App 会自己识别屏幕，也可以在「设置 › 专注岛」里手动改。在这两种屏幕上，专注岛始终待在正中；上面故事里的小圆泡和左侧小胶囊，只出现在摄像头开孔是药丸形的 Mac 上。这里的时间和百分比都是示例。</span></p>
+    <p class="sc-note"><span lang="en">The app detects the screen by itself, and you can override it in Settings › Tokenisle. On these two kinds of screen the island always stays in the middle; the side bubble and the left pill in the story above only happen on Macs with a pill-shaped camera cutout. Times and percentages here are examples.</span><span lang="zh">App 会自己识别屏幕，也可以在「设置 › 专注岛」里手动改。在这两种屏幕上，专注岛始终待在正中；上面故事里的小圆泡和左侧小胶囊，只出现在摄像头开孔是药丸形的 Mac 上。这里的时间和百分比都是示例。</span></p>
   </div>
 </section>
 
@@ -808,7 +817,7 @@ footer a:hover { color: var(--text); }
   <div class="wrap center reveal">
     <div class="eyebrow"><span lang="en">The real thing</span><span lang="zh">实机画面</span></div>
     <h2><span lang="en">Rendered by the app itself.</span><span lang="zh">由 App 本身渲染。</span></h2>
-    <p class="sub"><span lang="en">The demos above are a web re-creation. These are straight from FocusIsland’s own views, with sample data.</span><span lang="zh">上面的演示是网页重现的；这些截图直接来自 FocusIsland 自己的界面，用的是示例数据。</span></p>
+    <p class="sub"><span lang="en">The demos above are a web re-creation. These are straight from Tokenisle’s own views, with sample data.</span><span lang="zh">上面的演示是网页重现的；这些截图直接来自 Tokenisle 自己的界面，用的是示例数据。</span></p>
   </div>
   <div class="rail" id="rail">
     <div class="shot glass"><figure><img src="assets/timer.png" data-zh="assets/timer-zh.png" alt="Focus ring with 26:00 left" loading="lazy"><figcaption><span lang="en">Focus ring</span><span lang="zh">专注圆环</span></figcaption></figure></div>
@@ -831,7 +840,7 @@ footer a:hover { color: var(--text); }
     </div>
     <div class="code glass reveal d1" id="code">
       <div class="code-bar"><i></i><i></i><i></i><button type="button" id="copy"><span lang="en">Copy</span><span lang="zh">复制</span></button></div>
-<pre id="cmds"><span class="ln"><span class="p">$ </span>git clone <span data-repo-text>https://github.com/nervousxixi/FocusIsland</span>.git && cd FocusIsland</span><span class="ln"><span class="p">$ </span>bash scripts/build_app.sh      <span class="c"># builds build/FocusIsland.app</span></span><span class="ln"><span class="p">$ </span>open build/FocusIsland.app</span></pre>
+<pre id="cmds"><span class="ln"><span class="p">$ </span>git clone <span data-repo-text>https://github.com/nervousxixi/Tokenisle</span>.git && cd Tokenisle</span><span class="ln"><span class="p">$ </span>bash scripts/build_app.sh      <span class="c"># builds build/Tokenisle.app</span></span><span class="ln"><span class="p">$ </span>open build/Tokenisle.app</span></pre>
     </div>
     <p class="sub center reveal d1" style="margin:22px auto 0;font-size:15px"><span lang="en">The download isn’t notarized, so the first time open it from System Settings › Privacy &amp; Security › Open Anyway.</span><span lang="zh">下载版没有经过公证，第一次请在「系统设置 › 隐私与安全性」里点「仍要打开」。</span></p>
     <div class="cta-end reveal d2">
@@ -842,15 +851,15 @@ footer a:hover { color: var(--text); }
 </section>
 
 <footer>
-  <div><span lang="en">FocusIsland is free software under the MIT License.</span><span lang="zh">FocusIsland 是以 MIT 许可发布的免费软件。</span> · <a data-repo href="#">GitHub</a> · <a data-repo data-path="/blob/main/README.md" href="#">README</a> · <a data-repo data-path="/blob/main/SECURITY.md" href="#"><span lang="en">Security</span><span lang="zh">安全</span></a></div>
+  <div><span lang="en">Tokenisle is free software under the MIT License.</span><span lang="zh">Tokenisle 是以 MIT 许可发布的免费软件。</span> · <a data-repo href="#">GitHub</a> · <a data-repo data-path="/blob/main/README.md" href="#">README</a> · <a data-repo data-path="/blob/main/SECURITY.md" href="#"><span lang="en">Security</span><span lang="zh">安全</span></a></div>
   <div><span lang="en">An independent project, not affiliated with or endorsed by Apple, Anthropic, Google, OpenAI or Muse. Product names are trademarks of their owners. The usage monitor relies on undocumented endpoints that may change at any time.</span><span lang="zh">本项目为独立项目，与 Apple、Anthropic、Google、OpenAI、Muse 均无关联，也未获其认可。各产品名称为其所有者的商标。用量监控依赖未公开的接口，随时可能失效。</span></div>
 </footer>
 
 <script>
 (() => {
-  const REPO = "https://github.com/nervousxixi/FocusIsland";
+  const REPO = "https://github.com/nervousxixi/Tokenisle";
   // Direct download for Mac visitors. Update this one line when a new release is published.
-  const MAC_ZIP = "https://github.com/Nervousxixi/FocusIsland/releases/download/v1.0.0/FocusIsland-1.0.0-macOS.zip";
+  const MAC_ZIP = "https://github.com/Nervousxixi/Tokenisle/releases/download/v1.1.0/Tokenisle-1.1.0-macOS.zip";
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -1011,7 +1020,7 @@ footer a:hover { color: var(--text); }
     model: [`Looks like you’re on <b>${scG.model?.en}</b> (a guess from your screen size, so it may be wrong), so this starts with the notch version.`, `看起来你用的是<b>${scG.model?.zh}</b>（按屏幕尺寸猜的，可能不准），所以先显示刘海版。`],
     ratio: ["Your screen has the shape of a <b>MacBook with a notch</b> (a guess, so it may be wrong), so this starts with the notch version.", "你的屏幕比例像<b>带刘海的 MacBook</b>（猜的，可能不准），所以先显示刘海版。"],
     plain: ["Your screen looks like it has <b>no notch</b>: an external display, an iMac or an older MacBook, perhaps (a guess, so it may be wrong). Switch above to see the notch version.", "看起来你的屏幕<b>没有刘海</b>，可能是外接显示器、iMac 或旧款 MacBook（猜的，可能不准）。可以在上面切换到刘海版。"],
-    other: ["Starting with the notch version, where FocusIsland feels most at home. Use the switch above to see a Mac without a notch.", "先给你看刘海版，这是 FocusIsland 最常见的样子。用上面的切换看看没有刘海的 Mac。"],
+    other: ["Starting with the notch version, where Tokenisle feels most at home. Use the switch above to see a Mac without a notch.", "先给你看刘海版，这是 Tokenisle 最常见的样子。用上面的切换看看没有刘海的 Mac。"],
     forced: ["Screen type set by the page address.", "屏幕类型由网址参数指定。"],
   }[scG.kind];
   $("#scGuess").innerHTML = `<span lang="en">${gTxt[0]}</span><span lang="zh">${gTxt[1]}</span>`;

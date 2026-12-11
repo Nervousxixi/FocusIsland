@@ -6,16 +6,16 @@ public enum AIPlatform: String, CaseIterable, Identifiable, Codable, Sendable {
     case gemini
     case chatgpt
     case muse
-    #if FOCUSISLAND_GROKBOT
-    /// Optional platform, compiled in only with the `FOCUSISLAND_GROKBOT` build flag.
+    #if TOKENISLE_GROKBOT
+    /// Optional platform, compiled in only with the `TOKENISLE_GROKBOT` build flag.
     case grokBot
     #endif
 
     public var id: String { rawValue }
 
-    /// Whether this build includes the optional Grok Bot platform (`FOCUSISLAND_GROKBOT` build flag).
+    /// Whether this build includes the optional Grok Bot platform (`TOKENISLE_GROKBOT` build flag).
     public static let isGrokBotBuild: Bool = {
-        #if FOCUSISLAND_GROKBOT
+        #if TOKENISLE_GROKBOT
         return true
         #else
         return false
@@ -29,7 +29,7 @@ public enum AIPlatform: String, CaseIterable, Identifiable, Codable, Sendable {
         case .gemini: return "Gemini"
         case .chatgpt: return "ChatGPT"
         case .muse: return "Muse"
-        #if FOCUSISLAND_GROKBOT
+        #if TOKENISLE_GROKBOT
         case .grokBot: return "GrokBot"
         #endif
         }
@@ -42,7 +42,7 @@ public enum AIPlatform: String, CaseIterable, Identifiable, Codable, Sendable {
         case .gemini: return "Gemini App"
         case .chatgpt: return "ChatGPT (Codex)"
         case .muse: return "Muse"
-        #if FOCUSISLAND_GROKBOT
+        #if TOKENISLE_GROKBOT
         case .grokBot: return "Grok Bot"
         #endif
         }
@@ -55,7 +55,7 @@ public enum AIPlatform: String, CaseIterable, Identifiable, Codable, Sendable {
         case .gemini: return "star.leadinghalf.filled"
         case .chatgpt: return "bubble.left.and.sparkles"
         case .muse: return "sparkles.rectangle.stack"
-        #if FOCUSISLAND_GROKBOT
+        #if TOKENISLE_GROKBOT
         case .grokBot: return "bolt.circle.fill"
         #endif
         }
@@ -561,7 +561,7 @@ public struct SurfaceSettings: Codable, Equatable, Sendable {
     }
 
     /// Platforms the user switched off, keyed by `AIPlatform.rawValue` so a file written by a
-    /// `FOCUSISLAND_GROKBOT` build still reads (and keeps its entries) in a build without the flag.
+    /// `TOKENISLE_GROKBOT` build still reads (and keeps its entries) in a build without the flag.
     /// A disabled platform is hidden from every surface and is not polled.
     public var disabledPlatforms: Set<String> = []
 

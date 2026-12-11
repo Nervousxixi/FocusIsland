@@ -1,5 +1,5 @@
 import SwiftUI
-import FocusIslandCore
+import TokenisleCore
 
 /// One platform per row, one bar per quota window, each with its own reset time.
 /// Used as the whole dashboard when the timer module is off.

@@ -1,6 +1,6 @@
 ---
 name: Feature Request
-about: Suggest a new feature or improvement for FocusIsland
+about: Suggest a new feature or improvement for Tokenisle
 title: "[Feature] "
 labels: enhancement
 assignees: ""
@@ -13,7 +13,7 @@ Describe the problem you are trying to solve or the workflow you would like to i
 ## Proposed Solution
 
 Describe how the feature should work from the user's perspective.
-- **Affected area(s):** (Focus Island / Classic Notch / Menu Bar / Screen-Edge Panel / Study Timer & History / AI Usage Monitor / Settings / Localization)
+- **Affected area(s):** (Tokenisle / Classic Notch / Menu Bar / Screen-Edge Panel / Study Timer & History / AI Usage Monitor / Settings / Localization)
 - **Expected interaction or UI:** ...
 
 ## Display & Hardware Context *(optional)*
@@ -26,7 +26,7 @@ Describe any alternative approaches or workarounds you have thought about.
 
 ## Privacy & Dependency Notes
 
-FocusIsland is pure Swift with zero third-party dependencies, no telemetry, and no backend server. If your proposal would introduce new macOS permissions, local file/Keychain access, or network requests, please note why they are needed and how they can stay opt-in.
+Tokenisle is pure Swift with zero third-party dependencies, no telemetry, and no backend server. If your proposal would introduce new macOS permissions, local file/Keychain access, or network requests, please note why they are needed and how they can stay opt-in.
 
 ## Additional Context
 

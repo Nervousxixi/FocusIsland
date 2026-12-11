@@ -1,6 +1,6 @@
 import SwiftUI
 import ServiceManagement
-import FocusIslandCore
+import TokenisleCore
 
 /// The pages of the settings window, listed in the left sidebar. Token Ledger shows only while
 /// the AI usage module is on (see `SettingsCategory.visible(usageModule:)`).
@@ -42,7 +42,7 @@ enum SettingsCategory: String, CaseIterable, Identifiable {
     func title(language: ResolvedLanguage) -> String {
         switch self {
         case .general: return L10n.t("通用与语言", "General", language: language)
-        case .island: return L10n.t("专注岛", "Focus Island", language: language)
+        case .island: return L10n.t("专注岛", "Tokenisle", language: language)
         case .timer: return L10n.t("计时器", "Timer", language: language)
         case .studyHistory: return L10n.t("学习历史", "Study History", language: language)
         case .tokenLedger: return L10n.t("Token 账本", "Token Ledger", language: language)
@@ -242,13 +242,13 @@ struct SettingsView: View, SettingsPageSupport {
         .navigationSplitViewColumnWidth(min: 184, ideal: 196, max: 220)
         .safeAreaInset(edge: .bottom) {
             VStack(alignment: .leading, spacing: 7) {
-                Text("FocusIsland v\(Self.appVersion)")
+                Text("Tokenisle v\(Self.appVersion)")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
                 Button(role: .destructive) {
                     NSApp.terminate(nil)
                 } label: {
-                    Text(t("退出 FocusIsland", "Quit FocusIsland"))
+                    Text(t("退出 Tokenisle", "Quit Tokenisle"))
                         .font(.system(size: 11.5, weight: .semibold))
                         .frame(maxWidth: .infinity)
                 }

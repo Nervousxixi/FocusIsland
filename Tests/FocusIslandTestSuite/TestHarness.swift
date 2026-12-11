@@ -1,6 +1,6 @@
 import Foundation
 
-/// Counts passing / failing checks for both `FocusIslandTestRunner` and `swift test`.
+/// Counts passing / failing checks for both `TokenisleTestRunner` and `swift test`.
 @MainActor
 public final class TestHarness {
     public private(set) var passed = 0
@@ -23,4 +23,4 @@ public final class TestHarness {
 
 /// Namespace for the themed test groups. Each `*Tests.swift` file adds one `run…Tests(_:)`.
 @MainActor
-enum FocusIslandTestRunner {}
+enum TokenisleTestRunner {}

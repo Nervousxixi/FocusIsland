@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a bug or unexpected behavior in FocusIsland
+about: Report a bug or unexpected behavior in Tokenisle
 title: "[Bug] "
 labels: bug
 assignees: ""
@@ -19,12 +19,12 @@ A clear and concise description of what went wrong.
   - [ ] OLED floating pill cutout
   - [ ] Classic notch
   - [ ] No cutout / external display
-- **Display Style setting** (*Settings › Focus Island*): (Auto-Detect Display (Recommended) / 14" OLED Floating Focus Island / Classic Notch (Flush Top))
+- **Display Style setting** (*Settings › Tokenisle*): (Auto-Detect Display (Recommended) / 14" OLED Floating Tokenisle / Classic Notch (Flush Top))
 - **macOS version:** (e.g., macOS 15.2)
-- **FocusIsland version:** (shown at the bottom of the *Settings* sidebar, or in `VERSION`)
+- **Tokenisle version:** (shown at the bottom of the *Settings* sidebar, or in `VERSION`)
 - **App language:** (System / English / 简体中文)
 - **Enabled modules:** (Study Timer + AI Usage / Study Timer only / AI Usage only)
-- **Enabled entry points:** (Focus Island / Menu Bar / Screen-Edge Panel)
+- **Enabled entry points:** (Tokenisle / Menu Bar / Screen-Edge Panel)
 - **Island position mode** *(if relevant)*: (e.g., Auto (Center in Full Screen) / Always Center Island / Always Right Side Bubble)
 - **Appearance** *(if visual)*: (Light / Dark / System)
 

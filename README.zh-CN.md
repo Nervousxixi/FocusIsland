@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/assets/hero.svg" alt="FocusIsland：住在 Mac 刘海里的学习计时器与 AI 用量监控" width="100%">
+  <img src="docs/assets/hero.svg" alt="Tokenisle：住在 Mac 刘海里的学习计时器与 AI 用量监控" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://nervousxixi.github.io/FocusIsland/"><b>官网</b></a> ·
+  <a href="https://nervousxixi.github.io/Tokenisle/"><b>官网</b></a> ·
   <a href="#下载"><b>下载</b></a> ·
   <a href="#构建与运行"><b>构建</b></a> ·
   <a href="#隐私说明"><b>隐私</b></a> ·
@@ -22,9 +22,9 @@
   <img src="docs/assets/demo.gif" alt="专注岛从小胶囊展开成专注卡片，再收回去" width="600">
 </p>
 
-**FocusIsland** 是一款原生 macOS 应用，把学习计时器（番茄钟 + 正计时）和 AI 用量监控放进刘海区域的专注岛、菜单栏和屏幕边缘浮窗。纯 Swift，零第三方依赖，零遥测。
+**Tokenisle** 是一款原生 macOS 应用，把学习计时器（番茄钟 + 正计时）和 AI 用量监控放进刘海区域的专注岛、菜单栏和屏幕边缘浮窗。纯 Swift，零第三方依赖，零遥测。
 
-> **免责声明**：FocusIsland 是独立项目，与 Apple、Anthropic、Google、OpenAI、Muse、xAI、Cursor 均无关联或背书。AI 用量监控会读取其他应用已保存在你 Mac 上的凭据，并调用非公开文档的接口，随时可能变化或失效。开启前请自行确认符合各服务条款。
+> **免责声明**：Tokenisle 是独立项目，与 Apple、Anthropic、Google、OpenAI、Muse、xAI、Cursor 均无关联或背书。AI 用量监控会读取其他应用已保存在你 Mac 上的凭据，并调用非公开文档的接口，随时可能变化或失效。开启前请自行确认符合各服务条款。
 
 ## 亮点
 
@@ -69,7 +69,7 @@
 - 番茄钟阶段结束时从专注岛落下完成卡片（开始下一段 / 稍后 / 打开面板），20s 后自动收起（悬停时不收），不重复发系统通知。
 
 ### 菜单栏与边缘浮窗
-- 菜单栏图标：左键打开面板；右键菜单含 **打开主面板**、**刷新全部 AI 配额**、**专注岛位置模式**、**设置...**、**退出 FocusIsland**（关闭的模块对应项会隐藏）。
+- 菜单栏图标：左键打开面板；右键菜单含 **打开主面板**、**刷新全部 AI 配额**、**专注岛位置模式**、**设置...**、**退出 Tokenisle**（关闭的模块对应项会隐藏）。
 - 屏幕边缘磁吸浮窗：拖动顶栏到屏幕左/右边缘（含四个角落）24pt 内即可吸附成 3pt 细条，悬停滑出（可选空闲时完全隐身）；可固定展开或在任意位置悬浮；会记住停靠的显示器。
 
 ### 学习计时与历史
@@ -88,7 +88,7 @@
 | Muse | 在应用内登录一次后，用隐藏网页视图加载 muse.ai，读取页面上的「已用 %」。 |
 | Grok Bot *（仅可选构建开关）* | 通过浏览器（PKCE）在 cursor.com 授权；令牌存于登录钥匙串。 |
 
-- Grok Bot 放在可选构建开关（optional build flag）`FOCUSISLAND_GROKBOT` 后面，**默认不包含**。默认构建监控五个平台（Claude、Antigravity、Gemini、ChatGPT、Muse），不含任何 Grok Bot 代码；用 `FOCUSISLAND_GROKBOT=1` 构建会多出 Grok Bot 作为第六个平台（见下文「可选构建开关：Grok Bot」）。
+- Grok Bot 放在可选构建开关（optional build flag）`TOKENISLE_GROKBOT` 后面，**默认不包含**。默认构建监控五个平台（Claude、Antigravity、Gemini、ChatGPT、Muse），不含任何 Grok Bot 代码；用 `TOKENISLE_GROKBOT=1` 构建会多出 Grok Bot 作为第六个平台（见下文「可选构建开关：Grok Bot」）。
 - 与计时器同开时为 2×2 卡片；只开 AI 用量时一平台一行；可拖动排序。
 - 自动刷新 1 / 3 / 5 / 10 分钟（默认 3）。出错时「重试」只重新拉取，只有未登录才打开登录流程。
 
@@ -109,65 +109,65 @@
 
 ## 下载
 
-1. 在 [Releases](https://github.com/nervousxixi/FocusIsland/releases/latest) 下载 `FocusIsland-<版本>-macOS.zip`，解压后把 **FocusIsland.app** 拖进「应用程序」。
+1. 在 [Releases](https://github.com/nervousxixi/Tokenisle/releases/latest) 下载 `Tokenisle-<版本>-macOS.zip`，解压后把 **Tokenisle.app** 拖进「应用程序」。
 2. 这个 App 没有经过 Apple 公证（只有临时签名），第一次打开时 macOS 会说无法检查它是否含有恶意软件，点「完成」。
-3. 打开「系统设置 › 隐私与安全性」，滚到「安全性」，在「已阻止使用 FocusIsland」旁点「仍要打开」，输入密码确认。之后就能正常打开。
+3. 打开「系统设置 › 隐私与安全性」，滚到「安全性」，在「已阻止使用 Tokenisle」旁点「仍要打开」，输入密码确认。之后就能正常打开。
    - macOS 14 也可以在访达里按住 Control 点 App，选「打开」，再点「打开」。
-   - 或者在终端执行：`xattr -dr com.apple.quarantine /Applications/FocusIsland.app`
-4. FocusIsland 在菜单栏和刘海里，不在程序坞（见「首次启动与权限」）。
+   - 或者在终端执行：`xattr -dr com.apple.quarantine /Applications/Tokenisle.app`
+4. Tokenisle 在菜单栏和刘海里，不在程序坞（见「首次启动与权限」）。
 
 下载版是默认构建（五个平台，不含 Grok Bot）。想自己编译，请看下面。
 
 ## 构建与运行
 
 ```bash
-git clone https://github.com/nervousxixi/FocusIsland.git && cd FocusIsland
-swift run FocusIslandTestRunner   # 可选；运行自测（其中一项会写入并删除一个临时登录钥匙串条目）
-bash scripts/build_app.sh        # 生成 build/FocusIsland.app（ad-hoc 签名）
-open build/FocusIsland.app
+git clone https://github.com/nervousxixi/Tokenisle.git && cd Tokenisle
+swift run TokenisleTestRunner   # 可选；运行自测（其中一项会写入并删除一个临时登录钥匙串条目）
+bash scripts/build_app.sh        # 生成 build/Tokenisle.app（ad-hoc 签名）
+open build/Tokenisle.app
 ```
 
-- 下载 ZIP 而不是 clone？`cd` 进解压出来的文件夹即可（例如 `FocusIsland-main`），文件夹名不影响构建。
+- 下载 ZIP 而不是 clone？`cd` 进解压出来的文件夹即可（例如 `Tokenisle-main`），文件夹名不影响构建。
 - 构建不需要联网（没有第三方依赖包）。在 Apple 芯片的 Mac 上从零构建约需 1 分钟（测试约 30 秒、Release 构建约 50 秒），之后为增量构建。
-- 重新构建前请先退出正在运行的 FocusIsland（`build_app.sh` 会替换 `build/FocusIsland.app`）。
-- **首次打开与 Gatekeeper**：在本机从源码构建的包通常可直接打开。如果打开下载或带隔离属性的 `.app` 被 macOS 拦截，可右键应用 → **打开**（或在 **系统设置 › 隐私与安全性** 点击 **仍要打开**），或仅对你信任的构建运行 `xattr -dr com.apple.quarantine /path/to/FocusIsland.app`。
+- 重新构建前请先退出正在运行的 Tokenisle（`build_app.sh` 会替换 `build/Tokenisle.app`）。
+- **首次打开与 Gatekeeper**：在本机从源码构建的包通常可直接打开。如果打开下载或带隔离属性的 `.app` 被 macOS 拦截，可右键应用 → **打开**（或在 **系统设置 › 隐私与安全性** 点击 **仍要打开**），或仅对你信任的构建运行 `xattr -dr com.apple.quarantine /path/to/Tokenisle.app`。
 - 完整构建说明、Gatekeeper 处理、改版本号与开发者开关详见 [docs/BUILDING.md](docs/BUILDING.md)（英文）。
 
 ### 可选构建开关：Grok Bot
 
-Grok Bot 用量平台只在打开可选构建开关（optional build flag）`FOCUSISLAND_GROKBOT` 时编译进来（默认关闭）。
+Grok Bot 用量平台只在打开可选构建开关（optional build flag）`TOKENISLE_GROKBOT` 时编译进来（默认关闭）。
 
 ```bash
-FOCUSISLAND_GROKBOT=1 swift run FocusIslandTestRunner   # 打开开关运行自测
-FOCUSISLAND_GROKBOT=1 bash scripts/build_app.sh        # 构建含 Grok Bot 的应用（也可用 bash scripts/build_app.sh --grokbot）
+TOKENISLE_GROKBOT=1 swift run TokenisleTestRunner   # 打开开关运行自测
+TOKENISLE_GROKBOT=1 bash scripts/build_app.sh        # 构建含 Grok Bot 的应用（也可用 bash scripts/build_app.sh --grokbot）
 ```
 
 开关关闭（不设、空值或 `0`）时应用有五个平台，没有任何 Grok Bot 界面、设置、钥匙串访问或网络请求；打开后多出 Grok Bot 作为第六个平台。`build_app.sh --grokbot` / `--no-grokbot` 优先于这个环境变量。`build_app.sh` 会打印开关是 on 还是 off，并检查生成的二进制与开关一致。
 
 ## 首次启动与权限
 
-- **无 Dock 图标**：FocusIsland 是菜单栏应用（`LSUIElement = true`），不会出现在程序坞（Dock）或 `⌘Tab` 中。首次启动会弹出 3 页 **新手引导**，用于选择功能模块（默认选中 **学习计时 + AI 用量**）与桌面入口；之后随时可在 **设置 › 通用与语言** 重看。
-- **找不到专注岛时去哪里**：请查看内置屏幕顶部居中与屏幕右上角菜单栏中的 **FocusIsland** 图标。如果开启了空闲时隐藏、暂时关闭了专注岛，或在无挖孔/外接显示器上未看到，可点击右上角菜单栏图标、按默认快捷键 `⌃⌥L`（若已启用），或进入 **设置 › 通用与语言** 检查已启用的 **桌面入口**。
+- **无 Dock 图标**：Tokenisle 是菜单栏应用（`LSUIElement = true`），不会出现在程序坞（Dock）或 `⌘Tab` 中。首次启动会弹出 3 页 **新手引导**，用于选择功能模块（默认选中 **学习计时 + AI 用量**）与桌面入口；之后随时可在 **设置 › 通用与语言** 重看。
+- **找不到专注岛时去哪里**：请查看内置屏幕顶部居中与屏幕右上角菜单栏中的 **Tokenisle** 图标。如果开启了空闲时隐藏、暂时关闭了专注岛，或在无挖孔/外接显示器上未看到，可点击右上角菜单栏图标、按默认快捷键 `⌃⌥L`（若已启用），或进入 **设置 › 通用与语言** 检查已启用的 **桌面入口**。
 - **通知**（可选）：仅在第一次真正需要发送通知横幅时才请求权限。
 - **钥匙串**（仅 AI 用量模块）：通过 `/usr/bin/security` 访问；读取 Claude Code 的条目前 macOS 可能弹一次确认。
 - **辅助功能 / 屏幕录制 / 摄像头 / 麦克风权限**：均不需要（仅读取设备是否占用的布尔元数据，不采集音频、视频或屏幕画面）。
-- **开机自动启动**：默认关闭（**设置 › 通用与语言**）。如需开启，建议先将 `FocusIsland.app` 移入 `/Applications`——直接放在 `build/` 目录可能被 macOS 拒绝注册为登录项。
+- **开机自动启动**：默认关闭（**设置 › 通用与语言**）。如需开启，建议先将 `Tokenisle.app` 移入 `/Applications`——直接放在 `build/` 目录可能被 macOS 拒绝注册为登录项。
 
 ## 隐私说明
 
-FocusIsland **没有任何遥测、统计或自建服务器**。学习记录和设置只留在你的 Mac 上。
+Tokenisle **没有任何遥测、统计或自建服务器**。学习记录和设置只留在你的 Mac 上。
 
-**写入的文件** —— `~/Library/Application Support/FocusIsland/`（或 `$FOCUSISLAND_DATA_DIR`）：
+**写入的文件** —— `~/Library/Application Support/Tokenisle/`（或 `$TOKENISLE_DATA_DIR`）。从 FocusIsland 1.0 升级时，第一次启动会把 `~/Library/Application Support/FocusIsland/`、设置和 Grok Bot 登录复制过来一次，旧的不删：
 `timer_state.json`（计时设置、标签、学习记录）、`theme_config.json`（外观）、`surface_settings.json`（模块、入口、快捷键、语言、专注岛选项）、`hud_state.json`（浮窗位置、显示器）、`token_ledger.json` / `token_ledger_cache.json`（Token 账本的单价与订阅费 / 各日志文件的 token 计数），以及文件损坏时的 `*.corrupt-*` 备份。连接 Antigravity 时会在系统临时目录（`$TMPDIR`）写一个一次性的 `focusisland_agy_login.command` 并用终端打开。
 
 **读取的文件** —— 上述文件；`/Applications` 与 `~/Applications` 中的应用图标；`agy` 可执行文件位置；`~/.codex/auth.json`（ChatGPT，只读）；以及仅在「设置 › Token 账本」打开时读取的本机 Claude Code / Codex / Antigravity 会话日志（`~/.claude/projects`、`~/.codex/sessions`、`~/.codex/archived_sessions`、`~/.gemini/antigravity/brain`），只保留模型名、时间、ID 与 token 数。
 
 **钥匙串条目**（经 `/usr/bin/security`）：
 - `Claude Code-credentials` —— 只读。
-- `io.github.nervousxixi.FocusIsland.grokbot` / `oauth_tokens` —— Grok Bot 令牌：登录时写入、刷新时读取、断开时删除。仅存在于打开可选 `FOCUSISLAND_GROKBOT` 开关的构建。
+- `io.github.nervousxixi.Tokenisle.grokbot` / `oauth_tokens` —— Grok Bot 令牌：登录时写入、刷新时读取、断开时删除。仅存在于打开可选 `TOKENISLE_GROKBOT` 开关的构建。
 
 **网络** —— 仅在 AI 用量模块开启时，且只直连各服务：
-`api.anthropic.com`（Claude）、`claude.ai`（Claude 备用来源，仅在你连接后使用，网页视图的登录态存于系统 WebKit 存储）、`gemini.google.com` 与 `accounts.google.com`（Gemini，网页视图的登录态存于系统 WebKit 存储）、`chatgpt.com`（ChatGPT，令牌读自 `~/.codex/auth.json`）、`muse.ai`（Muse，网页视图的登录态存于系统 WebKit 存储）、`cursor.com` / `api2.cursor.sh`（Grok Bot，仅打开可选 `FOCUSISLAND_GROKBOT` 开关的构建）、`127.0.0.1`（本机 Antigravity 服务），以及 `agy` CLI 自身的请求。用量结果只保存在内存中。
+`api.anthropic.com`（Claude）、`claude.ai`（Claude 备用来源，仅在你连接后使用，网页视图的登录态存于系统 WebKit 存储）、`gemini.google.com` 与 `accounts.google.com`（Gemini，网页视图的登录态存于系统 WebKit 存储）、`chatgpt.com`（ChatGPT，令牌读自 `~/.codex/auth.json`）、`muse.ai`（Muse，网页视图的登录态存于系统 WebKit 存储）、`cursor.com` / `api2.cursor.sh`（Grok Bot，仅打开可选 `TOKENISLE_GROKBOT` 开关的构建）、`127.0.0.1`（本机 Antigravity 服务），以及 `agy` CLI 自身的请求。用量结果只保存在内存中。
 
 **启动的进程** —— `/usr/bin/security`（钥匙串）、`agy`、`/bin/ps`、`/usr/sbin/lsof`（Antigravity，仅 AI 用量开启时），以及一个报告系统 Now Playing 状态的 `/usr/bin/osascript` 辅助进程（随应用运行、随应用退出）。
 
@@ -179,7 +179,7 @@ FocusIsland **没有任何遥测、统计或自建服务器**。学习记录和�
 
 - 专注岛尺寸与偏移基于一台 14" OLED 挖孔 MacBook Pro 校准，其他屏幕可能略有偏差；无挖孔屏幕在顶部居中显示悬浮药丸。
 - Now Playing 检测依赖 Apple 私有 MediaRemote 框架（经 `osascript`），未来 macOS 版本可能失效。
-- 所有 AI 平台（默认五个，打开可选 `FOCUSISLAND_GROKBOT` 开关时六个）都依赖非公开接口或网页结构，随时可能失效或限流（如 HTTP 429）。
+- 所有 AI 平台（默认五个，打开可选 `TOKENISLE_GROKBOT` 开关时六个）都依赖非公开接口或网页结构，随时可能失效或限流（如 HTTP 429）。
 - 下载版只有临时签名、没有公证，第一次打开需要在系统设置里允许（见「下载」）。
 
 ## 参与贡献

@@ -7,18 +7,19 @@ public struct TestRunResult: Sendable {
 }
 
 @MainActor
-public enum FocusIslandTestSuite {
+public enum TokenisleTestSuite {
     public static func runAll() -> TestRunResult {
         let harness = TestHarness()
-        FocusIslandTestRunner.runTimerStoreTests(harness)
-        FocusIslandTestRunner.runGeometryTests(harness)
-        FocusIslandTestRunner.runClassicNotchTests(harness)
-        FocusIslandTestRunner.runMediaMonitorTests(harness)
-        FocusIslandTestRunner.runSettingsAndL10nTests(harness)
-        FocusIslandTestRunner.runPersistenceAndVersionTests(harness)
-        FocusIslandTestRunner.runUsageProvidersTests(harness)
-        FocusIslandTestRunner.runCoverageGapTests(harness)
-        FocusIslandTestRunner.runTokenLedgerTests(harness)
+        TokenisleTestRunner.runTimerStoreTests(harness)
+        TokenisleTestRunner.runGeometryTests(harness)
+        TokenisleTestRunner.runClassicNotchTests(harness)
+        TokenisleTestRunner.runMediaMonitorTests(harness)
+        TokenisleTestRunner.runSettingsAndL10nTests(harness)
+        TokenisleTestRunner.runPersistenceAndVersionTests(harness)
+        TokenisleTestRunner.runUsageProvidersTests(harness)
+        TokenisleTestRunner.runCoverageGapTests(harness)
+        TokenisleTestRunner.runTokenLedgerTests(harness)
+        TokenisleTestRunner.runRenameMigrationTests(harness)
         return TestRunResult(passed: harness.passed, failed: harness.failed, failures: harness.failures)
     }
 }

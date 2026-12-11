@@ -2,16 +2,20 @@ import Foundation
 import CryptoKit
 import AppKit
 
-// Optional build flag: this whole file is compiled only when `FOCUSISLAND_GROKBOT` is defined
-// (`FOCUSISLAND_GROKBOT=1` at build time, see docs/BUILDING.md). Without it the app contains no
+// Optional build flag: this whole file is compiled only when `TOKENISLE_GROKBOT` is defined
+// (`TOKENISLE_GROKBOT=1` at build time, see docs/BUILDING.md). Without it the app contains no
 // Grok Bot code, makes no requests to these endpoints and never touches this keychain item.
-#if FOCUSISLAND_GROKBOT
+#if TOKENISLE_GROKBOT
 
 /// The "Grok Bot" platform. Signs in with a browser PKCE flow against cursor.com, keeps the
 /// resulting tokens in the login keychain (via `KeychainHelper`), and reads usage from the
 /// api2.cursor.sh dashboard RPC. These endpoints are not documented public APIs.
 public final class GrokBotUsageProvider: @unchecked Sendable {
-    private static let keychainService = "io.github.nervousxixi.FocusIsland.grokbot"
+    private static let keychainService = "io.github.nervousxixi.Tokenisle.grokbot"
+    /// The service name before the rename to Tokenisle. Read once to carry an existing sign-in
+    /// over (copied, never deleted); see `RenameMigration.loadMigratingKeychainItem`.
+    private static let legacyKeychainServices = ["io.github.nervousxixi.FocusIsland.grokbot"]
+    private static let keychainMigratedKey = "Tokenisle.grokBotKeychainMigrated"
     private static let keychainAccount = "oauth_tokens"
     private static let apiBase = "https://api2.cursor.sh"
     private static let webBase = "https://cursor.com"
@@ -235,7 +239,17 @@ public final class GrokBotUsageProvider: @unchecked Sendable {
     }
 
     private func loadTokens() -> StoredTokens? {
-        if let data = KeychainHelper.load(service: Self.keychainService, account: Self.keychainAccount),
+        let defaults = UserDefaults.standard
+        let data = RenameMigration.loadMigratingKeychainItem(
+            service: Self.keychainService,
+            legacyServices: Self.legacyKeychainServices,
+            account: Self.keychainAccount,
+            legacyAlreadyTried: defaults.bool(forKey: Self.keychainMigratedKey),
+            markTried: { defaults.set(true, forKey: Self.keychainMigratedKey) },
+            load: { KeychainHelper.load(service: $0, account: $1) },
+            save: { KeychainHelper.save(service: $0, account: $1, data: $2) }
+        )
+        if let data,
            let decoded = try? JSONDecoder().decode(StoredTokens.self, from: data) {
             return decoded
         }
@@ -249,4 +263,4 @@ public final class GrokBotUsageProvider: @unchecked Sendable {
     }
 }
 
-#endif // FOCUSISLAND_GROKBOT
+#endif // TOKENISLE_GROKBOT

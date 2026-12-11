@@ -1,11 +1,11 @@
 import Foundation
-import FocusIslandCore
+import TokenisleCore
 
 /// Classic notch (`.legacyNotch`) regressions on the two hardware sizes: MacBook Air (32pt safe
 /// area, 184pt notch) and 14"/16" MacBook Pro (38pt safe area, 200pt notch). Covers the flush
 /// collapsed height, the centered notch gap with symmetric ears, waking a hidden island whatever
 /// the slot, and card clearance below the notch.
-extension FocusIslandTestRunner {
+extension TokenisleTestRunner {
     static func runClassicNotchTests(_ harness: TestHarness) {
         func check(_ condition: Bool, _ name: String, file: String = #file, line: Int = #line) {
             harness.check(condition, name, file: file, line: line)

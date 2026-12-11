@@ -1,6 +1,6 @@
 import AppKit
 import SwiftUI
-import FocusIslandCore
+import TokenisleCore
 
 // MARK: - State Transitions (compact card, full dashboard, collapse, completion card)
 

@@ -1,9 +1,9 @@
 import Foundation
-import FocusIslandCore
+import TokenisleCore
 
 /// `VERSION` as the single source of truth (checked against `build_app.sh`), and the JSON files:
-/// corrupt-file backups, field-by-field lenient decoding, and `FOCUSISLAND_DATA_DIR`.
-extension FocusIslandTestRunner {
+/// corrupt-file backups, field-by-field lenient decoding, and `TOKENISLE_DATA_DIR`.
+extension TokenisleTestRunner {
     static func runPersistenceAndVersionTests(_ harness: TestHarness) {
         func check(_ condition: Bool, _ name: String, file: String = #file, line: Int = #line) {
             harness.check(condition, name, file: file, line: line)
@@ -31,7 +31,7 @@ extension FocusIslandTestRunner {
         // 13. Persistence: never lose the user's data to a bad file
         do {
             func tempDir() -> URL {
-                let dir = FileManager.default.temporaryDirectory.appendingPathComponent("FocusIslandTest-\(UUID().uuidString)")
+                let dir = FileManager.default.temporaryDirectory.appendingPathComponent("TokenisleTest-\(UUID().uuidString)")
                 try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
                 return dir
             }
@@ -150,21 +150,21 @@ extension FocusIslandTestRunner {
                 }
             }
 
-            // FOCUSISLAND_DATA_DIR redirects every data file.
+            // TOKENISLE_DATA_DIR redirects every data file.
             do {
                 let dir = tempDir()
                 defer { try? FileManager.default.removeItem(at: dir) }
-                let previous = ProcessInfo.processInfo.environment["FOCUSISLAND_DATA_DIR"]
-                setenv("FOCUSISLAND_DATA_DIR", dir.path, 1)
+                let previous = ProcessInfo.processInfo.environment["TOKENISLE_DATA_DIR"]
+                setenv("TOKENISLE_DATA_DIR", dir.path, 1)
                 let paths = PersistencePaths()
-                check(paths.timerStateURL.deletingLastPathComponent().standardizedFileURL.path == dir.standardizedFileURL.path, "FOCUSISLAND_DATA_DIR redirects the data directory")
-                if let previous { setenv("FOCUSISLAND_DATA_DIR", previous, 1) } else { unsetenv("FOCUSISLAND_DATA_DIR") }
+                check(paths.timerStateURL.deletingLastPathComponent().standardizedFileURL.path == dir.standardizedFileURL.path, "TOKENISLE_DATA_DIR redirects the data directory")
+                if let previous { setenv("TOKENISLE_DATA_DIR", previous, 1) } else { unsetenv("TOKENISLE_DATA_DIR") }
             }
         }
 
         // hud_state.json: the screen-edge panel's saved position (PersistedHUDState)
         do {
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("FocusIslandTest-\(UUID().uuidString)")
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("TokenisleTest-\(UUID().uuidString)")
             try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
             defer { try? FileManager.default.removeItem(at: dir) }
             let url = dir.appendingPathComponent("hud_state.json")

@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-FocusIsland is currently distributed as source code for macOS 14 (Sonoma) and later. Security fixes apply to the latest release line only:
+Tokenisle is currently distributed as source code for macOS 14 (Sonoma) and later. Security fixes apply to the latest release line only:
 
 | Version | Supported |
 |---|---|
@@ -20,7 +20,7 @@ Instead, report them privately through one of the following channels:
 
 Please include as much of the following as you can:
 
-- FocusIsland version (shown at the bottom of the **Settings** sidebar, or in `VERSION`) and macOS version.
+- Tokenisle version (shown at the bottom of the **Settings** sidebar, or in `VERSION`) and macOS version.
 - Steps to reproduce or a minimal proof of concept.
 - Expected security impact (e.g., credential leakage, privilege boundary, unintended file/network access).
 - A suggested fix or mitigation, if you have one.
@@ -37,27 +37,27 @@ Please include as much of the following as you can:
 
 ## Security & Data Access Scope
 
-FocusIsland has **no telemetry, analytics, crash reporting server, or backend of its own**. Study history, tags, appearance, and app settings remain local to your Mac.
+Tokenisle has **no telemetry, analytics, crash reporting server, or backend of its own**. Study history, tags, appearance, and app settings remain local to your Mac.
 
 Because the optional AI usage monitor interacts with local credentials and external endpoints, this section documents the exact scope of what the app accesses so users and security reviewers can verify it against the source code.
 
 ### 1. Local Credentials & macOS Keychain
 
-Keychain access is performed via `/usr/bin/security` rather than linking directly against the Security framework for item ACLs, because ad-hoc signed rebuilds change code identity on every build. Secrets written by FocusIsland are passed over `stdin` (`security -i`) so they do not appear in process command-line arguments.
+Keychain access is performed via `/usr/bin/security` rather than linking directly against the Security framework for item ACLs, because ad-hoc signed rebuilds change code identity on every build. Secrets written by Tokenisle are passed over `stdin` (`security -i`) so they do not appear in process command-line arguments.
 
 | Credential / Store | Access | Purpose |
 |---|---|---|
-| Login Keychain: `Claude Code-credentials` | **Read-only** | Reads the existing OAuth access token saved by Claude Code when the AI usage module is enabled. Never modified or written by FocusIsland. |
-| Login Keychain: `<keychain-service-grokbot>` / `oauth_tokens` | **Read / Write / Delete** | Stores PKCE OAuth tokens issued during Grok Bot sign-in; read on refresh; deleted immediately on **Disconnect**. Only in builds with the optional `FOCUSISLAND_GROKBOT` build flag (off by default); a default build never reads or writes this item. |
-| `~/.codex/auth.json` (written by the Codex CLI / ChatGPT app) | **Read-only** | Reads the existing ChatGPT OAuth access token (and account id, if present) to query ChatGPT usage when the AI usage module and the ChatGPT platform are enabled. Never created, refreshed, or rewritten by FocusIsland. **Connect** on ChatGPT only opens the ChatGPT app (or its usage page in your browser); nothing is signed in from FocusIsland. |
-| macOS WebKit default data store (`WKWebsiteDataStore.default()`) | **WebView session** | Holds your Google sign-in session for the embedded Gemini usage `WKWebView`, and your Muse sign-in session for the embedded Muse sign-in window and hidden Muse usage `WKWebView`. Cookies are managed by WebKit and are not exported by FocusIsland. |
-| Antigravity local language server `--csrf_token` | **In-memory fallback read** | If `agy usage --json` does not return usage, FocusIsland inspects running Antigravity `language_server` process arguments via `/bin/ps` and listening TCP ports via `/usr/sbin/lsof` to query the local server over loopback (`127.0.0.1`). |
+| Login Keychain: `Claude Code-credentials` | **Read-only** | Reads the existing OAuth access token saved by Claude Code when the AI usage module is enabled. Never modified or written by Tokenisle. |
+| Login Keychain: `<keychain-service-grokbot>` / `oauth_tokens` | **Read / Write / Delete** | Stores PKCE OAuth tokens issued during Grok Bot sign-in; read on refresh; deleted immediately on **Disconnect**. Only in builds with the optional `TOKENISLE_GROKBOT` build flag (off by default); a default build never reads or writes this item. |
+| `~/.codex/auth.json` (written by the Codex CLI / ChatGPT app) | **Read-only** | Reads the existing ChatGPT OAuth access token (and account id, if present) to query ChatGPT usage when the AI usage module and the ChatGPT platform are enabled. Never created, refreshed, or rewritten by Tokenisle. **Connect** on ChatGPT only opens the ChatGPT app (or its usage page in your browser); nothing is signed in from Tokenisle. |
+| macOS WebKit default data store (`WKWebsiteDataStore.default()`) | **WebView session** | Holds your Google sign-in session for the embedded Gemini usage `WKWebView`, and your Muse sign-in session for the embedded Muse sign-in window and hidden Muse usage `WKWebView`. Cookies are managed by WebKit and are not exported by Tokenisle. |
+| Antigravity local language server `--csrf_token` | **In-memory fallback read** | If `agy usage --json` does not return usage, Tokenisle inspects running Antigravity `language_server` process arguments via `/bin/ps` and listening TCP ports via `/usr/sbin/lsof` to query the local server over loopback (`127.0.0.1`). |
 
-> Note: The self-test suite (`swift run FocusIslandTestRunner`) includes one Keychain round-trip test that writes, reads back, and deletes a throwaway login keychain item.
+> Note: The self-test suite (`swift run TokenisleTestRunner`) includes one Keychain round-trip test that writes, reads back, and deletes a throwaway login keychain item.
 
 ### 2. Network Endpoints
 
-FocusIsland makes **zero network requests** while the AI usage module is turned off (and requires no network access to build). When the AI usage module is enabled (currently on by default on a fresh install), requests are sent **only** directly to the configured services:
+Tokenisle makes **zero network requests** while the AI usage module is turned off (and requires no network access to build). When the AI usage module is enabled (currently on by default on a fresh install), requests are sent **only** directly to the configured services:
 
 | Platform | Endpoints | Notes |
 |---|---|---|
@@ -65,19 +65,19 @@ FocusIsland makes **zero network requests** while the AI usage module is turned 
 | Gemini | `https://gemini.google.com/usage`, `https://accounts.google.com` | Loaded inside a `WKWebView` (hidden during background refresh; torn down when the AI usage module is turned off). |
 | ChatGPT | `https://chatgpt.com/backend-api/wham/usage` | Sends the OAuth bearer token from `~/.codex/auth.json` over HTTPS (read-only `GET`). Not a documented public API. |
 | Muse | `https://muse.ai/?settings_tab=general` (plus whatever that page and its sign-in flow load) | Loaded inside a `WKWebView` (the visible sign-in window, or hidden during background refresh; torn down when the AI usage module is turned off). Injected scripts only read the page's own usage responses and the "% used" text; nothing is sent elsewhere. |
-| Grok Bot | `https://cursor.com/loginDeepControl`, `https://api2.cursor.sh` (`/auth/poll`, `/oauth/token`, `/aiserver.v1.DashboardService/GetSandUsageStatus`) | Browser PKCE OAuth sign-in and HTTPS RPC calls. Only in builds with the optional `FOCUSISLAND_GROKBOT` build flag (off by default); a default build contains no code for these endpoints. |
+| Grok Bot | `https://cursor.com/loginDeepControl`, `https://api2.cursor.sh` (`/auth/poll`, `/oauth/token`, `/aiserver.v1.DashboardService/GetSandUsageStatus`) | Browser PKCE OAuth sign-in and HTTPS RPC calls. Only in builds with the optional `TOKENISLE_GROKBOT` build flag (off by default); a default build contains no code for these endpoints. |
 | Antigravity | `https://127.0.0.1:<port>/exa.language_server_pb.LanguageServerService/GetUserStatus` (plus any endpoints contacted directly by the local `agy` CLI) | Loopback-only (`NSAllowsLocalNetworking = true`). Self-signed TLS trust is strictly limited to `127.0.0.1` and `localhost` (`LocalhostTLSDelegate`). |
 
 Usage snapshots are held **in memory only** and are never written to disk.
 
 ### 3. Local Files, Child Processes & System Metadata
 
-- **Files written**: Atomic JSON writes in `~/Library/Application Support/FocusIsland/` (or `$FOCUSISLAND_DATA_DIR`): `timer_state.json`, `theme_config.json`, `surface_settings.json`, `hud_state.json`, `token_ledger.json` (rates and subscription fees typed on the Token Ledger page), `token_ledger_cache.json` (per-log-file token counts, see below), plus `*.corrupt-<timestamp>` backups if a file cannot be decoded. When starting Antigravity CLI sign-in, a temporary `focusisland_agy_login.command` script is written to `$TMPDIR` and opened in Terminal.
+- **Files written**: Atomic JSON writes in `~/Library/Application Support/Tokenisle/` (or `$TOKENISLE_DATA_DIR`): `timer_state.json`, `theme_config.json`, `surface_settings.json`, `hud_state.json`, `token_ledger.json` (rates and subscription fees typed on the Token Ledger page), `token_ledger_cache.json` (per-log-file token counts, see below), plus `*.corrupt-<timestamp>` backups if a file cannot be decoded. When starting Antigravity CLI sign-in, a temporary `focusisland_agy_login.command` script is written to `$TMPDIR` and opened in Terminal.
 - **Files read**: The settings/history files above, app icons from `/Applications` and `~/Applications`, the `agy` binary path (`~/.local/bin/agy`, `/usr/local/bin/agy`, `/opt/homebrew/bin/agy`), and `~/.codex/auth.json` (ChatGPT, see the credentials table).
 - **Token Ledger (Settings › Token Ledger, shown only while the AI usage module is on)**: while that page is open it reads the local session logs of Claude Code (`~/.claude/projects/**/*.jsonl`), Codex (`~/.codex/sessions/**/*.jsonl`, `~/.codex/archived_sessions/**/*.jsonl`) and Antigravity (`~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl`). Only lines carrying a usage marker are decoded, and only model names, timestamps, message / request ids and token counts are kept (in `token_ledger_cache.json`); prompts, replies and tool output are never stored. Costs are computed locally from built-in or user-entered rates; nothing is sent over the network.
 - **Child processes**: `/usr/bin/security` (Keychain), `agy`, `/bin/ps`, `/usr/sbin/lsof` (Antigravity, AI usage enabled only), and one `/usr/bin/osascript` helper that reports system Now Playing state via Apple's MediaRemote framework (terminates when the app quits).
 - **System metadata & input**: Does not request Accessibility, Screen Recording, Camera, or Microphone permissions. Observes on-screen window metadata (owner, name, frame — never window contents) and boolean audio-output / microphone / camera in-use status once per second solely to position the island (skipped when a fixed island position mode is selected). Listens to global pointer movement and click coordinates solely for Hover to Expand and click-outside dismissal; registers only two configurable Carbon global shortcuts (no keystroke logging).
-- **Developer diagnostic switch**: `--touch-probe` is **off by default**. When explicitly passed on launch, it logs pointer/touch event types and coordinates (no keyboard events) to `~/Library/Logs/FocusIsland-touch.log`.
+- **Developer diagnostic switch**: `--touch-probe` is **off by default**. When explicitly passed on launch, it logs pointer/touch event types and coordinates (no keyboard events) to `~/Library/Logs/Tokenisle-touch.log`.
 
 ### 4. Code Signing
 
@@ -85,7 +85,7 @@ Usage snapshots are held **in memory only** and are never written to disk.
 
 ## Out of Scope
 
-The following are generally outside FocusIsland's security boundary (though regular bug reports are welcome):
+The following are generally outside Tokenisle's security boundary (though regular bug reports are welcome):
 
 - Rate limiting (e.g., HTTP 429), breaking schema changes, or terms-of-service enforcement on third-party undocumented endpoints.
 - Vulnerabilities within third-party tools or system components (`agy`, Claude Code, macOS frameworks, WebKit).

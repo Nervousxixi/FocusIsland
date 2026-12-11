@@ -1,6 +1,6 @@
 import AppKit
 import SwiftUI
-import FocusIslandCore
+import TokenisleCore
 import Combine
 
 /// Composition root: creates the shared stores and the three desktop entry points (menu bar,
@@ -10,7 +10,7 @@ import Combine
 final class AppCoordinator {
     let timerStore = TimerStore()
     let themeManager = ThemeManager(saveDebounceSeconds: 0.20)
-    let usageCoordinator = UsageCoordinator(lastGoodURL: UsageCoordinator.defaultLastGoodURL(), claudeDefaults: .standard)
+    let usageCoordinator = UsageCoordinator(claudeBridgeLegacyURL: ClaudeStatusLineBridge.legacyDefaultURL(), lastGoodURL: UsageCoordinator.defaultLastGoodURL(), claudeDefaults: .standard)
     let tokenLedgerStore = TokenLedgerStore()
     let mediaMonitor = SystemMediaMonitor()
     let powerMonitor = PowerMonitor()
@@ -274,7 +274,7 @@ final class AppCoordinator {
     // MARK: - Language
 
     private static func onboardingWindowTitle(language: ResolvedLanguage) -> String {
-        L10n.t("欢迎使用 FocusIsland", "Welcome to FocusIsland", language: language)
+        L10n.t("欢迎使用 Tokenisle", "Welcome to Tokenisle", language: language)
     }
 
     /// SwiftUI content follows `themeManager` by itself; AppKit window titles and the system
@@ -447,7 +447,7 @@ final class AppCoordinator {
         case .antigravity:
             let english = themeManager.isEnglish
             Task { await usageCoordinator.connectAntigravity(english: english) }
-        #if FOCUSISLAND_GROKBOT
+        #if TOKENISLE_GROKBOT
         case .grokBot:
             Task { _ = await usageCoordinator.connectGrokBot() }
         #endif

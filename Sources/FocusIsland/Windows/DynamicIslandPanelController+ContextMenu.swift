@@ -1,5 +1,5 @@
 import AppKit
-import FocusIslandCore
+import TokenisleCore
 
 // MARK: - Context Menu
 
@@ -64,7 +64,7 @@ extension DynamicIslandPanelController {
         }
         menu.addItem(.separator())
         add(t("设置…", "Settings…"), "gearshape") { [weak self] in self?.onOpenSettings() }
-        add(t("退出 FocusIsland", "Quit FocusIsland"), nil) { NSApp.terminate(nil) }
+        add(t("退出 Tokenisle", "Quit Tokenisle"), nil) { NSApp.terminate(nil) }
 
         menu.popUp(positioning: nil, at: point ?? NSEvent.mouseLocation, in: nil)
         lastMenuClosedAt = Date()

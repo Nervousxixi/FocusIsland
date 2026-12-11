@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/assets/hero.svg" alt="FocusIsland: a study timer and AI usage monitor that lives in your Mac's notch" width="100%">
+  <img src="docs/assets/hero.svg" alt="Tokenisle: a study timer and AI usage monitor that lives in your Mac's notch" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://nervousxixi.github.io/FocusIsland/"><b>Website</b></a> ·
+  <a href="https://nervousxixi.github.io/Tokenisle/"><b>Website</b></a> ·
   <a href="#download"><b>Download</b></a> ·
   <a href="#build-and-run"><b>Build</b></a> ·
   <a href="#privacy"><b>Privacy</b></a> ·
@@ -22,9 +22,9 @@
   <img src="docs/assets/demo.gif" alt="The island opening from a small pill into a focus card and closing again" width="600">
 </p>
 
-**FocusIsland** is a native macOS app that puts a study timer (Pomodoro + stopwatch) and an AI usage monitor in a Focus Island around the notch, the menu bar, and a screen-edge panel. Pure Swift, no third-party dependencies, no telemetry.
+**Tokenisle** is a native macOS app that puts a study timer (Pomodoro + stopwatch) and an AI usage monitor in a Tokenisle around the notch, the menu bar, and a screen-edge panel. Pure Swift, no third-party dependencies, no telemetry.
 
-> **Disclaimer**: FocusIsland is an independent project, not affiliated with or endorsed by Apple, Anthropic, Google, OpenAI, Muse, xAI or Cursor. The AI usage monitor reads credentials that other apps already keep on your Mac and calls endpoints that are not documented public APIs; they may change or stop working at any time. Please check that this fits each provider's terms before you turn it on.
+> **Disclaimer**: Tokenisle is an independent project, not affiliated with or endorsed by Apple, Anthropic, Google, OpenAI, Muse, xAI or Cursor. The AI usage monitor reads credentials that other apps already keep on your Mac and calls endpoints that are not documented public APIs; they may change or stop working at any time. Please check that this fits each provider's terms before you turn it on.
 
 ## Highlights
 
@@ -61,15 +61,15 @@ The collapsed island looks like the system's own Music island: a plain black pil
 
 Modules (study timer, AI usage) and desktop entry points (island, menu bar, edge panel) can be combined freely; at least one of each stays on.
 
-### Focus Island / notch
-- Works with OLED pill cutouts (floating pill) and classic notches (flush-top shape); detected automatically, can be overridden in Settings › Focus Island.
+### Tokenisle / notch
+- Works with OLED pill cutouts (floating pill) and classic notches (flush-top shape); detected automatically, can be overridden in Settings › Tokenisle.
 - Shares the top of the screen with the system's own islands: holds the center when idle, moves to a 33pt bubble beside the system island while music or the camera/microphone is active, and to a compact left pill when both music and camera/microphone are active. Five position modes, including `"Always Center Island"`. After playback pauses it waits (12s while a track is still loaded, 0.8s once the player is idle) before taking the center back.
-- Click opens a compact card (or opens the full dashboard directly if enabled in Settings › Focus Island); click its header or ⌄ for the full dashboard. Right-click or press-and-hold (0.5s) for a menu; Option-click toggles start/pause. Esc, a two-finger swipe up, or a click outside collapses the card. Optional Hover to Expand.
+- Click opens a compact card (or opens the full dashboard directly if enabled in Settings › Tokenisle); click its header or ⌄ for the full dashboard. Right-click or press-and-hold (0.5s) for a menu; Option-click toggles start/pause. Esc, a two-finger swipe up, or a click outside collapses the card. Optional Hover to Expand.
 - Adapts cleanly to displays without a camera cutout using a compact 24pt top-edge mini-pill.
 - A completion card drops from the island when a Pomodoro phase ends (Start next / Later / Open dashboard); it closes after 20s unless you hover it, and no duplicate system banner is sent.
 
 ### Menu bar and edge panel
-- Menu bar icon: left-click opens the dashboard; right-click offers **Open Dashboard**, **Refresh AI Usage**, **Focus Island Position**, **Settings…**, and **Quit FocusIsland** (items for modules that are off are hidden).
+- Menu bar icon: left-click opens the dashboard; right-click offers **Open Dashboard**, **Refresh AI Usage**, **Tokenisle Position**, **Settings…**, and **Quit Tokenisle** (items for modules that are off are hidden).
 - Screen-Edge Panel: drag its top bar within 24pt of the left or right screen edge (including corners) to dock it as a 3pt strip that slides out on hover (optionally invisible while idle); pin it open or float it anywhere. It remembers which display it was docked to.
 
 ### Study timer and history
@@ -81,14 +81,14 @@ Modules (study timer, AI usage) and desktop entry points (island, menu bar, edge
 ### AI usage monitor
 | Platform | How it gets the numbers |
 |---|---|
-| Claude | Reads the token Claude Code keeps in the login keychain and queries Anthropic's usage endpoint (5h / 7d windows). Optional backup: sign in to claude.ai once inside the app, and FocusIsland reads the same numbers from claude.ai whenever Anthropic's endpoint is rate-limited or the token has expired. |
+| Claude | Reads the token Claude Code keeps in the login keychain and queries Anthropic's usage endpoint (5h / 7d windows). Optional backup: sign in to claude.ai once inside the app, and Tokenisle reads the same numbers from claude.ai whenever Anthropic's endpoint is rate-limited or the token has expired. |
 | Antigravity | Runs the local `agy usage --json` CLI; if that fails, queries a running Antigravity language server on `127.0.0.1`. |
 | Gemini | Loads gemini.google.com/usage in a hidden web view after you sign in once inside the app. |
 | ChatGPT | Reads (never writes) the token the Codex CLI / ChatGPT app keeps in `~/.codex/auth.json` and queries chatgpt.com's usage endpoint (5h / 7d windows). |
 | Muse | Loads muse.ai in a hidden web view after you sign in once inside the app, and reads the "% used" figure from the page. |
 | Grok Bot *(optional build flag only)* | Browser sign-in (PKCE) against cursor.com; tokens kept in the login keychain. |
 
-- Grok Bot is behind the optional build flag `FOCUSISLAND_GROKBOT` and is **not included by default**. A default build monitors five platforms (Claude, Antigravity, Gemini, ChatGPT, Muse) and contains no Grok Bot code. Build with `FOCUSISLAND_GROKBOT=1` to add it as a sixth platform (see [Optional build flag](#optional-build-flag-grok-bot)).
+- Grok Bot is behind the optional build flag `TOKENISLE_GROKBOT` and is **not included by default**. A default build monitors five platforms (Claude, Antigravity, Gemini, ChatGPT, Muse) and contains no Grok Bot code. Build with `TOKENISLE_GROKBOT=1` to add it as a sixth platform (see [Optional build flag](#optional-build-flag-grok-bot)).
 - 2×2 cards next to the timer, or one row per platform when only the usage module is on; drag to reorder.
 - Refresh every 1 / 3 / 5 / 10 min (default 3). Errors offer Retry (refetch only); only a missing sign-in opens a sign-in flow.
 
@@ -97,7 +97,7 @@ Modules (study timer, AI usage) and desktop entry points (island, menu bar, edge
 - Only model names, times, ids and token counts are read and kept; message text is never read. Logs are only scanned while the page is open.
 
 ### Other
-- Global shortcuts via Carbon (no Accessibility permission): ⌃⌥P start/pause, ⌃⌥L show/hide Focus Island; re-recordable, conflicts are reported in Settings › General.
+- Global shortcuts via Carbon (no Accessibility permission): ⌃⌥P start/pause, ⌃⌥L show/hide Tokenisle; re-recordable, conflicts are reported in Settings › General.
 - Chinese / English UI (or follow the system), switches instantly.
 - Light / dark / system themes with adjustable Accent, Glow / Progress Shimmer, Glass Tint, Glass Opacity (35–95%), and Glow Intensity (0–100%).
 - Data files are written atomically; an unreadable file is moved aside as `<name>.corrupt-<timestamp>` instead of being overwritten.
@@ -109,69 +109,69 @@ Modules (study timer, AI usage) and desktop entry points (island, menu bar, edge
 
 ## Download
 
-1. Download `FocusIsland-<version>-macOS.zip` from [Releases](https://github.com/nervousxixi/FocusIsland/releases/latest), unzip it and drag **FocusIsland.app** into **Applications**.
+1. Download `Tokenisle-<version>-macOS.zip` from [Releases](https://github.com/nervousxixi/Tokenisle/releases/latest), unzip it and drag **Tokenisle.app** into **Applications**.
 2. The app is not notarized by Apple (it has an ad-hoc signature only), so the first time macOS says it can't check it for malicious software. Click **Done**.
-3. Open **System Settings › Privacy & Security**, scroll to **Security**, click **Open Anyway** next to "FocusIsland was blocked", and confirm with your password. After that it opens normally.
+3. Open **System Settings › Privacy & Security**, scroll to **Security**, click **Open Anyway** next to "Tokenisle was blocked", and confirm with your password. After that it opens normally.
    - On macOS 14 you can instead Control-click the app in Finder, choose **Open**, then **Open**.
-   - Or, in Terminal: `xattr -dr com.apple.quarantine /Applications/FocusIsland.app`
-4. FocusIsland lives in the menu bar and the notch, not the Dock (see [First launch](#first-launch-and-permissions)).
+   - Or, in Terminal: `xattr -dr com.apple.quarantine /Applications/Tokenisle.app`
+4. Tokenisle lives in the menu bar and the notch, not the Dock (see [First launch](#first-launch-and-permissions)).
 
 The download is the default build (five platforms, no Grok Bot). Prefer to build it yourself? Read on.
 
 ## Build and run
 
 ```bash
-git clone https://github.com/nervousxixi/FocusIsland.git && cd FocusIsland
-swift run FocusIslandTestRunner   # optional; runs the self-tests (one writes and deletes a throwaway login keychain item)
-bash scripts/build_app.sh        # builds build/FocusIsland.app (ad-hoc signed)
-open build/FocusIsland.app
+git clone https://github.com/nervousxixi/Tokenisle.git && cd Tokenisle
+swift run TokenisleTestRunner   # optional; runs the self-tests (one writes and deletes a throwaway login keychain item)
+bash scripts/build_app.sh        # builds build/Tokenisle.app (ad-hoc signed)
+open build/Tokenisle.app
 ```
 
-- Downloaded a ZIP instead of cloning? `cd` into the extracted folder (e.g. `FocusIsland-main`); the folder name does not matter.
+- Downloaded a ZIP instead of cloning? `cd` into the extracted folder (e.g. `Tokenisle-main`); the folder name does not matter.
 - No network is needed to build (no third-party packages). A first build from scratch takes about a minute on Apple silicon (tests ~30s, release build ~50s); later builds are incremental.
-- Quit any running copy of FocusIsland before rebuilding (`build_app.sh` replaces `build/FocusIsland.app`).
-- **Gatekeeper on first open**: a bundle you build yourself on your Mac normally opens directly. If you open a downloaded / quarantined `.app` and macOS blocks it, right-click the app → **Open** (or allow it in **System Settings › Privacy & Security › Open Anyway**), or run `xattr -dr com.apple.quarantine /path/to/FocusIsland.app` for a build you trust.
+- Quit any running copy of Tokenisle before rebuilding (`build_app.sh` replaces `build/Tokenisle.app`).
+- **Gatekeeper on first open**: a bundle you build yourself on your Mac normally opens directly. If you open a downloaded / quarantined `.app` and macOS blocks it, right-click the app → **Open** (or allow it in **System Settings › Privacy & Security › Open Anyway**), or run `xattr -dr com.apple.quarantine /path/to/Tokenisle.app` for a build you trust.
 - See [docs/BUILDING.md](docs/BUILDING.md) for full build details, Gatekeeper notes, versioning, and developer switches.
 
 ### Optional build flag: Grok Bot
 
-The Grok Bot usage platform is compiled in only with the optional build flag `FOCUSISLAND_GROKBOT` (default: off).
+The Grok Bot usage platform is compiled in only with the optional build flag `TOKENISLE_GROKBOT` (default: off).
 
 ```bash
-FOCUSISLAND_GROKBOT=1 swift run FocusIslandTestRunner   # self-tests with the flag on
-FOCUSISLAND_GROKBOT=1 bash scripts/build_app.sh        # app with Grok Bot (or: bash scripts/build_app.sh --grokbot)
+TOKENISLE_GROKBOT=1 swift run TokenisleTestRunner   # self-tests with the flag on
+TOKENISLE_GROKBOT=1 bash scripts/build_app.sh        # app with Grok Bot (or: bash scripts/build_app.sh --grokbot)
 ```
 
 With the flag off (unset, empty or `0`), the app has five platforms and no Grok Bot UI, settings, keychain access or network requests. With it on, Grok Bot appears as a sixth platform. `build_app.sh --grokbot` / `--no-grokbot` win over the variable. `build_app.sh` prints whether the flag is on or off and checks that the built binary matches.
 
 ## First launch and permissions
 
-- **No Dock icon**: FocusIsland is a menu bar app (`LSUIElement = true`) and does not appear in the Dock or `⌘Tab`. On first launch, a 3-page **Welcome Guide** lets you choose modules (**Study Timer + AI Usage** is pre-selected) and desktop entry points; reopen it anytime from **Settings › General**.
-- **Can't see the island?** Look at the top-center of your built-in display and the **FocusIsland** icon in the top-right menu bar. If the island is hidden while idle, turned off, or on a different display, click the menu bar icon, press `⌃⌥L` (default toggle shortcut, when enabled), or open **Settings › General** to check enabled **Entry Points**.
+- **No Dock icon**: Tokenisle is a menu bar app (`LSUIElement = true`) and does not appear in the Dock or `⌘Tab`. On first launch, a 3-page **Welcome Guide** lets you choose modules (**Study Timer + AI Usage** is pre-selected) and desktop entry points; reopen it anytime from **Settings › General**.
+- **Can't see the island?** Look at the top-center of your built-in display and the **Tokenisle** icon in the top-right menu bar. If the island is hidden while idle, turned off, or on a different display, click the menu bar icon, press `⌃⌥L` (default toggle shortcut, when enabled), or open **Settings › General** to check enabled **Entry Points**.
 - **Notifications** (optional): requested only the first time a notification banner is needed.
 - **Keychain** (AI usage module only): accessed through `/usr/bin/security`. macOS may ask once before reading Claude Code's item.
 - **Accessibility / Screen Recording / Camera / Microphone**: not needed (device in-use status is read as boolean metadata only; no audio, video, or screen pixels are captured).
-- **Launch at Login**: off by default (**Settings › General**). If you want to enable it, move `FocusIsland.app` to `/Applications` first — macOS may reject login items launched from `build/`.
+- **Launch at Login**: off by default (**Settings › General**). If you want to enable it, move `Tokenisle.app` to `/Applications` first — macOS may reject login items launched from `build/`.
 
 ## Privacy
 
-FocusIsland has **no telemetry, analytics or server of its own**. Your study history and settings never leave your Mac.
+Tokenisle has **no telemetry, analytics or server of its own**. Your study history and settings never leave your Mac.
 
-**Files it writes** — `~/Library/Application Support/FocusIsland/` (or `$FOCUSISLAND_DATA_DIR`):
+**Files it writes** — `~/Library/Application Support/Tokenisle/` (or `$TOKENISLE_DATA_DIR`). Upgrading from FocusIsland 1.0, the first launch copies `~/Library/Application Support/FocusIsland/`, your settings and the Grok Bot sign-in over once; the old copies are left in place.
 `timer_state.json` (timer settings, tags, sessions), `theme_config.json` (appearance), `surface_settings.json` (modules, entry points, hotkeys, language, island options), `hud_state.json` (edge panel position, display), `token_ledger.json` / `token_ledger_cache.json` (Token Ledger rates and fees / per-log token counts), plus `*.corrupt-*` backups if a file was unreadable. When you connect Antigravity, a one-off `focusisland_agy_login.command` script is written to the system temporary directory (`$TMPDIR`) and opened in Terminal.
 
 **Files it reads** — the files above; app icons from `/Applications` and `~/Applications`; the `agy` executable location; `~/.codex/auth.json` (ChatGPT, read only); and, only while Settings › Token Ledger is open, the local Claude Code / Codex / Antigravity session logs (`~/.claude/projects`, `~/.codex/sessions`, `~/.codex/archived_sessions`, `~/.gemini/antigravity/brain`), of which only model names, times, ids and token counts are kept.
 
 **Keychain items** (via `/usr/bin/security`):
 - `Claude Code-credentials` — read only.
-- `io.github.nervousxixi.FocusIsland.grokbot` / `oauth_tokens` — Grok Bot tokens: written on sign-in, read on refresh, deleted on Disconnect. Only in builds with the optional `FOCUSISLAND_GROKBOT` flag.
+- `io.github.nervousxixi.Tokenisle.grokbot` / `oauth_tokens` — Grok Bot tokens: written on sign-in, read on refresh, deleted on Disconnect. Only in builds with the optional `TOKENISLE_GROKBOT` flag.
 
 **Network** — only while the AI usage module is on, and only to the services themselves:
-`api.anthropic.com` (Claude), `claude.ai` (Claude backup source, only after you connect it, in a web view whose sign-in lives in the system WebKit store), `gemini.google.com` and `accounts.google.com` (Gemini, in a web view whose sign-in lives in the system WebKit store), `chatgpt.com` (ChatGPT, with the token read from `~/.codex/auth.json`), `muse.ai` (Muse, in a web view whose sign-in lives in the system WebKit store), `cursor.com` / `api2.cursor.sh` (Grok Bot, only in builds with the optional `FOCUSISLAND_GROKBOT` flag), `127.0.0.1` (local Antigravity server), plus whatever the `agy` CLI itself contacts. Usage results are kept in memory only.
+`api.anthropic.com` (Claude), `claude.ai` (Claude backup source, only after you connect it, in a web view whose sign-in lives in the system WebKit store), `gemini.google.com` and `accounts.google.com` (Gemini, in a web view whose sign-in lives in the system WebKit store), `chatgpt.com` (ChatGPT, with the token read from `~/.codex/auth.json`), `muse.ai` (Muse, in a web view whose sign-in lives in the system WebKit store), `cursor.com` / `api2.cursor.sh` (Grok Bot, only in builds with the optional `TOKENISLE_GROKBOT` flag), `127.0.0.1` (local Antigravity server), plus whatever the `agy` CLI itself contacts. Usage results are kept in memory only.
 
 **Processes it starts** — `/usr/bin/security` (keychain), `agy`, `/bin/ps` and `/usr/sbin/lsof` (Antigravity, AI usage on only), and one `/usr/bin/osascript` helper that reports the system Now Playing state (it runs while the app runs and quits with it).
 
-**Also observed, once a second, metadata only** — the on-screen window list (owner, name, position — no window contents), and whether audio output, a microphone (audio input), or a camera is in use (boolean status only; no audio or video is recorded). Used solely to position the island (skipped when a fixed island position mode is chosen). FocusIsland also listens to global pointer movement and click coordinates solely for Hover to Expand and clicking outside to close cards (no keystroke logging; only two configurable global shortcuts are registered via Carbon).
+**Also observed, once a second, metadata only** — the on-screen window list (owner, name, position — no window contents), and whether audio output, a microphone (audio input), or a camera is in use (boolean status only; no audio or video is recorded). Used solely to position the island (skipped when a fixed island position mode is chosen). Tokenisle also listens to global pointer movement and click coordinates solely for Hover to Expand and clicking outside to close cards (no keystroke logging; only two configurable global shortcuts are registered via Carbon).
 
 Turning the AI usage module off stops all polling, keychain reads and network requests. Note that on a fresh install the module is on by default, so the first fetch happens at launch.
 
@@ -179,7 +179,7 @@ Turning the AI usage module off stops all polling, keychain reads and network re
 
 - Island sizes and offsets were calibrated on one 14" OLED-cutout MacBook Pro; other displays may be slightly off. Screens without a cutout show a floating pill at the top center.
 - Now Playing detection relies on Apple's private MediaRemote framework (through `osascript`) and may break in future macOS versions.
-- All AI providers (five by default, six with the optional `FOCUSISLAND_GROKBOT` flag) depend on undocumented endpoints or page structure and can break or rate-limit (e.g. HTTP 429) at any time.
+- All AI providers (five by default, six with the optional `TOKENISLE_GROKBOT` flag) depend on undocumented endpoints or page structure and can break or rate-limit (e.g. HTTP 429) at any time.
 - Release downloads are ad-hoc signed, not notarized; macOS asks you to allow the first launch (see [Download](#download)).
 
 ## Contributing

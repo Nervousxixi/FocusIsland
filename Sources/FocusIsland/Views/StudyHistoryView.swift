@@ -1,6 +1,6 @@
 import SwiftUI
 import Combine
-import FocusIslandCore
+import TokenisleCore
 
 /// Study history & stats: how the recorded time splits across tags, and every session behind it.
 struct StudyHistoryView: View {

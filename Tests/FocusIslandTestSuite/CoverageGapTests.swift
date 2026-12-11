@@ -1,19 +1,19 @@
 import Foundation
 import CoreGraphics
 import SwiftUI
-import FocusIslandCore
+import TokenisleCore
 
 /// Checks for Core code that no other group reached, ordered by risk — persisted-file
 /// decoding and migration, geometry on several screen sizes and external displays, the usage
 /// parsers fed malformed input, bilingual time text, and the settings repair rules.
 /// Everything runs in throw-away temp directories; no real data, no keychain.
-extension FocusIslandTestRunner {
+extension TokenisleTestRunner {
     static func runCoverageGapTests(_ harness: TestHarness) {
         func check(_ condition: Bool, _ name: String, file: String = #file, line: Int = #line) {
             harness.check(condition, name, file: file, line: line)
         }
         func tempDir() -> URL {
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("FocusIslandTest-\(UUID().uuidString)")
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("TokenisleTest-\(UUID().uuidString)")
             try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
             return dir
         }
@@ -266,7 +266,7 @@ extension FocusIslandTestRunner {
             check(manager.surfaces.showTimerModule && !manager.surfaces.showUsageModule, "turning both modules off brings the timer back")
             manager.surfaces = manager.surfaces.withModules(timer: false, usage: true)
             manager.surfaces.language = .english
-            #if FOCUSISLAND_GROKBOT
+            #if TOKENISLE_GROKBOT
             manager.surfaces.platformOrder = [.grokBot, .claude]
             let expectedOrder: [AIPlatform] = [.grokBot, .claude, .antigravity, .gemini, .chatgpt, .muse]
             #else
@@ -316,7 +316,7 @@ extension FocusIslandTestRunner {
             check(noTimer.settingTimerModule(true).showUsageModule, "turning the timer back on keeps usage on")
             var dup = SurfaceSettings()
             dup.platformOrder = [.gemini, .gemini, .claude, .gemini]
-            #if FOCUSISLAND_GROKBOT
+            #if TOKENISLE_GROKBOT
             let dedupedOrder: [AIPlatform] = [.gemini, .claude, .antigravity, .chatgpt, .muse, .grokBot]
             #else
             let dedupedOrder: [AIPlatform] = [.gemini, .claude, .antigravity, .chatgpt, .muse]
@@ -476,8 +476,8 @@ extension FocusIslandTestRunner {
             check(close(one?.primaryWindow?.usedPercent, 12) && one?.secondaryWindow == nil, "Gemini page text: a single percentage")
         }
 
-        // Grok Bot (optional `FOCUSISLAND_GROKBOT` build flag)
-        #if FOCUSISLAND_GROKBOT
+        // Grok Bot (optional `TOKENISLE_GROKBOT` build flag)
+        #if TOKENISLE_GROKBOT
         do {
             check((try? GrokBotUsageProvider.parseSandUsageJSON(Data(#"{"foo":1}"#.utf8))) == nil, "Grok: missing usagePercent throws")
             check((try? GrokBotUsageProvider.parseSandUsageJSON(Data("[1]".utf8))) == nil, "Grok: an array throws")
@@ -551,7 +551,7 @@ extension FocusIslandTestRunner {
             check(rounded?.percentText == "43%", "headline percent is rounded")
         }
 
-        // FocusIsland v1.0.0 feature coverage (PowerMonitor, D9-D18, direct expand).
+        // Tokenisle v1.0.0 feature coverage (PowerMonitor, D9-D18, direct expand).
         do {
             // PowerMonitor policies
             check(!PowerMonitor.effectiveIsEco(preference: .automatic, source: .acPower, isLowPowerMode: false), "automatic on AC is performance")
@@ -562,7 +562,7 @@ extension FocusIslandTestRunner {
             check(PowerMonitor.mediaPollInterval(isEco: false) == 1.0 && PowerMonitor.mediaPollInterval(isEco: true) == 2.5, "media poll interval adapts 1.0s vs 2.5s")
 
             // D9, D10, D11: TimerStore sleep pause, quit-and-restore paused progress, next-session duration lock
-            let timerDir = FileManager.default.temporaryDirectory.appendingPathComponent("FocusIslandTimer-\(UUID().uuidString)")
+            let timerDir = FileManager.default.temporaryDirectory.appendingPathComponent("TokenisleTimer-\(UUID().uuidString)")
             var mono: TimeInterval = 100
             let store = TimerStore(paths: PersistencePaths(baseDirectory: timerDir), enableSystemAlerts: false, monotonicNow: { mono })
             store.start()

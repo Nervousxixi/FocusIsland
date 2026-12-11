@@ -1,6 +1,6 @@
 import SwiftUI
 import AppKit
-import FocusIslandCore
+import TokenisleCore
 
 // MARK: - Shapes
 
@@ -228,7 +228,7 @@ struct SideGlassDockView: View {
 /// Island capsule track, a bold progress arc on its right half, a solid inner pill, and a red /
 /// orange corner dot while a platform is past a threshold. Drawn on the menu bar's 20 × 18 grid
 /// and scaled to the frame.
-struct FocusIslandMark: View {
+struct TokenisleMark: View {
     let ink: Color
     var alert: AlertLevel = .normal
     /// When set, the capsule's whole outline is a full progress ring in these colors (the theme's
@@ -566,7 +566,7 @@ private struct SideDockBadge: View {
                         .padding(.horizontal, 5)
                 } else if showUsage {
                     // The menu bar's own mark, with the same alert dot.
-                    FocusIslandMark(ink: ink, alert: alert, ringColors: [palette.accent.color, palette.glow.color])
+                    TokenisleMark(ink: ink, alert: alert, ringColors: [palette.accent.color, palette.glow.color])
                         .frame(width: 22, height: 20)
                 } else {
                     Image(systemName: "timer")
@@ -578,8 +578,8 @@ private struct SideDockBadge: View {
             .contentShape(Circle())
         }
         .buttonStyle(.plain)
-        .help(L10n.t("打开 FocusIsland 面板", "Open FocusIsland", language: language))
-        .accessibilityLabel(L10n.t("打开 FocusIsland 面板", "Open FocusIsland", language: language))
+        .help(L10n.t("打开 Tokenisle 面板", "Open Tokenisle", language: language))
+        .accessibilityLabel(L10n.t("打开 Tokenisle 面板", "Open Tokenisle", language: language))
     }
 }
 

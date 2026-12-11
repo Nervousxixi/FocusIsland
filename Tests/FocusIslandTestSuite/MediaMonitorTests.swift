@@ -1,10 +1,10 @@
 import Foundation
 import CoreGraphics
-import FocusIslandCore
+import TokenisleCore
 
 /// Slot decisions, full-screen menu bar probe and hysteresis, paused-music linger, the Now Playing
 /// helper's parser and restart back-off, and the idle / running energy checks.
-extension FocusIslandTestRunner {
+extension TokenisleTestRunner {
     static func runMediaMonitorTests(_ harness: TestHarness) {
         func check(_ condition: Bool, _ name: String, file: String = #file, line: Int = #line) {
             harness.check(condition, name, file: file, line: line)
@@ -202,7 +202,7 @@ extension FocusIslandTestRunner {
             check(UsageCoordinator.refreshTolerance(intervalSeconds: 0) == 0 && UsageCoordinator.refreshTolerance(intervalSeconds: -5) == 0, "usage refresh tolerance never negative")
 
             // Instance and static forms agree; reset / skip log the time up to the moment pressed.
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("FocusIslandTest-\(UUID().uuidString)")
+            let dir = FileManager.default.temporaryDirectory.appendingPathComponent("TokenisleTest-\(UUID().uuidString)")
             defer { try? FileManager.default.removeItem(at: dir) }
             let store = TimerStore(paths: PersistencePaths(baseDirectory: dir), enableSystemAlerts: false)
             check(store.hasActiveSession == TimerStore.hasActiveSession(isRunning: store.isRunning, elapsedSeconds: store.elapsedSeconds), "instance hasActiveSession matches static (idle)")

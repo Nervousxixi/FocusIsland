@@ -1,6 +1,6 @@
 import SwiftUI
 import AppKit
-import FocusIslandCore
+import TokenisleCore
 
 struct VisualEffectBlurView: NSViewRepresentable {
     let material: NSVisualEffectView.Material

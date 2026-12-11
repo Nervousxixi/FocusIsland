@@ -9,7 +9,7 @@ public enum UsageAuthReason: Codable, Equatable, Sendable {
     case claudeNotSignedIn
     /// The Claude credentials were rejected (401 / 403).
     case claudeExpired
-    /// The claude.ai backup (`ClaudeWebUsageProvider`) is on but FocusIsland is not signed in to claude.ai.
+    /// The claude.ai backup (`ClaudeWebUsageProvider`) is on but Tokenisle is not signed in to claude.ai.
     case claudeWebSignIn
     /// `agy` is not on this Mac and no running Antigravity could be found.
     case agyNotInstalled
@@ -23,7 +23,7 @@ public enum UsageAuthReason: Codable, Equatable, Sendable {
     case chatgptExpired
     case museSignIn
     case museConnect
-    #if FOCUSISLAND_GROKBOT
+    #if TOKENISLE_GROKBOT
     case grokSignIn
     case grokExpired
     #endif
@@ -56,7 +56,7 @@ public enum UsageAuthReason: Codable, Equatable, Sendable {
             return L10n.t("点此登录 Muse", "Sign in to Muse", language: language)
         case .museConnect:
             return L10n.t("点此连接 Muse", "Connect Muse", language: language)
-        #if FOCUSISLAND_GROKBOT
+        #if TOKENISLE_GROKBOT
         case .grokSignIn:
             return L10n.t("点此授权 Grok Bot", "Authorize Grok Bot", language: language)
         case .grokExpired:

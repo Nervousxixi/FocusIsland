@@ -1,5 +1,5 @@
 import SwiftUI
-import FocusIslandCore
+import TokenisleCore
 
 // MARK: - 4. AI Usage
 
@@ -16,7 +16,7 @@ struct UsageSettingsPage: View, SettingsPageSupport {
     @State private var platformActionHint: [AIPlatform: PlatformActionHint] = [:]
     @State private var checkingPlatforms: Set<AIPlatform> = []
 
-    // Refresh interval choices and labels live in FocusIslandCore (`SurfaceSettings`).
+    // Refresh interval choices and labels live in TokenisleCore (`SurfaceSettings`).
     private func refreshIntervalLabel(_ seconds: Int) -> String {
         SurfaceSettings.refreshIntervalLabel(seconds, language: themeManager.resolvedLanguage)
     }
@@ -25,9 +25,9 @@ struct UsageSettingsPage: View, SettingsPageSupport {
         themeManager.surfaces.refreshIntervalOptions
     }
 
-    /// Grok Bot's browser sign-in is waiting (always false without the `FOCUSISLAND_GROKBOT` build flag).
+    /// Grok Bot's browser sign-in is waiting (always false without the `TOKENISLE_GROKBOT` build flag).
     private func isGrokBotAuthPending(_ platform: AIPlatform) -> Bool {
-        #if FOCUSISLAND_GROKBOT
+        #if TOKENISLE_GROKBOT
         return platform == .grokBot && usageCoordinator.isGrokAuthInProgress
         #else
         return false
@@ -44,7 +44,7 @@ struct UsageSettingsPage: View, SettingsPageSupport {
             Task { await usageCoordinator.disconnectGemini() }
         case .muse:
             Task { await usageCoordinator.disconnectMuse() }
-        #if FOCUSISLAND_GROKBOT
+        #if TOKENISLE_GROKBOT
         case .grokBot:
             usageCoordinator.disconnectGrokBot()
         #endif
@@ -110,7 +110,7 @@ struct UsageSettingsPage: View, SettingsPageSupport {
                     platformActionHint[.chatgpt] = .chatgptNotSignedIn
                 }
             }
-        #if FOCUSISLAND_GROKBOT
+        #if TOKENISLE_GROKBOT
         case .grokBot:
             onConnectPlatform(platform)
         #endif
@@ -175,7 +175,7 @@ struct UsageSettingsPage: View, SettingsPageSupport {
                                 // Switched off: no Connect / Refresh / Disconnect until it is back on.
                                 EmptyView()
                             } else if isGrokPending {
-                                #if FOCUSISLAND_GROKBOT
+                                #if TOKENISLE_GROKBOT
                                 ProgressView()
                                     .controlSize(.small)
                                 Text(t("等待浏览器授权…", "Waiting for browser…"))
@@ -407,7 +407,7 @@ struct UsageSettingsPage: View, SettingsPageSupport {
                         "• Muse：通过内置安全窗口登录一次 muse.ai，读取 Settings › General 中的周配额。",
                         "• Muse: Signs in once to muse.ai in the built-in window and reads the weekly quota in Settings › General."
                     ))
-                    #if FOCUSISLAND_GROKBOT
+                    #if TOKENISLE_GROKBOT
                     footnote(t(
                         "• Grok Bot：通过浏览器 PKCE OAuth 登录，凭据保存在系统钥匙串。",
                         "• Grok Bot: Signs in via browser PKCE OAuth and stores tokens in Keychain."

@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 import Combine
-import FocusIslandCore
+import TokenisleCore
 
 /// The menu bar entry point: a status item whose left click opens the dashboard popover and whose
 /// right click opens a context menu. The icon gets a small alert dot when usage crosses a threshold.
@@ -101,15 +101,15 @@ final class MenuBarController: NSObject {
             .store(in: &cancellables)
     }
 
-    private var usageToolTip = "FocusIsland"
+    private var usageToolTip = "Tokenisle"
 
-    /// `FocusIsland` alone while AI usage is off or nothing is connected; otherwise the connected
-    /// platform closest to running out, e.g. `FocusIsland — Claude 89% left`.
+    /// `Tokenisle` alone while AI usage is off or nothing is connected; otherwise the connected
+    /// platform closest to running out, e.g. `Tokenisle — Claude 89% left`.
     nonisolated static func usageToolTip(
         snapshots: [AIPlatform: AIUsageSnapshot],
         surfaces: SurfaceSettings
     ) -> String {
-        let name = "FocusIsland"
+        let name = "Tokenisle"
         guard surfaces.showUsageModule else { return name }
         let enabled = surfaces.enabledOrderedPlatforms
         guard let headline = UsageHeadline.top(from: enabled.compactMap { snapshots[$0] }, order: enabled) else {
@@ -224,7 +224,7 @@ final class MenuBarController: NSObject {
             return true
         }
         img.isTemplate = !isAlert
-        img.accessibilityDescription = "FocusIsland"
+        img.accessibilityDescription = "Tokenisle"
         return img
     }
 
@@ -253,7 +253,7 @@ final class MenuBarController: NSObject {
         }
 
         if surfaces.menuBarShowsIslandPosition(detectedStyle: DynamicIslandGeometry.detectedPresentationStyle()) {
-            let slotMenuItem = NSMenuItem(title: t("专注岛位置模式", "Focus Island Position"), action: nil, keyEquivalent: "")
+            let slotMenuItem = NSMenuItem(title: t("专注岛位置模式", "Tokenisle Position"), action: nil, keyEquivalent: "")
             let slotSubmenu = NSMenu()
             for mode in IslandSlotOverride.allCases {
                 let sub = NSMenuItem(title: mode.displayName(language: lang), action: #selector(menuSelectSlotOverride(_:)), keyEquivalent: "")
@@ -269,7 +269,7 @@ final class MenuBarController: NSObject {
         menu.addItem(withTitle: t("设置...", "Settings…"), action: #selector(menuOpenSettings), keyEquivalent: ",")
             .target = self
         menu.addItem(.separator())
-        menu.addItem(withTitle: t("退出 FocusIsland", "Quit FocusIsland"), action: #selector(menuQuitApp), keyEquivalent: "q")
+        menu.addItem(withTitle: t("退出 Tokenisle", "Quit Tokenisle"), action: #selector(menuQuitApp), keyEquivalent: "q")
             .target = self
 
         item.menu = menu

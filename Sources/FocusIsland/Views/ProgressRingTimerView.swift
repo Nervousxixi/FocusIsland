@@ -1,6 +1,6 @@
 import SwiftUI
 import AppKit
-import FocusIslandCore
+import TokenisleCore
 
 struct ProgressRingTimerView: View {
     @ObservedObject var timerStore: TimerStore

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" width="1280" height="520" role="img" aria-labelledby="t d">
-  <title id="t">FocusIsland</title>
-  <desc id="d">A black pill in the Mac notch with a thin blue progress line running around it, above the words FocusIsland: a study timer and AI usage monitor that lives in your notch.</desc>
+  <title id="t">Tokenisle</title>
+  <desc id="d">A black pill in the Mac notch with a thin blue progress line running around it, above the words Tokenisle: a study timer and AI usage monitor that lives in your notch.</desc>
   <defs>
     <radialGradient id="glow" cx="50%" cy="0%" r="70%">
       <stop offset="0" stop-color="#5b6cff" stop-opacity="0.28"/>
@@ -46,7 +46,7 @@
     <text x="694" y="50" fill="#fff" font-size="13" font-weight="600" text-anchor="end">24:13</text>
   </g>
   <!-- words -->
-  <text x="640" y="300" text-anchor="middle" font-size="92" font-weight="700" letter-spacing="-3" fill="url(#word)">FocusIsland</text>
+  <text x="640" y="300" text-anchor="middle" font-size="92" font-weight="700" letter-spacing="-3" fill="url(#word)">Tokenisle</text>
   <text x="640" y="358" text-anchor="middle" font-size="26" font-weight="500" fill="#a1a1aa">A study timer and AI usage monitor that lives in your Mac’s notch.</text>
   <text x="640" y="420" text-anchor="middle" font-size="17" fill="#6b6b75">Native Swift · No dependencies · No telemetry · macOS 14+</text>
 </svg>

@@ -1,5 +1,5 @@
 import SwiftUI
-import FocusIslandCore
+import TokenisleCore
 
 /// Settings rows whose behavior is easier to show than to describe. Each one has a small
 /// animated demo behind an info button.
@@ -45,32 +45,32 @@ enum SettingsFeaturePreview: String, Identifiable {
         switch self {
         case .islandCoexistence:
             return L10n.t(
-                "FocusIsland 不会盖住系统自己的灵动岛：有音乐或摄像头时让出中间，缩到旁边；进入全屏、菜单栏隐藏后，系统岛消失，它再回到中间。",
-                "FocusIsland never covers the system’s Dynamic Island. It moves to a side bubble while music or the camera is active, and returns to the center in full screen once the menu bar hides.",
+                "Tokenisle 不会盖住系统自己的灵动岛：有音乐或摄像头时让出中间，缩到旁边；进入全屏、菜单栏隐藏后，系统岛消失，它再回到中间。",
+                "Tokenisle never covers the system’s Dynamic Island. It moves to a side bubble while music or the camera is active, and returns to the center in full screen once the menu bar hides.",
                 english: english
             )
         case .hoverToExpand:
             return L10n.t(
                 "打开后，鼠标停在专注岛上约 0.25 秒就会展开小卡；移开约 0.4 秒后自动收起。关闭时需要点一下才展开。",
-                "When enabled, hovering over Focus Island for about 0.25s opens the compact card, and it closes about 0.4s after the pointer leaves. When off, click to open.",
+                "When enabled, hovering over Tokenisle for about 0.25s opens the compact card, and it closes about 0.4s after the pointer leaves. When off, click to open.",
                 english: english
             )
         case .islandGestures:
             return L10n.t(
                 "这些操作在专注岛上看不出来，但随时可用。触屏上的长按等同于右键。",
-                "These gestures aren’t shown on Focus Island, but they always work. On a touchscreen, press and hold to right-click.",
+                "These gestures aren’t shown on Tokenisle, but they always work. On a touchscreen, press and hold to right-click.",
                 english: english
             )
         case .completionAlert:
             return L10n.t(
                 "一个阶段结束时，专注岛会落下这张卡片，可以直接开始下一阶段；约 20 秒无操作后自动收起，此时不再重复发送系统通知。",
-                "When a phase ends, this card appears from Focus Island so you can start the next phase right away. It auto-dismisses after about 20s and skips duplicate system notifications.",
+                "When a phase ends, this card appears from Tokenisle so you can start the next phase right away. It auto-dismisses after about 20s and skips duplicate system notifications.",
                 english: english
             )
         case .legacyNotch:
             return L10n.t(
                 "OLED 机型的摄像头是一颗悬浮药丸，专注岛与屏幕顶边留有间隙；刘海屏机型则与顶边融为一体。一般保持自动识别即可，也可以手动切换预览。",
-                "OLED models have a floating camera pill, so Focus Island sits below the top edge; notched models blend flush into the bezel. Auto-detection works for most Macs, or you can switch manually to preview.",
+                "OLED models have a floating camera pill, so Tokenisle sits below the top edge; notched models blend flush into the bezel. Auto-detection works for most Macs, or you can switch manually to preview.",
                 english: english
             )
         case .floatingEdgeHUD:
@@ -343,26 +343,26 @@ private struct CoexistenceDemo: View {
             switch self {
             case .idle:
                 return L10n.t(
-                    "桌面空闲：没有系统岛，FocusIsland 的药丸包住摄像头，占据中间。",
-                    "Idle desktop: No system island, so FocusIsland wraps the camera in the center.",
+                    "桌面空闲：没有系统岛，Tokenisle 的药丸包住摄像头，占据中间。",
+                    "Idle desktop: No system island, so Tokenisle wraps the camera in the center.",
                     english: english
                 )
             case .music:
                 return L10n.t(
-                    "播放音乐：系统音乐岛占中间，FocusIsland 缩成右侧 33pt 圆形副岛，间距 7.5pt。",
-                    "Music playing: The system island takes the center, and FocusIsland moves to a 33pt side bubble 7.5pt to the right.",
+                    "播放音乐：系统音乐岛占中间，Tokenisle 缩成右侧 33pt 圆形副岛，间距 7.5pt。",
+                    "Music playing: The system island takes the center, and Tokenisle moves to a 33pt side bubble 7.5pt to the right.",
                     english: english
                 )
             case .fullScreen:
                 return L10n.t(
-                    "全屏：菜单栏和系统岛都隐藏了，即使音乐还在播，FocusIsland 也回到中间。",
-                    "Full screen: With the menu bar and system island hidden, FocusIsland returns to the center even while music plays.",
+                    "全屏：菜单栏和系统岛都隐藏了，即使音乐还在播，Tokenisle 也回到中间。",
+                    "Full screen: With the menu bar and system island hidden, Tokenisle returns to the center even while music plays.",
                     english: english
                 )
             case .hoverTop:
                 return L10n.t(
-                    "全屏时鼠标移到顶部：菜单栏和系统岛滑出来，FocusIsland 立即让回右侧副岛。",
-                    "Hover top in full screen: The menu bar and system island slide back in, and FocusIsland yields to the side bubble.",
+                    "全屏时鼠标移到顶部：菜单栏和系统岛滑出来，Tokenisle 立即让回右侧副岛。",
+                    "Hover top in full screen: The menu bar and system island slide back in, and Tokenisle yields to the side bubble.",
                     english: english
                 )
             }
@@ -785,7 +785,7 @@ private struct CompletionAlertDemo: View {
                 .disabled(onLivePreview == nil)
 
                 if onLivePreview == nil {
-                    Text(t("需先开启学习计时器、专注岛和完成卡片", "Enable Study Timer, Focus Island, and Completion Card first."))
+                    Text(t("需先开启学习计时器、专注岛和完成卡片", "Enable Study Timer, Tokenisle, and Completion Card first."))
                         .font(.system(size: 10.5))
                         .foregroundStyle(.secondary)
                         .lineLimit(2)

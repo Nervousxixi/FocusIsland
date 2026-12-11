@@ -17,8 +17,8 @@ public final class GeminiUsageProvider: NSObject, WKNavigationDelegate {
 
     public static let networkInterceptorJS: String = """
     (function() {
-      if (window.__focusIslandInstalled) return;
-      window.__focusIslandInstalled = true;
+      if (window.__tokenisleInstalled) return;
+      window.__tokenisleInstalled = true;
 
       function notifyIfUsage(text) {
         try {

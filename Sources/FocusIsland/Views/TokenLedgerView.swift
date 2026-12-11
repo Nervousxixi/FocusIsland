@@ -1,7 +1,7 @@
 import SwiftUI
 import AppKit
 import Charts
-import FocusIslandCore
+import TokenisleCore
 
 // MARK: - Token Ledger
 
