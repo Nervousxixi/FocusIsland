@@ -1,0 +1,23 @@
+# SwiftPM / Xcode build output
+.build/
+build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# Backups the app makes of unreadable data files (only appear if you point
+# FOCUSISLAND_DATA_DIR inside the repo)
+*.corrupt-*
+
+# macOS
+.DS_Store
+
+# Local environment / secrets — never commit these
+.env
+.env.*
+*.p12
+*.mobileprovision
+
+# Local agent / editor config
+.claude/

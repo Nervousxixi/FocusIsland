@@ -1,0 +1,615 @@
+import Foundation
+import AppKit
+
+public enum CutoutStyle: Equatable, Sendable {
+    /// OLED pill cutout (narrow top camera cutout with ~59pt cutoutGapWidth)
+    case dynamicIsland
+    /// Classic wide notch (> 110pt)
+    case notch
+    /// External or standard display with no top cutout
+    case none
+}
+
+public enum IslandPresentationStyle: String, Codable, Equatable, Sendable {
+    case floatingPill
+    case legacyNotch
+}
+
+public enum HardwareStyleOverride: String, Codable, CaseIterable, Equatable, Sendable {
+    case automatic
+    case dynamicIslandOLED
+    case legacyNotch
+
+    public func displayName(language: ResolvedLanguage) -> String {
+        switch self {
+        case .automatic:
+            return L10n.t("自动识别屏幕硬件 (推荐)", "Auto-Detect Display (Recommended)", language: language)
+        case .dynamicIslandOLED:
+            return L10n.t("OLED 悬浮灵动岛", "OLED Floating Dynamic Island", language: language)
+        case .legacyNotch:
+            return L10n.t("经典刘海屏 (Notch 贴顶融合)", "Classic Notch (Flush Top)", language: language)
+        }
+    }
+
+    public func displayName(english: Bool) -> String {
+        displayName(language: english ? .english : .zhHans)
+    }
+
+    /// The style actually used: the manual choice, or for `.automatic` what the display reports.
+    public func resolved(detected: IslandPresentationStyle) -> IslandPresentationStyle {
+        switch self {
+        case .automatic: return detected
+        case .dynamicIslandOLED: return .floatingPill
+        case .legacyNotch: return .legacyNotch
+        }
+    }
+}
+
+/// What the island is currently showing, independent of where it sits.
+public enum IslandVisualState: String, Codable, Equatable, Sendable {
+    case hidden
+    case collapsed
+    case completionAlert
+    /// Small control card: what one click on the island opens.
+    case compact
+    case expanded
+
+    public var isCard: Bool {
+        self == .expanded || self == .completionAlert || self == .compact
+    }
+}
+
+public enum IslandSlotMode: String, Codable, CaseIterable, Equatable, Sendable {
+    case centerPrimary
+    /// One system audio island (~133pt wide) owns the center: sit right of it.
+    case rightSecondaryMusic
+    /// One system capture island (~149pt wide, extends further right) owns the center.
+    case rightSecondaryCamera
+    /// System owns both center and right: sit left.
+    case leftCompactPill
+
+    public var isRightBubble: Bool {
+        self == .rightSecondaryMusic || self == .rightSecondaryCamera
+    }
+}
+
+public enum IslandSlotOverride: String, Codable, CaseIterable, Equatable, Sendable {
+    case automatic
+    case alwaysYieldWhenMediaActive
+    case forceCenter
+    case forceRightBubble
+    case forceLeftPill
+
+    public func displayName(language: ResolvedLanguage) -> String {
+        switch self {
+        case .automatic:
+            return L10n.t(
+                "自动适配（菜单栏隐藏占主岛，移上去回副岛）",
+                "Auto (Center in Full Screen)",
+                language: language
+            )
+        case .alwaysYieldWhenMediaActive:
+            return L10n.t("有音乐/摄像头时始终在副岛", "Side Bubble During Media or Camera", language: language)
+        case .forceCenter:
+            return L10n.t("始终占领居中主岛", "Always Center Island", language: language)
+        case .forceRightBubble:
+            return L10n.t("始终右侧正圆副岛", "Always Right Side Bubble", language: language)
+        case .forceLeftPill:
+            return L10n.t("始终左侧紧凑微胶囊", "Always Left Compact Pill", language: language)
+        }
+    }
+
+    public func displayName(english: Bool) -> String {
+        displayName(language: english ? .english : .zhHans)
+    }
+}
+
+/// Pure layout math for the island: sizes of the collapsed pill / side bubble / cards, where they
+/// sit inside the fixed canvas panel, hit rects, and window level offsets. Kept free of AppKit
+/// windows so it can be unit-tested. The calibrated constants below were measured on one OLED
+/// cutout MacBook Pro; other displays may need small adjustments.
+public struct DynamicIslandGeometry: Equatable, Sendable {
+    public let screenFrame: CGRect
+    public let safeAreaTop: CGFloat
+    public let cutoutRect: CGRect
+    public let cutoutStyle: CutoutStyle
+
+    public init(
+        screenFrame: CGRect,
+        safeAreaTop: CGFloat,
+        auxLeftRect: CGRect?,
+        auxRightRect: CGRect?
+    ) {
+        self.screenFrame = screenFrame
+        self.safeAreaTop = safeAreaTop
+
+        if safeAreaTop > 0,
+           let left = auxLeftRect,
+           let right = auxRightRect,
+           !left.isEmpty,
+           !right.isEmpty,
+           right.minX > left.maxX {
+            let gap = right.minX - left.maxX
+            let centerX = (left.maxX + right.minX) * 0.5
+            self.cutoutRect = CGRect(
+                x: centerX - gap * 0.5,
+                y: screenFrame.maxY - safeAreaTop,
+                width: gap,
+                height: safeAreaTop
+            )
+            self.cutoutStyle = gap <= 110 ? .dynamicIsland : .notch
+        } else {
+            self.cutoutRect = CGRect(
+                x: screenFrame.midX - 30,
+                y: screenFrame.maxY - 34,
+                width: 60,
+                height: 30
+            )
+            self.cutoutStyle = .none
+        }
+    }
+
+    public init(screen: NSScreen) {
+        self.init(
+            screenFrame: screen.frame,
+            safeAreaTop: screen.safeAreaInsets.top,
+            auxLeftRect: screen.auxiliaryTopLeftArea,
+            auxRightRect: screen.auxiliaryTopRightArea
+        )
+    }
+
+    public var hasHardwareCutout: Bool {
+        cutoutStyle != .none
+    }
+
+    public var presentationStyle: IslandPresentationStyle {
+        cutoutStyle == .notch ? .legacyNotch : .floatingPill
+    }
+
+    public func effectivePresentationStyle(override: HardwareStyleOverride = .automatic) -> IslandPresentationStyle {
+        override.resolved(detected: presentationStyle)
+    }
+
+    /// What "Detect display hardware" picks on the display the island uses
+    /// (`preferredScreen`). `.floatingPill` when there is no screen at all.
+    public static func detectedPresentationStyle(from screens: [NSScreen] = NSScreen.screens) -> IslandPresentationStyle {
+        guard let screen = preferredScreen(from: screens) else { return .floatingPill }
+        return DynamicIslandGeometry(screen: screen).presentationStyle
+    }
+
+    // MARK: - Classic notch (collapsed)
+    //
+    // Collapsed layout, left to right, mirrored around the hardware notch so the shape needs no
+    // horizontal offset to sit dead-center over it:
+    //
+    //   | fillet | ear | hardware notch (legacyNotchWidth) | ear | fillet |
+    //
+    // The fillet is the concave top corner of `AppleNotchShape`; nothing is laid out inside it.
+
+    /// Narrowest hardware notch assumed (MacBook Air); also used when the style is forced on a
+    /// display without a wide notch.
+    public static let legacyNotchMinCutoutWidth: CGFloat = 184
+    /// Concave top corner radius of the collapsed notch shape, on each side.
+    public static let legacyNotchCollapsedTopFillet: CGFloat = 10
+    /// Convex bottom corner radius of the collapsed notch shape.
+    public static let legacyNotchCollapsedBottomRadius: CGFloat = 15
+    /// Timer mode: a small progress dot on the left, the time on the right ("25:00", or
+    /// "1:40:00" scaled down a little). Was 64pt with the tag name, which made the collapsed
+    /// shape ~333pt wide and covered menu bar items beside the notch.
+    public static let legacyNotchEarWidthTimer: CGFloat = 40
+    /// Usage-only mode shows a platform name and a percentage, which needs more room.
+    public static let legacyNotchEarWidthUsage: CGFloat = 86
+
+    /// Width of each ear beside the hardware notch. Both ears are the same width.
+    public static func legacyNotchEarWidth(usageOnly: Bool) -> CGFloat {
+        usageOnly ? legacyNotchEarWidthUsage : legacyNotchEarWidthTimer
+    }
+
+    /// Width reserved for the hardware notch in the middle of the collapsed shape.
+    public var legacyNotchWidth: CGFloat {
+        max(cutoutWidth, Self.legacyNotchMinCutoutWidth)
+    }
+
+    /// Flush with the hardware notch / menu bar: exactly `max(safeAreaTop, 32)` tall, so nothing
+    /// hangs below the menu bar into app title bars.
+    public func legacyNotchCollapsedSize(usageOnly: Bool) -> CGSize {
+        let side = Self.legacyNotchEarWidth(usageOnly: usageOnly) + Self.legacyNotchCollapsedTopFillet
+        return CGSize(
+            width: legacyNotchWidth + side * 2,
+            height: Self.legacyNotchTopClearance(safeAreaTop: safeAreaTop)
+        )
+    }
+
+    // MARK: - Calibration measured from OLED cutout display screenshots (2x Retina)
+    //
+    // System islands are vertically centered 23pt below the screen top.
+    // Music island: 133 x 33pt spanning -68.25...+64.75pt around the cutout center.
+    // Camera island: 149 x 36pt spanning -67.25...+81.75pt.
+    // System secondary circle: 33pt diameter, 7.5pt away from the main island.
+    // System expanded Music card: 286pt wide (+/-143pt), corners already +/-131.5pt wide 10pt down.
+
+    public static let nativeIslandCenterY: CGFloat = 23
+    public static let nativeIslandGap: CGFloat = 7.5
+
+    /// Compact no-cutout mini-pill dimensions for external displays and non-notched Macs (<= 28pt tall).
+    public static let noCutoutPillWidthTimer: CGFloat = 98
+    public static let noCutoutPillWidthUsage: CGFloat = 114
+    public static let noCutoutPillHeight: CGFloat = 24
+    public static let noCutoutTopInset: CGFloat = 2
+
+    public func collapsedPrimarySize(
+        presentationStyle: IslandPresentationStyle,
+        usageOnly: Bool
+    ) -> CGSize {
+        if presentationStyle == .legacyNotch {
+            return legacyNotchCollapsedSize(usageOnly: usageOnly)
+        }
+        if cutoutStyle == .none {
+            return CGSize(
+                width: usageOnly ? Self.noCutoutPillWidthUsage : Self.noCutoutPillWidthTimer,
+                height: Self.noCutoutPillHeight
+            )
+        }
+        let rightWing = Self.primaryRightWing(usageOnly: usageOnly)
+        return CGSize(
+            width: cutoutWidth + Self.primaryLeftWing + rightWing,
+            height: Self.primaryPillHeight
+        )
+    }
+
+    /// Top edge where the system islands start (6pt). 35pt tall, so the pill spans 6...41pt below
+    /// the screen top (center 23.5pt, half a point under the system island row). Its bottom clears
+    /// the idle `MenuBarAgent` cutout mask (39.5pt, layer 26, above us) by 1.5pt, so the bottom
+    /// rim is never broken by that mask.
+    /// 33pt, 6.5...39.5pt: the same height and row as the system Music island, so the system's
+    /// cutout mask lies exactly inside the plain black pill (it has no rim to cut).
+    public static let primaryPillHeight: CGFloat = 33
+    /// Right beside the system Music island's width (133pt): 28 + 59 + 48 = 135pt on a 59pt
+    /// cutout. A short wing for the tag dot on the left, a longer one for the time on the right,
+    /// with matching breathing room inside both rounded caps.
+    public static let primaryLeftWing: CGFloat = 28
+    /// 28 + 59 + 46 = 133pt, the Music island's width (its own wings are 38.75 / 35.25pt, too
+    /// narrow on the right for the time, so this pill sits 11pt further right).
+    public static let primaryRightWing: CGFloat = 46
+    /// Usage-only mode shows a platform name and a percentage ("GrokBot 10%"), which needs more room.
+    public static let primaryRightWingUsage: CGFloat = 66
+
+    public static func primaryRightWing(usageOnly: Bool) -> CGFloat {
+        usageOnly ? primaryRightWingUsage : primaryRightWing
+    }
+
+    /// The pill is not centered on the cutout: its right wing is longer than its left.
+    public static func primaryOffsetX(rightWing: CGFloat = primaryRightWing) -> CGFloat {
+        (rightWing - primaryLeftWing) * 0.5
+    }
+
+    public static let compactCardWidth: CGFloat = 336
+
+    /// Physical clearance from the top screen edge needed so card headers sit below a classic
+    /// hardware notch (~184–200pt wide, ~32–38pt tall) instead of being hidden behind it.
+    public static func legacyNotchTopClearance(safeAreaTop: CGFloat) -> CGFloat {
+        max(safeAreaTop, 32)
+    }
+
+    /// Gap between the bottom of the hardware notch and the first row of the full dashboard.
+    public static let legacyNotchDashboardGap: CGFloat = 8
+    /// The usage-only header is a short row of small icons, so it can sit a little closer.
+    public static let legacyNotchDashboardGapUsageOnly: CGFloat = 6
+
+    /// Extra top padding the full dashboard adds on top of its own all-round `basePadding` on a
+    /// classic notch, so its first row starts the same small gap below the notch on every model
+    /// (32pt MacBook Air, 38pt 14"/16" MacBook Pro) instead of stacking both paddings.
+    public static func legacyNotchDashboardTopPadding(
+        safeAreaTop: CGFloat,
+        basePadding: CGFloat = 18,
+        usageOnly: Bool = false
+    ) -> CGFloat {
+        let gap = usageOnly ? legacyNotchDashboardGapUsageOnly : legacyNotchDashboardGap
+        return max(legacyNotchTopClearance(safeAreaTop: safeAreaTop) + gap - basePadding, 0)
+    }
+
+    /// Whether a card header splits left/right around the camera cutout on the top row.
+    /// Only fits the narrow OLED pill cutout; a classic wide notch leaves too little width on
+    /// either side, so `.legacyNotch` drops the header below the notch instead.
+    public static func cardHeaderWrapsCutout(
+        slotMode: IslandSlotMode,
+        presentationStyle: IslandPresentationStyle
+    ) -> Bool {
+        slotMode == .centerPrimary && presentationStyle == .floatingPill
+    }
+
+    /// The small card is laid out in fixed rows, so its height follows from which modules are on
+    /// (plus top notch clearance in `.legacyNotch` so the header sits below the physical notch).
+    public static func compactCardSize(
+        showTimer: Bool,
+        showUsage: Bool,
+        presentationStyle: IslandPresentationStyle = .floatingPill,
+        safeAreaTop: CGFloat = 0
+    ) -> CGSize {
+        let height: CGFloat
+        switch (showTimer, showUsage) {
+        case (true, true): height = 150
+        case (true, false): height = 124
+        default: height = 132
+        }
+        let extra = presentationStyle == .legacyNotch ? legacyNotchTopClearance(safeAreaTop: safeAreaTop) : 0
+        return CGSize(width: compactCardWidth, height: height + extra)
+    }
+
+    public static let expandedCardWidth: CGFloat = 344
+    /// Upper bound fits the dashboard with five or six usage platforms (three rows of cards).
+    public static let expandedCardHeightRange: ClosedRange<CGFloat> = 180...720
+
+    public static func clampedExpandedHeight(_ measured: CGFloat) -> CGFloat {
+        min(max(measured.rounded(.up), expandedCardHeightRange.lowerBound), expandedCardHeightRange.upperBound)
+    }
+    /// 6.5pt: the Music island's top edge; the 33pt pill is centered on the 23pt island row.
+    public static let primaryPillTopInset: CGFloat = 6.5
+
+    public static let secondaryTopInset: CGFloat = 6.5
+    public static let rightBubbleDiameter: CGFloat = 33
+    public static let rightBubbleMusicOffsetX: CGFloat = 89.0
+    public static let rightBubbleCameraOffsetX: CGFloat = 105.5
+    /// Right edge 7.5pt left of the system island (-67.25pt); kept narrow so the rounded left cap
+    /// stays inside the corner of the system's expanded card.
+    public static let leftCompactSize = CGSize(width: 58, height: 33)
+    public static let leftCompactOffsetX: CGFloat = -103.75
+
+    /// Cards drop from just under the system island when one is present. Centered, they start 2pt
+    /// from the screen edge: the system's cutout shape (layer 26, under our cards) swells up to
+    /// about 3pt from the edge when the pointer is over it, and a card starting lower lets that
+    /// swelling show above the card.
+    public static let centerCardTopInset: CGFloat = 2
+    public static let splitCardTopInset: CGFloat = 48
+    public static let expandedCardSize = CGSize(width: 344, height: 548)
+    public static let completionCardSize = CGSize(width: 336, height: 132)
+
+    public static func completionCardSize(
+        presentationStyle: IslandPresentationStyle,
+        safeAreaTop: CGFloat = 0
+    ) -> CGSize {
+        let extra = presentationStyle == .legacyNotch ? legacyNotchTopClearance(safeAreaTop: safeAreaTop) : 0
+        return CGSize(width: completionCardSize.width, height: completionCardSize.height + extra)
+    }
+
+    /// The outer `AppleNotchShape` shell already strokes the perimeter on classic-notch displays,
+    /// so the inset `MainDashboardView` skips its own rounded-rect border there to avoid nested frames.
+    public static func expandedInnerDrawsBorder(presentationStyle: IslandPresentationStyle) -> Bool {
+        presentationStyle != .legacyNotch
+    }
+
+    /// Extra clickable margin around the drawn collapsed shape (kept below `nativeIslandGap`).
+    public static let collapsedHitMargin: CGFloat = 2
+
+    /// Window level offset relative to mainMenu (24):
+    /// +3 (layer 27, above MenuBarAgent 26) when holding centerPrimary so touches over the camera cutout
+    /// reach our hit panel; +1 (layer 25, below MenuBarAgent 26) when beside a system island so an
+    /// expanded system card covers us and takes its own clicks/touches.
+    public static func collapsedHitLayerOffset(for slotMode: IslandSlotMode) -> Int {
+        slotMode == .centerPrimary ? 3 : 1
+    }
+
+    /// Whether an open card puts a full-screen invisible backdrop under itself. Never: the
+    /// backdrop used the click that closed the card, so that click never reached the window or
+    /// menu it was aimed at, and the app felt stuck. Clicks outside an open card are watched by the
+    /// click-outside monitors instead, which close the card and let the click through.
+    public static func shouldShowDismissBackdrop(for visualState: IslandVisualState) -> Bool {
+        false
+    }
+
+    public static func collapsedDrawnSize(
+        slotMode: IslandSlotMode,
+        primarySize: CGSize,
+        presentationStyle: IslandPresentationStyle = .floatingPill,
+        cutoutStyle: CutoutStyle = .dynamicIsland
+    ) -> CGSize {
+        if presentationStyle == .legacyNotch || (cutoutStyle == .none && presentationStyle == .floatingPill) {
+            return primarySize
+        }
+        switch slotMode {
+        case .centerPrimary:
+            return primarySize
+        case .rightSecondaryMusic, .rightSecondaryCamera:
+            return CGSize(width: rightBubbleDiameter, height: rightBubbleDiameter)
+        case .leftCompactPill:
+            return leftCompactSize
+        }
+    }
+
+    /// Horizontal center of the collapsed shape relative to the cutout center.
+    public static func collapsedOffsetX(
+        slotMode: IslandSlotMode,
+        primaryRightWing: CGFloat = DynamicIslandGeometry.primaryRightWing,
+        presentationStyle: IslandPresentationStyle = .floatingPill,
+        cutoutStyle: CutoutStyle = .dynamicIsland
+    ) -> CGFloat {
+        if presentationStyle == .legacyNotch || (cutoutStyle == .none && presentationStyle == .floatingPill) {
+            return 0
+        }
+        switch slotMode {
+        case .centerPrimary: return primaryOffsetX(rightWing: primaryRightWing)
+        case .rightSecondaryMusic: return rightBubbleMusicOffsetX
+        case .rightSecondaryCamera: return rightBubbleCameraOffsetX
+        case .leftCompactPill: return leftCompactOffsetX
+        }
+    }
+
+    public static func collapsedTopInset(
+        slotMode: IslandSlotMode,
+        presentationStyle: IslandPresentationStyle = .floatingPill,
+        cutoutStyle: CutoutStyle = .dynamicIsland
+    ) -> CGFloat {
+        if presentationStyle == .legacyNotch { return 0 }
+        if cutoutStyle == .none { return noCutoutTopInset }
+        return slotMode == .centerPrimary ? primaryPillTopInset : secondaryTopInset
+    }
+
+    public static func cardTopInset(
+        slotMode: IslandSlotMode,
+        presentationStyle: IslandPresentationStyle = .floatingPill
+    ) -> CGFloat {
+        if presentationStyle == .legacyNotch { return 0 }
+        return slotMode == .centerPrimary ? centerCardTopInset : splitCardTopInset
+    }
+
+    public var cutoutCenterX: CGFloat {
+        cutoutRect.midX
+    }
+
+    public var cutoutWidth: CGFloat {
+        cutoutRect.width
+    }
+
+    /// Size of the island's transparent canvas panel; large enough for the tallest card.
+    public static let fixedCanvasSize = CGSize(width: 440, height: 780)
+
+    /// Fixed transparent canvas rect used by the Dynamic Island NSPanel so it NEVER resizes during expand/collapse/split.
+    public func fixedCanvasRect(
+        width: CGFloat = DynamicIslandGeometry.fixedCanvasSize.width,
+        height: CGFloat = DynamicIslandGeometry.fixedCanvasSize.height,
+        topMargin: CGFloat = 0
+    ) -> CGRect {
+        let clampedX = min(
+            max(cutoutCenterX - width * 0.5, screenFrame.minX + 8),
+            screenFrame.maxX - width - 8
+        )
+        let y = screenFrame.maxY - topMargin - height
+        return CGRect(x: clampedX, y: y, width: width, height: height)
+    }
+
+    /// Active clickable/hoverable hit rect inside the fixed canvas (AppKit bottom-left origin coordinates).
+    /// The canvas top edge is the screen top edge, so top insets are measured from `panelSize.height`.
+    public static func activeHitRectInPanel(
+        presentationStyle: IslandPresentationStyle = .floatingPill,
+        cutoutStyle: CutoutStyle = .dynamicIsland,
+        visualState: IslandVisualState,
+        slotMode: IslandSlotMode,
+        panelSize: CGSize,
+        collapsedSize: CGSize = CGSize(width: 135, height: DynamicIslandGeometry.primaryPillHeight),
+        primaryRightWing: CGFloat = DynamicIslandGeometry.primaryRightWing,
+        expandedHeight: CGFloat = DynamicIslandGeometry.expandedCardSize.height,
+        compactSize: CGSize = DynamicIslandGeometry.compactCardSize(showTimer: true, showUsage: true),
+        completionSize: CGSize = DynamicIslandGeometry.completionCardSize
+    ) -> CGRect {
+        let midX = panelSize.width * 0.5
+        switch visualState {
+        case .expanded, .completionAlert, .compact:
+            let baseSize: CGSize
+            switch visualState {
+            case .expanded: baseSize = CGSize(width: expandedCardWidth, height: expandedHeight)
+            case .compact: baseSize = compactSize
+            default: baseSize = completionSize
+            }
+            let width = baseSize.width + (presentationStyle == .legacyNotch ? 24 : 0)
+            let top = cardTopInset(slotMode: slotMode, presentationStyle: presentationStyle)
+            return CGRect(
+                x: midX - width * 0.5,
+                y: panelSize.height - top - baseSize.height,
+                width: width,
+                height: baseSize.height
+            )
+        case .hidden:
+            if presentationStyle == .legacyNotch {
+                // A classic notch has no system island beside it, so the slot never matters: the
+                // hidden island always wakes from the notch. The rect stays inside the hardware
+                // notch's own footprint, so it never takes clicks meant for menu bar items.
+                let w = min(collapsedSize.width, legacyNotchMinCutoutWidth)
+                let h = collapsedSize.height
+                return CGRect(x: midX - w * 0.5, y: panelSize.height - h, width: w, height: h)
+            }
+            // Only wake from the center; never sit on top of a system island.
+            guard slotMode == .centerPrimary else { return .zero }
+            let w: CGFloat = 96
+            let h = primaryPillTopInset + primaryPillHeight
+            return CGRect(x: midX - w * 0.5, y: panelSize.height - h, width: w, height: h)
+        case .collapsed:
+            let drawn = collapsedDrawnSize(slotMode: slotMode, primarySize: collapsedSize, presentationStyle: presentationStyle, cutoutStyle: cutoutStyle)
+            let top = collapsedTopInset(slotMode: slotMode, presentationStyle: presentationStyle, cutoutStyle: cutoutStyle)
+            let m = collapsedHitMargin
+            let w = drawn.width + m * 2
+            // Reaches up to the screen edge so a pointer slammed to the top still hits. The classic
+            // notch is flush with the menu bar, so it gets no margin below: the hit area must not
+            // reach into the title bars of windows underneath.
+            let bottomMargin: CGFloat = presentationStyle == .legacyNotch ? 0 : m
+            let h = top + drawn.height + bottomMargin
+            return CGRect(
+                x: midX + collapsedOffsetX(slotMode: slotMode, primaryRightWing: primaryRightWing, presentationStyle: presentationStyle, cutoutStyle: cutoutStyle) - w * 0.5,
+                y: panelSize.height - h,
+                width: w,
+                height: h
+            )
+        }
+    }
+
+    public static func hoverKeepAliveRectInPanel(
+        presentationStyle: IslandPresentationStyle = .floatingPill,
+        cutoutStyle: CutoutStyle = .dynamicIsland,
+        visualState: IslandVisualState,
+        slotMode: IslandSlotMode,
+        panelSize: CGSize,
+        collapsedSize: CGSize = CGSize(width: 135, height: DynamicIslandGeometry.primaryPillHeight),
+        primaryRightWing: CGFloat = DynamicIslandGeometry.primaryRightWing,
+        expandedHeight: CGFloat = DynamicIslandGeometry.expandedCardSize.height,
+        compactSize: CGSize = DynamicIslandGeometry.compactCardSize(showTimer: true, showUsage: true),
+        completionSize: CGSize = DynamicIslandGeometry.completionCardSize,
+        margin: CGFloat = 12
+    ) -> CGRect {
+        let cardRect = activeHitRectInPanel(
+            presentationStyle: presentationStyle,
+            cutoutStyle: cutoutStyle,
+            visualState: visualState,
+            slotMode: slotMode,
+            panelSize: panelSize,
+            collapsedSize: collapsedSize,
+            primaryRightWing: primaryRightWing,
+            expandedHeight: expandedHeight,
+            compactSize: compactSize,
+            completionSize: completionSize
+        )
+        guard visualState.isCard else { return cardRect }
+
+        let triggerRect = activeHitRectInPanel(
+            presentationStyle: presentationStyle,
+            cutoutStyle: cutoutStyle,
+            visualState: .collapsed,
+            slotMode: slotMode,
+            panelSize: panelSize,
+            collapsedSize: collapsedSize,
+            primaryRightWing: primaryRightWing,
+            expandedHeight: expandedHeight,
+            compactSize: compactSize,
+            completionSize: completionSize
+        )
+        let combined = cardRect.union(triggerRect)
+        return CGRect(
+            x: combined.minX - margin,
+            y: combined.minY - margin,
+            width: combined.width + margin * 2,
+            height: panelSize.height - (combined.minY - margin)
+        )
+    }
+
+    /// Floating capsule pill frame in global AppKit coordinates (bottom-left origin).
+    /// Reserves `cutoutWidth` in the middle so nothing is drawn behind the physical camera pill.
+    public func collapsedIslandRect(
+        leftWingWidth: CGFloat = DynamicIslandGeometry.primaryLeftWing,
+        rightWingWidth: CGFloat = DynamicIslandGeometry.primaryRightWing,
+        islandHeight: CGFloat = DynamicIslandGeometry.primaryPillHeight,
+        topMargin: CGFloat = DynamicIslandGeometry.primaryPillTopInset
+    ) -> CGRect {
+        let totalWidth = cutoutWidth + leftWingWidth + rightWingWidth
+        let x = cutoutCenterX - cutoutWidth * 0.5 - leftWingWidth
+        let y = screenFrame.maxY - topMargin - islandHeight
+        return CGRect(x: x, y: y, width: totalWidth, height: islandHeight)
+    }
+
+    /// Picks the built-in display with hardware Dynamic Island / Notch first, falling back to main screen.
+    public static func preferredScreen(from screens: [NSScreen] = NSScreen.screens) -> NSScreen? {
+        if let cutoutScreen = screens.first(where: {
+            $0.safeAreaInsets.top > 0 && $0.auxiliaryTopLeftArea != nil && $0.auxiliaryTopRightArea != nil
+        }) {
+            return cutoutScreen
+        }
+        return NSScreen.main ?? screens.first
+    }
+}

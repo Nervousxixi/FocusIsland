@@ -1,0 +1,605 @@
+import AppKit
+import SwiftUI
+import Combine
+import FocusIslandCore
+
+/// Owns the windows that make up the top-of-screen island.
+///
+/// Window stack (all borderless, non-activating, on every Space, allowed over full-screen apps):
+/// - `panel`: a fixed 440×620 transparent canvas pinned to the top centre of the screen that draws
+///   the island and its cards in SwiftUI. While collapsed it ignores the mouse entirely, so it never
+///   blocks the menu bar or windows underneath.
+/// - `collapsedHitPanel`: a tiny invisible panel sized exactly to the collapsed pill / side bubble.
+///   It always accepts events, so the very first click or touchscreen tap lands without the panel
+///   having to become key or wait for `mouseMoved`. Its level follows the slot (see
+///   `DynamicIslandGeometry.collapsedHitLayerOffset`).
+/// - `dismissBackdropPanels`: full-screen, nearly transparent panels placed under an open card on
+///   every screen; any click outside the card collapses it.
+///
+/// Window levels are expressed relative to `NSWindow.Level.mainMenu` (24):
+/// 25 = beside a system island (below the system's island layer 26, so its expanded card wins),
+/// 27 = our own open cards and the centre slot (above layer 26, so touches over the cutout reach us).
+///
+/// The class is split across files by concern:
+/// - this file: stored state, window setup, state binding, geometry and hit-rect sync;
+/// - `+Input`: pointer / touch / hover handling and the dismissal monitors;
+/// - `+Transitions`: compact card, full dashboard, collapse, completion card, quick toggle;
+/// - `+ContextMenu`: the right-click / long-press menu.
+/// Stored properties are `internal` (not `private`) only so those extensions can reach them.
+@MainActor
+final class DynamicIslandPanelController: NSObject {
+    let timerStore: TimerStore
+    let themeManager: ThemeManager
+    let usageCoordinator: UsageCoordinator
+    let mediaMonitor: SystemMediaMonitor
+    let onOpenSettings: () -> Void
+    let onConnectPlatform: (AIPlatform) -> Void
+    let onOpenHistory: () -> Void
+
+    let islandVM = DynamicIslandViewModel()
+    var panel: NonActivatingPanel?
+    var collapsedHitPanel: NonActivatingPanel?
+    var dismissBackdropPanels: [NonActivatingPanel] = []
+
+    var hoverExpandWorkItem: DispatchWorkItem?
+    var globalMouseMonitor: Any?
+    var localMouseMonitor: Any?
+    var strayClickMonitorGlobal: Any?
+    var clickOutsideMonitor: Any?
+    var cardKeyMonitor: Any?
+    var cardScrollMonitor: Any?
+    var swipeUpAccumulated: CGFloat = 0
+    var completionDismissWorkItem: DispatchWorkItem?
+    /// A press on the collapsed island that has not been released yet: release = open the card,
+    /// hold = context menu (the touch-screen stand-in for a right-click).
+    var pendingPressWorkItem: DispatchWorkItem?
+    var pressReleaseMonitorGlobal: Any?
+    var pressReleaseMonitorLocal: Any?
+    var cardOutsideClickMonitorLocal: Any?
+    private var resignKeyObserver: NSObjectProtocol?
+    static let longPressSeconds: TimeInterval = 0.5
+
+    /// Where the event itself happened. A finger on the screen does not move the pointer, so
+    /// `NSEvent.mouseLocation` is wrong for touches.
+    nonisolated static func screenPoint(of event: NSEvent) -> CGPoint {
+        if let cg = event.cgEvent, let primary = NSScreen.screens.first {
+            let p = cg.location
+            return CGPoint(x: p.x, y: primary.frame.height - p.y)
+        }
+        return NSEvent.mouseLocation
+    }
+
+    var lastCollapsedAt: Date = .distantPast
+    var lastMenuClosedAt: Date = .distantPast
+    /// When hover-to-expand last closed a card by itself; a hover-enter right after it is ignored
+    /// so the closing animation cannot re-trigger an open.
+    var lastHoverCollapsedAt: Date = .distantPast
+
+    var lastExpandedAt: Date = .distantPast
+    private var screenObserver: NSObjectProtocol?
+    private var screenResyncWorkItem: DispatchWorkItem?
+    /// Pointer moves arrive far faster than they need handling; one update is queued at a time and
+    /// reads the pointer position when it runs.
+    var passThroughUpdateQueued = false
+    /// Frame of the island's screen as of the last geometry sync; lets the pointer monitor reject
+    /// moves far from the top edge without asking `NSScreen` on every event.
+    var cachedPreferredScreenFrame: CGRect = .zero
+    var lastMousePassThroughAt: Date = .distantPast
+    private var cancellables = Set<AnyCancellable>()
+
+    private let fixedCanvasSize = DynamicIslandGeometry.fixedCanvasSize
+
+    /// System MenuBarAgent draws the system islands at layer 26 above the menu bar (layer 24).
+    /// Collapsed we sit between the two, so an expanded system card covers us and takes its own
+    /// clicks. Our own cards go above it.
+    private let collapsedWindowLevel = NSWindow.Level(rawValue: NSWindow.Level.mainMenu.rawValue + 1)
+    let cardWindowLevel = NSWindow.Level(rawValue: NSWindow.Level.mainMenu.rawValue + 3)
+    /// A classic notch has no system island to yield to, so its drawn shape uses the top level
+    /// whatever the slot or slot override, the same as its hit panel (`syncCollapsedHitPanel`).
+    var currentCollapsedVisualLevel: NSWindow.Level {
+        if islandVM.presentationStyle == .legacyNotch { return cardWindowLevel }
+        return mediaMonitor.slotOverride == .forceCenter ? cardWindowLevel : collapsedWindowLevel
+    }
+    static let systemIslandOwnerName = "MenuBarAgent"
+    static let completionAutoDismissSeconds: TimeInterval = 20
+
+    init(
+        timerStore: TimerStore,
+        themeManager: ThemeManager,
+        usageCoordinator: UsageCoordinator,
+        mediaMonitor: SystemMediaMonitor,
+        onOpenSettings: @escaping () -> Void,
+        onConnectPlatform: @escaping (AIPlatform) -> Void,
+        onOpenHistory: @escaping () -> Void = {}
+    ) {
+        self.timerStore = timerStore
+        self.themeManager = themeManager
+        self.usageCoordinator = usageCoordinator
+        self.mediaMonitor = mediaMonitor
+        self.onOpenSettings = onOpenSettings
+        self.onConnectPlatform = onConnectPlatform
+        self.onOpenHistory = onOpenHistory
+        super.init()
+
+        setupFixedCanvasPanel()
+        bindState()
+        installMouseMonitors()
+        syncGeometryAndVisibility()
+    }
+
+    deinit {
+        let backdrops = dismissBackdropPanels
+        if !backdrops.isEmpty {
+            Task { @MainActor in
+                for p in backdrops { p.orderOut(nil) }
+            }
+        }
+        if let screenObserver { NotificationCenter.default.removeObserver(screenObserver) }
+        if let resignKeyObserver { NotificationCenter.default.removeObserver(resignKeyObserver) }
+        if let globalMouseMonitor { NSEvent.removeMonitor(globalMouseMonitor) }
+        if let localMouseMonitor { NSEvent.removeMonitor(localMouseMonitor) }
+        if let strayClickMonitorGlobal { NSEvent.removeMonitor(strayClickMonitorGlobal) }
+        if let pressReleaseMonitorGlobal { NSEvent.removeMonitor(pressReleaseMonitorGlobal) }
+        if let pressReleaseMonitorLocal { NSEvent.removeMonitor(pressReleaseMonitorLocal) }
+        if let cardOutsideClickMonitorLocal { NSEvent.removeMonitor(cardOutsideClickMonitorLocal) }
+        if let clickOutsideMonitor { NSEvent.removeMonitor(clickOutsideMonitor) }
+        if let cardKeyMonitor { NSEvent.removeMonitor(cardKeyMonitor) }
+        if let cardScrollMonitor { NSEvent.removeMonitor(cardScrollMonitor) }
+    }
+
+    private func setupFixedCanvasPanel() {
+        let p = NonActivatingPanel(
+            contentRect: NSRect(origin: .zero, size: fixedCanvasSize),
+            styleMask: [.nonactivatingPanel, .borderless, .fullSizeContentView],
+            backing: .buffered,
+            defer: false
+        )
+        p.isOpaque = false
+        p.backgroundColor = .clear
+        p.hasShadow = false
+        p.appearance = NSAppearance(named: .darkAqua)
+        p.level = currentCollapsedVisualLevel
+        p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
+        p.isMovableByWindowBackground = false
+        p.ignoresMouseEvents = true
+
+        let rootContainer = PassThroughIslandView(frame: NSRect(origin: .zero, size: fixedCanvasSize))
+        rootContainer.autoresizingMask = [.width, .height]
+        rootContainer.activeHitRectProvider = { [weak self] in
+            self?.currentHitRectInPanel() ?? .zero
+        }
+        rootContainer.isCollapsedProvider = { [weak self] in
+            self?.islandVM.state.isCard == false
+        }
+        rootContainer.onPrimaryClick = { [weak self] in
+            self?.openPreferredCard()
+        }
+        rootContainer.onContextMenu = { [weak self] in
+            self?.showContextMenu()
+        }
+        rootContainer.onQuickToggle = { [weak self] in
+            self?.quickTogglePlayPause()
+        }
+
+        let content = DynamicIslandContentView(
+            vm: islandVM,
+            timerStore: timerStore,
+            themeManager: themeManager,
+            usageCoordinator: usageCoordinator,
+            onTapCollapsed: { [weak self] in self?.expand() },
+            onCollapse: { [weak self] in self?.collapse() },
+            onDismissCompletion: { [weak self] in self?.timerStore.dismissCompletionInfo() },
+            onOpenSettings: { [weak self] in
+                self?.collapse()
+                self?.onOpenSettings()
+            },
+            onConnectPlatform: onConnectPlatform,
+            onOpenHistory: { [weak self] in
+                self?.collapse()
+                self?.onOpenHistory()
+            }
+        )
+        let host = FirstMouseHostingView(rootView: content)
+        host.frame = rootContainer.bounds
+        host.autoresizingMask = [.width, .height]
+        rootContainer.addSubview(host)
+
+        // The panel's content view (and its subview tree) is retained by the panel itself.
+        p.contentView = rootContainer
+        p.orderFrontRegardless()
+
+        self.panel = p
+
+        let hitPanel = NonActivatingPanel(
+            contentRect: NSRect(x: 0, y: 0, width: 133, height: 42),
+            styleMask: [.nonactivatingPanel, .borderless, .fullSizeContentView],
+            backing: .buffered,
+            defer: false
+        )
+        hitPanel.isOpaque = false
+        hitPanel.backgroundColor = .clear
+        hitPanel.hasShadow = false
+        hitPanel.level = cardWindowLevel
+        hitPanel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
+        hitPanel.isMovableByWindowBackground = false
+        hitPanel.ignoresMouseEvents = false
+
+        let hitView = CollapsedHitView(frame: hitPanel.contentView?.bounds ?? .zero)
+        hitView.autoresizingMask = [.width, .height]
+        hitView.onPressDown = { [weak self] point, isOption in
+            guard let self, !self.islandVM.state.isCard, self.themeManager.surfaces.showDynamicIsland else { return }
+            if isOption {
+                self.quickTogglePlayPause()
+            } else {
+                self.beginPress(at: point)
+            }
+        }
+        hitView.onPressUp = { [weak self] point in
+            self?.endPress(at: point)
+        }
+        hitView.onRightClick = { [weak self] point in
+            guard let self, !self.islandVM.state.isCard, self.themeManager.surfaces.showDynamicIsland else { return }
+            self.showContextMenu(at: point)
+        }
+        hitPanel.contentView = hitView
+        self.collapsedHitPanel = hitPanel
+
+        resignKeyObserver = NotificationCenter.default.addObserver(
+            forName: NSWindow.didResignKeyNotification,
+            object: p,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                let isDismissible = (self.islandVM.state == .compact || self.islandVM.state == .expanded)
+                guard isDismissible,
+                      Date().timeIntervalSince(self.lastExpandedAt) > 0.22,
+                      !self.hasOpenAuxiliaryPopoverOrMenu() else {
+                    return
+                }
+                self.collapse()
+            }
+        }
+    }
+
+    private func bindState() {
+        // The collapsed state only depends on whether a session is active (`desiredCollapsedState`).
+        // `elapsedSeconds` changes four times a second while the timer runs; reacting to every
+        // tick re-ordered the hit panel to the front four times a second for nothing. The island's
+        // own SwiftUI content observes `timerStore` directly and is unaffected.
+        Publishers.CombineLatest(timerStore.$isRunning, timerStore.$elapsedSeconds)
+            .map { isRunning, elapsed in TimerStore.hasActiveSession(isRunning: isRunning, elapsedSeconds: elapsed) }
+            .removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                guard let self else { return }
+                if !self.islandVM.state.isCard {
+                    let desired = self.desiredCollapsedState()
+                    if self.islandVM.state != desired { self.islandVM.state = desired }
+                    self.syncCollapsedHitPanel()
+                }
+            }
+            .store(in: &cancellables)
+
+        themeManager.$surfaces
+            .removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                self?.syncGeometryAndVisibility()
+            }
+            .store(in: &cancellables)
+
+        timerStore.$activeCompletionInfo
+            .removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] info in
+                guard let self else { return }
+                if info != nil {
+                    self.presentCompletionAlert()
+                } else if self.islandVM.state == .completionAlert {
+                    self.collapse()
+                }
+            }
+            .store(in: &cancellables)
+
+        mediaMonitor.$resolvedSlotMode
+            .receive(on: RunLoop.main)
+            .sink { [weak self] mode in
+                guard let self else { return }
+                if self.islandVM.slotMode != mode {
+                    withAnimation(.spring(duration: 0.50, bounce: 0.14)) {
+                        self.islandVM.slotMode = mode
+                    }
+                    self.syncCollapsedHitPanel()
+                    self.updateMousePassThrough()
+                }
+            }
+            .store(in: &cancellables)
+
+        mediaMonitor.$slotOverride
+            .removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                guard let self, !self.islandVM.state.isCard else { return }
+                self.panel?.level = self.currentCollapsedVisualLevel
+                self.syncCollapsedHitPanel()
+            }
+            .store(in: &cancellables)
+
+        screenObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.didChangeScreenParametersNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.handleScreenParametersChanged()
+            }
+        }
+    }
+
+    /// Display plugged / unplugged or resolution changed. `NSScreen` values can still be settling
+    /// when the notification arrives, so geometry is applied now and once more shortly after;
+    /// otherwise the canvas, the collapsed hit panel or the dismiss backdrops can stay on the old
+    /// layout until something else triggers a sync.
+    private func handleScreenParametersChanged() {
+        syncGeometryAndVisibility()
+        screenResyncWorkItem?.cancel()
+        let item = DispatchWorkItem { [weak self] in
+            self?.syncGeometryAndVisibility()
+        }
+        screenResyncWorkItem = item
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6, execute: item)
+    }
+
+    func desiredCollapsedState() -> IslandVisualState {
+        guard themeManager.surfaces.showDynamicIsland else { return .hidden }
+        // "Hide when idle" is about the timer; with the timer off or single entry point it stays visible.
+        if themeManager.surfaces.effectiveHideIslandWhenIdle && !timerStore.hasActiveSession {
+            return .hidden
+        }
+        return .collapsed
+    }
+
+    private func syncGeometryAndVisibility() {
+        guard let panel else { return }
+        let surfaces = themeManager.surfaces
+        timerStore.islandPresentsCompletion = surfaces.showDynamicIsland && surfaces.expandIslandOnCompletion
+        if !surfaces.showTimerModule && timerStore.isRunning {
+            timerStore.pause()
+        }
+        // A completion card still up when the timer module, the island or the completion card
+        // setting goes off is put away: it would offer "Start next phase" for a timer that is no
+        // longer there, linger after being turned off, or stay pending with no island to show it.
+        // The `$activeCompletionInfo` sink collapses a card that is still showing.
+        if !surfaces.keepsCompletionCard && timerStore.activeCompletionInfo != nil {
+            timerStore.dismissCompletionInfo()
+        }
+        let usageOnly = surfaces.isUsageOnly
+        let rightWing = DynamicIslandGeometry.primaryRightWing(usageOnly: usageOnly)
+        if islandVM.usageOnly != usageOnly { islandVM.usageOnly = usageOnly }
+        if islandVM.primaryRightWing != rightWing { islandVM.primaryRightWing = rightWing }
+        if !surfaces.showDynamicIsland {
+            // Turned off while a card was open: drop the card and its dismissal monitors too, so no
+            // click monitor outlives the island and the card does not reappear on re-enable.
+            if islandVM.state.isCard {
+                hoverExpandWorkItem?.cancel()
+                completionDismissWorkItem?.cancel()
+                pendingPressWorkItem?.cancel()
+                pendingPressWorkItem = nil
+                removeClickOutsideMonitor()
+                removeCardDismissMonitors()
+                islandVM.state = .hidden
+            }
+            collapsedHitPanel?.orderOut(nil)
+            syncDismissBackdrop()
+            panel.orderOut(nil)
+            return
+        }
+        guard let screen = DynamicIslandGeometry.preferredScreen() else { return }
+        cachedPreferredScreenFrame = screen.frame
+        let geo = DynamicIslandGeometry(screen: screen)
+        let presentationStyle = geo.effectivePresentationStyle(override: surfaces.hardwareStyleOverride)
+        // Every `@Published` write below re-renders the whole island, equal value or not; this runs
+        // on each settings change (language, hotkeys, …), so only real changes are written.
+        if islandVM.presentationStyle != presentationStyle { islandVM.presentationStyle = presentationStyle }
+        if islandVM.cutoutStyle != geo.cutoutStyle { islandVM.cutoutStyle = geo.cutoutStyle }
+        if islandVM.cutoutWidth != geo.cutoutWidth { islandVM.cutoutWidth = geo.cutoutWidth }
+        if islandVM.safeAreaTop != geo.safeAreaTop { islandVM.safeAreaTop = geo.safeAreaTop }
+        let compactSize = DynamicIslandGeometry.compactCardSize(
+            showTimer: surfaces.showTimerModule,
+            showUsage: surfaces.showUsageModule,
+            presentationStyle: presentationStyle,
+            safeAreaTop: geo.safeAreaTop
+        )
+        if islandVM.compactSize != compactSize { islandVM.compactSize = compactSize }
+        let completionSize = DynamicIslandGeometry.completionCardSize(
+            presentationStyle: presentationStyle,
+            safeAreaTop: geo.safeAreaTop
+        )
+        if islandVM.completionSize != completionSize { islandVM.completionSize = completionSize }
+        let collapsedSize = geo.collapsedPrimarySize(presentationStyle: presentationStyle, usageOnly: usageOnly)
+        if islandVM.collapsedSize != collapsedSize { islandVM.collapsedSize = collapsedSize }
+
+        let canvasRect = geo.fixedCanvasRect(width: fixedCanvasSize.width, height: fixedCanvasSize.height, topMargin: 0)
+        if panel.frame != canvasRect {
+            panel.setFrame(canvasRect, display: true)
+        }
+        panel.orderFrontRegardless()
+
+        if !islandVM.state.isCard {
+            let desired = desiredCollapsedState()
+            if islandVM.state != desired { islandVM.state = desired }
+            panel.level = currentCollapsedVisualLevel
+        }
+        syncCollapsedHitPanel()
+        syncDismissBackdrop()
+        updateMousePassThrough()
+    }
+
+    func syncDismissBackdrop() {
+        guard let panel,
+              themeManager.surfaces.showDynamicIsland,
+              DynamicIslandGeometry.shouldShowDismissBackdrop(for: islandVM.state) else {
+            if !dismissBackdropPanels.isEmpty {
+                for p in dismissBackdropPanels {
+                    p.orderOut(nil)
+                }
+                dismissBackdropPanels.removeAll()
+            }
+            return
+        }
+
+        let screens = NSScreen.screens
+        if dismissBackdropPanels.count != screens.count {
+            for p in dismissBackdropPanels { p.orderOut(nil) }
+            dismissBackdropPanels = screens.map { screen in
+                let p = NonActivatingPanel(
+                    contentRect: screen.frame,
+                    styleMask: [.nonactivatingPanel, .borderless, .fullSizeContentView],
+                    backing: .buffered,
+                    defer: false
+                )
+                p.isOpaque = false
+                p.backgroundColor = .clear
+                p.hasShadow = false
+                p.level = cardWindowLevel
+                p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
+                p.isMovableByWindowBackground = false
+                p.ignoresMouseEvents = false
+
+                let view = DismissBackdropView(frame: NSRect(origin: .zero, size: screen.frame.size))
+                view.autoresizingMask = [.width, .height]
+                view.onDismissTap = { [weak self] in
+                    self?.handleBackdropDismissTap()
+                }
+                p.contentView = view
+                return p
+            }
+        }
+
+        for (index, screen) in screens.enumerated() {
+            let backdrop = dismissBackdropPanels[index]
+            if backdrop.frame != screen.frame {
+                backdrop.setFrame(screen.frame, display: false)
+            }
+            backdrop.level = cardWindowLevel
+            backdrop.ignoresMouseEvents = false
+            backdrop.order(.below, relativeTo: panel.windowNumber)
+        }
+    }
+
+    private func handleBackdropDismissTap() {
+        guard Date().timeIntervalSince(lastExpandedAt) > 0.16 else { return }
+        let popups = NSApp.windows.filter { win in
+            guard win !== panel,
+                  win !== collapsedHitPanel,
+                  !dismissBackdropPanels.contains(where: { $0 === win }),
+                  win.isVisible else {
+                return false
+            }
+            let cls = win.className
+            return cls.contains("Popover") || cls.contains("Menu") || cls.contains("Sheet")
+                || win is NSColorPanel || cls.contains("ColorPanel")
+        }
+        if !popups.isEmpty {
+            for pop in popups { pop.close() }
+            return
+        }
+        collapse()
+    }
+
+    /// Keeps the invisible collapsed hit panel exactly over the drawn pill/bubble, at the right
+    /// level, and hides it whenever a card is open or the island is off (the canvas then handles
+    /// clicks itself). The classic-notch style always uses the top level (+3) because there is no
+    /// system island to yield to there.
+    func syncCollapsedHitPanel() {
+        guard let hitPanel = collapsedHitPanel else { return }
+        guard themeManager.surfaces.showDynamicIsland, !islandVM.state.isCard else {
+            hitPanel.orderOut(nil)
+            return
+        }
+        let hitScreen = currentHitRectInScreen()
+        guard !hitScreen.isEmpty else {
+            hitPanel.orderOut(nil)
+            return
+        }
+        let offset = (islandVM.presentationStyle == .legacyNotch)
+            ? 3
+            : DynamicIslandGeometry.collapsedHitLayerOffset(for: islandVM.slotMode)
+        let targetLevel = NSWindow.Level(rawValue: NSWindow.Level.mainMenu.rawValue + offset)
+        if hitPanel.level != targetLevel {
+            hitPanel.level = targetLevel
+        }
+        if hitPanel.frame != hitScreen {
+            hitPanel.setFrame(hitScreen, display: false)
+        }
+        hitPanel.ignoresMouseEvents = false
+        hitPanel.orderFrontRegardless()
+    }
+
+    private func currentHitRectInPanel() -> CGRect {
+        DynamicIslandGeometry.activeHitRectInPanel(
+            presentationStyle: islandVM.presentationStyle,
+            cutoutStyle: islandVM.cutoutStyle,
+            visualState: islandVM.state,
+            slotMode: islandVM.slotMode,
+            panelSize: fixedCanvasSize,
+            collapsedSize: islandVM.collapsedSize,
+            primaryRightWing: islandVM.primaryRightWing,
+            expandedHeight: islandVM.expandedHeight,
+            compactSize: islandVM.compactSize,
+            completionSize: islandVM.completionSize
+        )
+    }
+
+    func currentHitRectInScreen() -> CGRect {
+        guard let panel else { return .zero }
+        let local = currentHitRectInPanel()
+        return CGRect(
+            x: panel.frame.minX + local.minX,
+            y: panel.frame.minY + local.minY,
+            width: local.width,
+            height: local.height
+        )
+    }
+
+    /// Card + collapsed trigger + the bridge between them, in screen coordinates. While a card is
+    /// open the pointer counts as "still hovering" anywhere in here.
+    func currentHoverKeepAliveRectInScreen() -> CGRect {
+        guard let panel else { return .zero }
+        let local = DynamicIslandGeometry.hoverKeepAliveRectInPanel(
+            presentationStyle: islandVM.presentationStyle,
+            cutoutStyle: islandVM.cutoutStyle,
+            visualState: islandVM.state,
+            slotMode: islandVM.slotMode,
+            panelSize: fixedCanvasSize,
+            collapsedSize: islandVM.collapsedSize,
+            primaryRightWing: islandVM.primaryRightWing,
+            expandedHeight: islandVM.expandedHeight,
+            compactSize: islandVM.compactSize,
+            completionSize: islandVM.completionSize
+        )
+        return CGRect(
+            x: panel.frame.minX + local.minX,
+            y: panel.frame.minY + local.minY,
+            width: local.width,
+            height: local.height
+        )
+    }
+
+    func hasOpenAuxiliaryPopoverOrMenu(at point: CGPoint? = nil) -> Bool {
+        NSApp.windows.contains { win in
+            guard win !== panel,
+                  win !== collapsedHitPanel,
+                  !dismissBackdropPanels.contains(where: { $0 === win }),
+                  win.isVisible else { return false }
+            let cls = win.className
+            // A color panel counts too: picking a color must never collapse the island.
+            let isPopup = cls.contains("Popover") || cls.contains("Menu") || cls.contains("Sheet")
+                || win is NSColorPanel || cls.contains("ColorPanel")
+            guard isPopup else { return false }
+            if let point { return win.frame.contains(point) }
+            return true
+        }
+    }
+}

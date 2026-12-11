@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" width="1280" height="520" role="img" aria-labelledby="t d">
+  <title id="t">FocusIsland</title>
+  <desc id="d">A black pill in the Mac notch with a thin blue progress line running around it, above the words FocusIsland: a study timer and AI usage monitor that lives in your notch.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="70%">
+      <stop offset="0" stop-color="#5b6cff" stop-opacity="0.28"/>
+      <stop offset="0.45" stop-color="#7c4dff" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#b9c2ff"/>
+    </linearGradient>
+    <style>
+      .progress { stroke-dasharray: 560; stroke-dashoffset: 560; animation: run 9s cubic-bezier(.45,0,.2,1) infinite; }
+      .dot { stroke-dasharray: 44; stroke-dashoffset: 44; animation: dot 9s cubic-bezier(.45,0,.2,1) infinite; }
+      .breathe { animation: breathe 9s ease-in-out infinite; transform-origin: 640px 46px; }
+      @keyframes run { 0% { stroke-dashoffset: 560; opacity: 0; } 6% { opacity: 1; } 82% { stroke-dashoffset: 0; opacity: 1; } 94%,100% { stroke-dashoffset: 0; opacity: 0; } }
+      @keyframes dot { 0% { stroke-dashoffset: 44; } 82%,100% { stroke-dashoffset: 0; } }
+      @keyframes breathe { 0%,100% { transform: scale(1); } 88% { transform: scale(1); } 91% { transform: scale(1.035); } 94% { transform: scale(1); } }
+      @media (prefers-reduced-motion: reduce) { .progress, .dot, .breathe { animation: none; stroke-dashoffset: 180; opacity: 1; } .dot { stroke-dashoffset: 14; } }
+      text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+  <rect width="1280" height="520" fill="#000"/>
+  <rect width="1280" height="520" fill="url(#glow)"/>
+  <!-- menu bar -->
+  <rect x="0" y="0" width="1280" height="44" fill="#0b0b0d"/>
+  <g fill="#5d5d66">
+    <rect x="28" y="18" width="10" height="9" rx="2"/>
+    <rect x="58" y="19" width="44" height="7" rx="3.5"/>
+    <rect x="118" y="19" width="30" height="7" rx="3.5"/>
+    <rect x="164" y="19" width="36" height="7" rx="3.5"/>
+    <rect x="1082" y="18" width="14" height="9" rx="2"/>
+    <rect x="1112" y="18" width="14" height="9" rx="2"/>
+    <rect x="1142" y="19" width="56" height="7" rx="3.5"/>
+    <rect x="1214" y="18" width="38" height="9" rx="3"/>
+  </g>
+  <!-- island -->
+  <g class="breathe">
+    <path d="M640.5 26.25 H690.5 A19.25 19.25 0 0 1 690.5 64.75 H590.5 A19.25 19.25 0 0 1 590.5 26.25 Z" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+    <path d="M640.5 26.25 H690.5 A19.25 19.25 0 0 1 690.5 64.75 H590.5 A19.25 19.25 0 0 1 590.5 26.25 Z" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" pathLength="560" class="progress"/>
+    <rect x="574" y="29" width="133" height="33" rx="16.5" fill="#000"/>
+    <circle cx="595" cy="45.5" r="6.5" fill="none" stroke="#3b82f6" stroke-opacity="0.35" stroke-width="2.2"/>
+    <circle cx="595" cy="45.5" r="6.5" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" pathLength="44" class="dot" transform="rotate(-90 595 45.5)"/>
+    <text x="694" y="50" fill="#fff" font-size="13" font-weight="600" text-anchor="end">24:13</text>
+  </g>
+  <!-- words -->
+  <text x="640" y="300" text-anchor="middle" font-size="92" font-weight="700" letter-spacing="-3" fill="url(#word)">FocusIsland</text>
+  <text x="640" y="358" text-anchor="middle" font-size="26" font-weight="500" fill="#a1a1aa">A study timer and AI usage monitor that lives in your Mac’s notch.</text>
+  <text x="640" y="420" text-anchor="middle" font-size="17" fill="#6b6b75">Native Swift · No dependencies · No telemetry · macOS 14+</text>
+</svg>
