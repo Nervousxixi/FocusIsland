@@ -109,7 +109,7 @@ Modules (study timer, AI usage) and desktop entry points (island, menu bar, edge
 
 ## Download
 
-1. Download `Tokenisle-<version>-macOS.zip` from [Releases](https://github.com/nervousxixi/Tokenisle/releases/latest), unzip it and drag **Tokenisle.app** into **Applications**.
+1. Download `Tokenisle-<version>-macOS.zip` (or the always-latest [Tokenisle-macOS.zip](https://github.com/Nervousxixi/Tokenisle/releases/latest/download/Tokenisle-macOS.zip)) from [Releases](https://github.com/nervousxixi/Tokenisle/releases/latest), unzip it and drag **Tokenisle.app** into **Applications**.
 2. The app is not notarized by Apple (it has an ad-hoc signature only), so the first time macOS says it can't check it for malicious software. Click **Done**.
 3. Open **System Settings › Privacy & Security**, scroll to **Security**, click **Open Anyway** next to "Tokenisle was blocked", and confirm with your password. After that it opens normally.
    - On macOS 14 you can instead Control-click the app in Finder, choose **Open**, then **Open**.

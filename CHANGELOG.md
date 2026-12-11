@@ -5,6 +5,14 @@ All notable changes to Tokenisle (called FocusIsland up to 1.0.0) will be docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-11
+### Added
+- **Update check** (no extra framework): at launch and then at most once every 24 hours the app asks GitHub for the latest release. When it is newer than the running version, the menu bar's right-click menu shows **Update available: vX.Y.Z** (「有新版本 vX.Y.Z」), which opens the release page. There is also a manual **Check for Updates…** (「检查更新…」) item that says when you are up to date, and a switch in Settings › General, **Automatically check for updates** (on by default). The request carries only a User-Agent with the app version; network or rate-limit errors are silent. `TOKENISLE_UPDATE_CHECK=0` turns the automatic check off; `TOKENISLE_UPDATE_FAKE_VERSION=1.0.0` pretends to run that version (to see the update state).
+- `scripts/package_release.sh` builds both `Tokenisle-<version>-macOS.zip` and a stable-named `Tokenisle-macOS.zip` plus checksums.
+
+### Changed
+- Website: the Download button on a Mac now points at `releases/latest/download/Tokenisle-macOS.zip`, so it always gets the newest release without editing the page.
+
 ## [1.1.0] - 2026-12-11
 ### Changed
 - **Renamed from FocusIsland to Tokenisle** (English name only; the Chinese name 专注岛 / 專注島 is unchanged). Bundle id is now `io.github.nervousxixi.Tokenisle`, the app is `Tokenisle.app`, the release zip is `Tokenisle-1.1.0-macOS.zip`, and the Swift package, targets and modules are `Tokenisle*`. The English feature name "Focus Island" is now simply "Tokenisle" in Settings, the menu bar, onboarding, feature previews, the website, the READMEs and the issue templates. The GitHub repository moved to `Nervousxixi/Tokenisle`; the old URL redirects.

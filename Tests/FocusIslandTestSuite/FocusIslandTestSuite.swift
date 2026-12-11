@@ -20,6 +20,7 @@ public enum TokenisleTestSuite {
         TokenisleTestRunner.runCoverageGapTests(harness)
         TokenisleTestRunner.runTokenLedgerTests(harness)
         TokenisleTestRunner.runRenameMigrationTests(harness)
+        TokenisleTestRunner.runUpdateCheckTests(harness)
         return TestRunResult(passed: harness.passed, failed: harness.failed, failures: harness.failures)
     }
 }

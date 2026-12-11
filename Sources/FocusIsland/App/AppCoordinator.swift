@@ -14,6 +14,8 @@ final class AppCoordinator {
     let tokenLedgerStore = TokenLedgerStore()
     let mediaMonitor = SystemMediaMonitor()
     let powerMonitor = PowerMonitor()
+    let updateChecker = UpdateChecker()
+    private var updateTimer: Timer?
 
     private var menuBarController: MenuBarController?
     private var dynamicIslandController: DynamicIslandPanelController?
@@ -45,10 +47,12 @@ final class AppCoordinator {
             themeManager: themeManager,
             usageCoordinator: usageCoordinator,
             mediaMonitor: mediaMonitor,
+            updateChecker: updateChecker,
             onOpenSettings: { [weak self] in self?.openSettings() },
             onConnectPlatform: { [weak self] platform in self?.connectPlatform(platform) },
             onOpenHistory: { [weak self] in self?.openHistory() }
         )
+        startUpdateChecks()
 
         dynamicIslandController = DynamicIslandPanelController(
             timerStore: timerStore,
@@ -161,7 +165,21 @@ final class AppCoordinator {
     }
 
     /// App is quitting: pause/save in-progress timer, stop child processes and system-wide hooks.
+    /// Update check at launch, then re-evaluated hourly; the 24 h throttle lives in UpdateChecker.
+    private func startUpdateChecks() {
+        let run: @MainActor () -> Void = { [weak self] in
+            guard let self else { return }
+            Task { await self.updateChecker.checkIfDue(enabled: self.themeManager.surfaces.autoCheckForUpdates) }
+        }
+        run()
+        updateTimer = Timer.scheduledTimer(withTimeInterval: 3600, repeats: true) { _ in
+            MainActor.assumeIsolated { run() }
+        }
+    }
+
     func shutdown() {
+        updateTimer?.invalidate()
+        updateTimer = nil
         timerStore.prepareForTermination()
         // Settings saves are debounced onto a background queue; write anything still pending now.
         themeManager.flushPendingSaves()

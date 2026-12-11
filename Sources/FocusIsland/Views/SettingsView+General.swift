@@ -399,6 +399,10 @@ struct GeneralSettingsPage: View, SettingsPageSupport {
                         .controlSize(.small)
                     }
                 }
+                Toggle(t("自动检查更新", "Automatically check for updates"), isOn: $themeManager.surfaces.autoCheckForUpdates)
+                Text(t("启动时检查，之后最多每天一次，只向 GitHub 询问最新版本，不发送任何个人信息。", "Asks GitHub for a newer version at launch and at most once a day. Nothing about you is sent."))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 HStack {
                     Text(t("新手引导", "Welcome Guide"))
                     Spacer()

@@ -35,6 +35,15 @@ public enum L10nCatalog {
     }
 
     private static func translatePattern(_ en: String, to lang: ResolvedLanguage) -> String? {
+        if en.hasPrefix("Update available: v") {
+            let v = String(en.dropFirst("Update available: v".count))
+            return Translations(
+                ja: "新しいバージョン v\(v) があります",
+                fr: "Mise à jour disponible : v\(v)",
+                es: "Actualización disponible: v\(v)",
+                ko: "새 버전 v\(v) 사용 가능"
+            ).text(for: lang)
+        }
         if en.hasPrefix("Resets in ") {
             let d = String(en.dropFirst("Resets in ".count))
             return Translations(
@@ -355,6 +364,12 @@ public enum L10nCatalog {
         "It’s the black pill around the camera at the top. Click once for the compact card, then click ⌄ for the full dashboard.": Translations(ja: "画面上部のカメラ周囲の黒いピルです。1回クリックでミニカード、⌄ でフルパネルを開きます。", fr: "C’est la pilule noire autour de la caméra. Un clic ouvre la mini-carte, ⌄ ouvre le panneau complet.", es: "Es la píldora negra junto a la cámara. Un clic abre la tarjeta compacta y ⌄ el panel completo.", ko: "상단 카메라 주변의 검은 알약입니다. 한 번 클릭하면 미니 카드, ⌄를 누르면 전체 패널이 열립니다."),
         "Language": Translations(ja: "言語", fr: "Langue", es: "Idioma", ko: "언어"),
         "Later": Translations(ja: "後で", fr: "Plus tard", es: "Más tarde", ko: "나중에"),
+        "Check for Updates…": Translations(ja: "アップデートを確認…", fr: "Rechercher des mises à jour…", es: "Buscar actualizaciones…", ko: "업데이트 확인…"),
+        "Automatically check for updates": Translations(ja: "アップデートを自動で確認", fr: "Rechercher les mises à jour automatiquement", es: "Buscar actualizaciones automáticamente", ko: "업데이트 자동 확인"),
+        "Asks GitHub for a newer version at launch and at most once a day. Nothing about you is sent.": Translations(ja: "起動時に、その後は1日1回までGitHubで新しいバージョンを確認します。個人情報は送信されません。", fr: "Interroge GitHub au lancement, puis au plus une fois par jour. Aucune donnée personnelle n’est envoyée.", es: "Consulta GitHub al abrir y como máximo una vez al día. No se envía ningún dato personal.", ko: "실행할 때와 하루에 최대 한 번 GitHub에서 새 버전을 확인합니다. 개인 정보는 전송되지 않습니다."),
+        "You’re up to date.": Translations(ja: "最新バージョンです。", fr: "Vous êtes à jour.", es: "Estás al día.", ko: "최신 버전입니다."),
+        "Couldn’t check for updates. Try again later.": Translations(ja: "アップデートを確認できませんでした。後でもう一度お試しください。", fr: "Impossible de rechercher les mises à jour. Réessayez plus tard.", es: "No se pudo buscar actualizaciones. Inténtalo más tarde.", ko: "업데이트를 확인할 수 없습니다. 나중에 다시 시도하세요."),
+        "Open Release Page": Translations(ja: "リリースページを開く", fr: "Ouvrir la page de la version", es: "Abrir la página de la versión", ko: "릴리스 페이지 열기"),
         "Launch at Login": Translations(ja: "ログイン時に起動", fr: "Lancer à l’ouverture", es: "Abrir al iniciar sesión", ko: "로그인 시 자동 실행"),
         "Left Edge": Translations(ja: "画面左端", fr: "Bord gauche", es: "Borde izquierdo", ko: "화면 왼쪽"),
         "Light": Translations(ja: "ライト", fr: "Clair", es: "Claro", ko: "라이트"),

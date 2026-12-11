@@ -68,7 +68,7 @@
 
 ## 下載
 
-1. 在 [Releases](https://github.com/nervousxixi/Tokenisle/releases/latest) 下載 `Tokenisle-<版本>-macOS.zip`，解壓縮後把 **Tokenisle.app** 拖進「應用程式」。
+1. 在 [Releases](https://github.com/nervousxixi/Tokenisle/releases/latest) 下載 `Tokenisle-<版本>-macOS.zip`（或永遠指向最新版的 [Tokenisle-macOS.zip](https://github.com/nervousxixi/Tokenisle/releases/latest/download/Tokenisle-macOS.zip)），解壓縮後把 **Tokenisle.app** 拖進「應用程式」。
 2. 這個 App 沒有經過 Apple 公證（只有臨時簽名），第一次打開時 macOS 會說無法檢查它是否含有惡意軟體，按「完成」。
 3. 打開「系統設定 › 隱私權與安全性」，捲到「安全性」，在「已阻擋 Tokenisle」旁按「強制打開」，輸入密碼確認。之後就能正常打開。
    - macOS 14 也可以在 Finder 裡按住 Control 點 App，選「打開」，再按「打開」。

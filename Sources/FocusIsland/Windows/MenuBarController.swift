@@ -11,6 +11,7 @@ final class MenuBarController: NSObject {
     private let themeManager: ThemeManager
     private let usageCoordinator: UsageCoordinator
     private let mediaMonitor: SystemMediaMonitor
+    private let updateChecker: UpdateChecker
     private let onOpenSettings: () -> Void
     private let onConnectPlatform: (AIPlatform) -> Void
     private let onOpenHistory: () -> Void
@@ -24,6 +25,7 @@ final class MenuBarController: NSObject {
         themeManager: ThemeManager,
         usageCoordinator: UsageCoordinator,
         mediaMonitor: SystemMediaMonitor,
+        updateChecker: UpdateChecker,
         onOpenSettings: @escaping () -> Void,
         onConnectPlatform: @escaping (AIPlatform) -> Void,
         onOpenHistory: @escaping () -> Void = {}
@@ -32,6 +34,7 @@ final class MenuBarController: NSObject {
         self.themeManager = themeManager
         self.usageCoordinator = usageCoordinator
         self.mediaMonitor = mediaMonitor
+        self.updateChecker = updateChecker
         self.onOpenSettings = onOpenSettings
         self.onConnectPlatform = onConnectPlatform
         self.onOpenHistory = onOpenHistory
@@ -245,6 +248,16 @@ final class MenuBarController: NSObject {
 
         let surfaces = themeManager.surfaces
         let menu = NSMenu()
+        if let update = updateChecker.available {
+            let item = menu.addItem(
+                withTitle: t("有新版本 v\(update.version)", "Update available: v\(update.version)"),
+                action: #selector(menuOpenUpdatePage),
+                keyEquivalent: ""
+            )
+            item.target = self
+            item.image = NSImage(systemSymbolName: "arrow.down.circle.fill", accessibilityDescription: nil)
+            menu.addItem(.separator())
+        }
         menu.addItem(withTitle: t("打开主面板", "Open Dashboard"), action: #selector(menuOpenPopover), keyEquivalent: "")
             .target = self
         if surfaces.menuBarShowsUsageRefresh {
@@ -268,6 +281,8 @@ final class MenuBarController: NSObject {
 
         menu.addItem(withTitle: t("设置...", "Settings…"), action: #selector(menuOpenSettings), keyEquivalent: ",")
             .target = self
+        menu.addItem(withTitle: t("检查更新…", "Check for Updates…"), action: #selector(menuCheckForUpdates), keyEquivalent: "")
+            .target = self
         menu.addItem(.separator())
         menu.addItem(withTitle: t("退出 Tokenisle", "Quit Tokenisle"), action: #selector(menuQuitApp), keyEquivalent: "q")
             .target = self
@@ -275,6 +290,38 @@ final class MenuBarController: NSObject {
         item.menu = menu
         button.performClick(nil)
         item.menu = nil
+    }
+
+    @objc private func menuOpenUpdatePage() {
+        guard let update = updateChecker.available else { return }
+        NSWorkspace.shared.open(update.url)
+    }
+
+    @objc private func menuCheckForUpdates() {
+        Task { @MainActor in
+            let lang = themeManager.resolvedLanguage
+            func t(_ zh: String, _ english: String) -> String { L10n.t(zh, english, language: lang) }
+            let result = await updateChecker.checkNow()
+            let alert = NSAlert()
+            switch result {
+            case .updateAvailable(let info):
+                alert.messageText = t("有新版本 v\(info.version)", "Update available: v\(info.version)")
+                alert.informativeText = t("当前版本 v\(updateChecker.currentVersion)。", "You have v\(updateChecker.currentVersion).")
+                alert.addButton(withTitle: t("打开发布页", "Open Release Page"))
+                alert.addButton(withTitle: t("以后再说", "Not Now"))
+                NSApp.activate(ignoringOtherApps: true)
+                if alert.runModal() == .alertFirstButtonReturn { NSWorkspace.shared.open(info.url) }
+                return
+            case .upToDate:
+                alert.messageText = t("已是最新版本。", "You’re up to date.")
+                alert.informativeText = "Tokenisle v\(updateChecker.currentVersion)"
+            case .failed:
+                alert.messageText = t("暂时无法检查更新，请稍后再试。", "Couldn’t check for updates. Try again later.")
+            }
+            alert.addButton(withTitle: t("好", "OK"))
+            NSApp.activate(ignoringOtherApps: true)
+            alert.runModal()
+        }
     }
 
     @objc private func menuOpenPopover() {

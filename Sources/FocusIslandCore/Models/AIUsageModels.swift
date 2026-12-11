@@ -548,6 +548,8 @@ public struct SurfaceSettings: Codable, Equatable, Sendable {
     public var showUsageModule: Bool
     /// ⌃⌥P start / pause and ⌃⌥L open / close, from any app.
     public var enableGlobalHotkeys: Bool
+    /// Ask GitHub for a newer release at launch and then at most once a day (Settings › General).
+    public var autoCheckForUpdates: Bool = true
     public var hotkeyToggleTimer: HotkeyBinding = .defaultToggleTimer
     public var hotkeyToggleIsland: HotkeyBinding = .defaultToggleIsland
     /// The order the user dragged the platforms into; empty or incomplete means the default.
@@ -801,6 +803,7 @@ public struct SurfaceSettings: Codable, Equatable, Sendable {
         showUsageModule = usage
         hasCompletedOnboarding = c.lenient(Bool.self, forKey: .hasCompletedOnboarding) ?? false
         enableGlobalHotkeys = c.lenient(Bool.self, forKey: .enableGlobalHotkeys) ?? true
+        autoCheckForUpdates = c.lenient(Bool.self, forKey: .autoCheckForUpdates) ?? true
         hotkeyToggleTimer = c.lenient(HotkeyBinding.self, forKey: .hotkeyToggleTimer) ?? .defaultToggleTimer
         hotkeyToggleIsland = c.lenient(HotkeyBinding.self, forKey: .hotkeyToggleIsland) ?? .defaultToggleIsland
         platformOrder = c.lenient(LossyArray<AIPlatform>.self, forKey: .platformOrder)?.elements ?? []
